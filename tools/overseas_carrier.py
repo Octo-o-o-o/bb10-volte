@@ -160,7 +160,7 @@ def format_catalog_entry(entry):
 
 def build_trial_config(mcc, mncs, data_apns, ims_apn='ims', ip_family='IPv4v6', home_domain='auto',
                        sms=True, allow_isim=False, allow_stock_default_xml=True, label='',
-                       stock_config='auto', ue_usage='auto', always_on=True,
+                       stock_config='auto', ue_usage='auto', lte_only=False, always_on=True,
                        request_signalling_bearer_via_pco=False, disable_dad=False,
                        ir92=None, ims_pps=None, enabled=True):
     ims = {
@@ -211,6 +211,8 @@ def build_trial_config(mcc, mncs, data_apns, ims_apn='ims', ip_family='IPv4v6', 
         cfg['stock_config'] = str(stock_config).strip()
     if ue_usage and ue_usage != 'auto':
         cfg['ue_usage'] = ue_usage
+    if lte_only:
+        cfg['lte_only'] = True
     return profiles.validate_exp_trial(cfg)
 
 
@@ -218,7 +220,7 @@ def usable_observed_apn(observed_apn):
     return profiles.usable_observed_apn(observed_apn)
 
 
-def preset_to_trial_config(entry, allow_isim=False, allow_stock_default_xml=True, observed_apn=None):
+def preset_to_trial_config(entry, allow_isim=False, allow_stock_default_xml=True, observed_apn=None, lte_only=False):
     apns = ['auto']
     obs = usable_observed_apn(observed_apn)
     if obs and obs not in apns:
@@ -239,6 +241,7 @@ def preset_to_trial_config(entry, allow_isim=False, allow_stock_default_xml=True
         allow_isim=allow_isim,
         allow_stock_default_xml=allow_stock_default_xml,
         label=label,
+        lte_only=lte_only,
     )
 
 
@@ -378,6 +381,7 @@ def main(argv=None):
     p_init = sub.add_parser('init', help='Generate a Schema 2 overseas trial JSON from catalog or custom PLMN')
     p_init.add_argument('--plmn', required=True, help='Home PLMN (MCC-MNC, e.g. 450-08 or 310-260)')
     p_init.add_argument('--allow-isim', action='store_true', help='Opt in to USIM+ISIM experimental trial')
+    p_init.add_argument('--lte-only', action='store_true', help='Opt in to forcing LTE-only RAT mode while active (default keeps stock multi-RAT)')
     p_init.add_argument('--out', default='', help='Optional output JSON file path')
 
     p_apply = sub.add_parser('apply', help='Push validated overseas trial JSON via management lock and install/update')
@@ -406,9 +410,9 @@ def main(argv=None):
                 if '-' not in args.plmn:
                     raise ValueError('PLMN must be MCC-MNC')
                 mcc, mnc = args.plmn.split('-', 1)
-                cfg = build_trial_config(mcc, [mnc], ['auto'], allow_isim=args.allow_isim)
+                cfg = build_trial_config(mcc, [mnc], ['auto'], allow_isim=args.allow_isim, lte_only=args.lte_only)
             else:
-                cfg = preset_to_trial_config(entry, allow_isim=args.allow_isim)
+                cfg = preset_to_trial_config(entry, allow_isim=args.allow_isim, lte_only=args.lte_only)
             if args.out:
                 Path(args.out).write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
             payload = {'ok': True, 'action': 'init', 'from_catalog': entry is not None, 'config': cfg}

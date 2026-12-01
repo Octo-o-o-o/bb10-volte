@@ -33,6 +33,8 @@ _lock_pid = None
 # r34/mobile35: accepted before the idle/notice candidate.
 # r35/mobile36: previous idle/notification candidate.
 PREVIOUS_PAYLOADS = (
+                    # r60-r63 / mobile 0.2.5.0 before overseas multi-RAT preservation (lte_only opt-in).
+                    'bfdb6412081c67ab23f7dca8ee425c2a45092f1f4797fef779c38be975559f02',
                     # r59 / mobile 0.2.4.0 before r60 overseas reliability, catalog schema 2 and GUI/QML fixes.
                     'ed79b28d87995d7071f86c80cda303dd6ac8651acdf153f8b6da1234535bc6e7',
                     # r56/r57/r58 / mobile 0.2.2.0-0.2.3.0 before r59 overseas carrier support and P-CSCF route sync.

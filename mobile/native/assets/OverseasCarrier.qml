@@ -52,6 +52,7 @@ Page {
     }
     function resetAdvancedFields() {
         homeDomainField.text = "auto";
+        lteOnlyCheck.checked = false;
         alwaysOnCheck.checked = true;
         sigPcoCheck.checked = false;
         disableDadCheck.checked = false;
@@ -151,6 +152,7 @@ Page {
             smsCheck.checked = ims.sms !== false;
             allowIsimCheck.checked = entry.allow_isim === true;
             allowDefaultXmlCheck.checked = entry.allow_stock_default_xml !== false;
+            lteOnlyCheck.checked = entry.lte_only === true;
             alwaysOnCheck.checked = ims.always_on !== false;
             sigPcoCheck.checked = ims.request_signalling_bearer_via_pco === true;
             disableDadCheck.checked = ims.disable_dad === true;
@@ -372,6 +374,7 @@ Page {
                     input.flags: TextInputFlag.AutoCapitalizationOff | TextInputFlag.AutoCorrectionOff | TextInputFlag.SpellCheckOff | TextInputFlag.PredictionOff
                     onTextChanging: page.markDirty()
                 }
+                CheckBox { id: lteOnlyCheck; enabled: !volteController.busy; text: page.t("overseas_lte_only"); checked: false; onCheckedChanged: page.markDirty() }
                 CheckBox { id: alwaysOnCheck; enabled: !volteController.busy; text: page.t("overseas_always_on"); checked: true; onCheckedChanged: page.markDirty() }
                 CheckBox { id: sigPcoCheck; enabled: !volteController.busy; text: page.t("overseas_sig_pco"); checked: false; onCheckedChanged: page.markDirty() }
                 CheckBox { id: disableDadCheck; enabled: !volteController.busy; text: page.t("overseas_disable_dad"); checked: false; onCheckedChanged: page.markDirty() }
@@ -427,6 +430,7 @@ Page {
                         allow_isim: allowIsimCheck.checked,
                         allow_stock_default_xml: allowDefaultXmlCheck.checked,
                         home_domain: homeDomainField.text,
+                        lte_only: lteOnlyCheck.checked,
                         always_on: alwaysOnCheck.checked,
                         request_signalling_bearer_via_pco: sigPcoCheck.checked,
                         disable_dad: disableDadCheck.checked,

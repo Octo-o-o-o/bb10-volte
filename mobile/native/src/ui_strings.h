@@ -438,6 +438,7 @@ static const UiString UI_STRINGS[] = {
     {"overseas_always_on", "IMS 承载 AlwaysOn", "IMS bearer AlwaysOn"},
     {"overseas_sig_pco", "PCO 请求信令承载（RequestSignallingBearerViaPCO）", "Request signalling bearer via PCO"},
     {"overseas_disable_dad", "禁用 IPv6 DAD（DisableDAD）", "Disable IPv6 DAD"},
+    {"overseas_lte_only", "启用后锁定纯 LTE（默认关闭，保留原厂多模）", "Force LTE-only while active (off by default; keeps stock multi-RAT)"},
     {"overseas_ue_usage", "UE 用途模式", "UE usage mode"},
     {"overseas_ue_auto", "默认（不修改）", "Auto (unchanged)"},
     {"overseas_ue_voice", "语音优先（voice_centric）", "Voice centric"},

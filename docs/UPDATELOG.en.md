@@ -1,3 +1,11 @@
+# r64 / mobile 0.2.6.0
+
+- Overseas (`non-460`) trials now preserve the phone's stock multi-RAT mode by default (skipping forced `LTE-only = 16` in `ensure_lte_mode`, fixing the Issue #10 Verizon `SQC100-5` / KT `450-08` cellular regression, and cleanly releasing any prior owned LTE-only override). Mainland China (`460-*`) behavior is unchanged.
+- Adds opt-in `lte_only` (Schema 2, default off) to the desktop Overseas Advanced tab, native mobile `OverseasCarrier.qml`, and `tools/overseas_carrier.py init --lte-only`.
+- Registers the `r60`–`r63` / mobile `0.2.5.0` payload digest in `PREVIOUS_PAYLOADS` for in-place upgrade while preserving the original 4-file pre-install backups.
+
+[Release notes](RELEASE-r64.en.md)
+
 # r63 / mobile 0.2.5.0
 
 - Feedback bundle capture now skips hidden/unmapped status labels so unlocked sessions no longer export a phantom flash-pause warning; `SetupWizard` and `FirmwareDialog` also clear that label when unlocked.

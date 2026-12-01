@@ -965,13 +965,22 @@ def cmd_overseas(args):
             cfg = profiles.validate_exp_trial(json.loads(Path(args.config).read_text(encoding='utf-8')))
         elif getattr(args, 'plmn', ''):
             entry = overseas_carrier.lookup_plmn_code(args.plmn)
+            lte_only = bool(getattr(args, 'lte_only', False))
             if entry is not None:
-                cfg = overseas_carrier.preset_to_trial_config(entry, allow_isim=bool(getattr(args, 'allow_isim', False)))
+                cfg = overseas_carrier.preset_to_trial_config(
+                    entry,
+                    allow_isim=bool(getattr(args, 'allow_isim', False)),
+                    lte_only=lte_only,
+                )
             else:
                 if '-' not in args.plmn:
                     raise ValueError('PLMN must be MCC-MNC')
                 mcc, mnc = args.plmn.split('-', 1)
-                cfg = overseas_carrier.build_trial_config(mcc, [mnc], ['auto'], allow_isim=bool(getattr(args, 'allow_isim', False)))
+                cfg = overseas_carrier.build_trial_config(
+                    mcc, [mnc], ['auto'],
+                    allow_isim=bool(getattr(args, 'allow_isim', False)),
+                    lte_only=lte_only,
+                )
         else:
             raise ValueError('Provide --config or --plmn')
         res = auto.set_exp_trial(cfg)
@@ -1064,6 +1073,7 @@ def build_parser():
             sub_p.add_argument('--config', type=Path, help='Path to Schema 1/2 overseas trial JSON')
             sub_p.add_argument('--plmn', default='', help='Catalog or custom PLMN (MCC-MNC)')
             sub_p.add_argument('--allow-isim', action='store_true', help='Opt in to USIM+ISIM experimental trial')
+            sub_p.add_argument('--lte-only', action='store_true', help='Force LTE-only mode while active (off by default to preserve stock multi-RAT)')
 
     p_fw = sub.add_parser('firmware', parents=[common], help='Model-bound USB driver, stock 10.3.3.3216 upgrade and AutoRoot v4 workflows')
     fw_sub = p_fw.add_subparsers(dest='fw_action', required=True)

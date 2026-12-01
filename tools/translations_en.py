@@ -1526,4 +1526,6 @@ ENGLISH.update({
     '机型识别提示：检测到多台黑莓 USB 设备，已跳过自动读取以避免混淆。请只连接一台手机后重新检测；若只需先下载固件，可拔掉全部数据线并点击“重新检测”，再手动选择型号。': 'Model detection hint: multiple BlackBerry USB devices were detected, so probing was skipped to avoid confusion. Connect only one phone and check again; to download firmware offline first, unplug all cables, click “Check again”, and pick the model manually.',
     '机型识别提示：检测到多个活跃的黑莓 USB 网卡，已避免误判。请只连接这一台手机并禁用闲置的旧黑莓虚拟网卡后重试。': 'Model detection hint: multiple active BlackBerry USB network adapters were detected, so probing was skipped to avoid misidentification. Connect only this phone and disable stale BlackBerry virtual adapters, then try again.',
     '机型识别提示：已连上 USB 网络但未读到有效机型信息（{}）。请解锁手机、确认开发模式与 USB 连接设置后重试；若只需先下载固件，可先拔掉数据线并点击“重新检测”，再手动选择型号。': 'Model detection hint: USB networking is up, but no valid model metadata was returned ({}). Unlock the phone, verify Development Mode and USB connection settings, and try again; to download firmware offline first, unplug USB, click “Check again”, and pick the model manually.',
+    # r64 overseas multi-RAT preservation (lte_only opt-in)
+    '启用后强制锁定纯 LTE（默认关闭，保留原厂多模以兼容海外基带与 CSFB）': 'Force LTE-only mode while active (off by default to preserve stock multi-RAT and CSFB)',
 })

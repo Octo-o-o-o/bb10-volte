@@ -738,7 +738,8 @@ def wait_for_managed_network(facts, selected):
     with _phase_lock(True):
         assert not core_stopping(), 'stopped'
         assert policy.select(facts, card())['sim_sha256'] == selected['sim_sha256'], 'sim_changed'
-        if unified_dca.deferred_lte_lock and s.phone_idle() and not n.ims_pids() and not n.active_vpn_sessions():
+        if (unified_dca.deferred_lte_lock and not unified_dca.preserves_stock_rat(selected) and
+                s.phone_idle() and not n.ims_pids() and not n.active_vpn_sessions()):
             unified_dca.ensure_lte_mode(selected)
     remaining = max(15, total - first_window)
     try:
@@ -855,7 +856,7 @@ def prepare(managed_locking=False):
     with _phase_lock(managed_locking):
         assert not core_stopping(), 'stopped'
         assert policy.select(facts, card())['sim_sha256'] == selected['sim_sha256'], 'sim_changed'
-        if managed_locking and unified_dca.deferred_lte_lock:
+        if managed_locking and unified_dca.deferred_lte_lock and not unified_dca.preserves_stock_rat(selected):
             unified_dca.ensure_lte_mode(selected)
             assert s.wait_for_network(30), 'network_not_ready'
         if deferred_template:

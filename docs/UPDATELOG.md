@@ -1,3 +1,11 @@
+# r64 / 手机版 0.2.6.0
+
+- 海外（非 `460`）试测配置默认保留原厂多模网络配置（跳过 `ensure_lte_mode` 强锁 `LTE-only=16`，修复美版 Verizon Classic `SQC100-5` 在韩国 KT `450-08` 上因强锁 `LTE-only` 导致的蜂窝掉网回归，并在升级/切换时自动释放先前遗留的锁定）；中国大陆 `460-*` 行为零改动。
+- 桌面海外高级页、手机原生 `OverseasCarrier.qml` 及 `tools/overseas_carrier.py init --lte-only` 新增海外可选 `lte_only` 开关（Schema 2，默认关闭）。
+- 将 `r60`–`r63` / 手机版 `0.2.5.0` 载荷指纹纳入 `PREVIOUS_PAYLOADS`，支持平滑原地升级并保留原始 4 份原厂备份。
+
+[Release notes](RELEASE-r64.md)
+
 # r63 / 手机版 0.2.5.0
 
 - 反馈包收集器仅读取可见状态标签，修复未锁定时误将隐藏“刷写暂停”横幅写入反馈包的问题；`SetupWizard` 与 `FirmwareDialog` 未锁定时清空该标签文本。

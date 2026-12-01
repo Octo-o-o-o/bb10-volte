@@ -184,8 +184,9 @@ def validate(value):
     if 'experimental' in p:
         exp = p['experimental']
         need(isinstance(exp, dict) and {'allow_isim', 'allow_stock_default_xml'} <= set(exp) <= {
-            'allow_isim', 'allow_stock_default_xml', 'ue_usage'} and
+            'allow_isim', 'allow_stock_default_xml', 'ue_usage', 'lte_only'} and
              type(exp['allow_isim']) is bool and type(exp['allow_stock_default_xml']) is bool and
+             type(exp.get('lte_only', False)) is bool and
              exp.get('ue_usage', 'auto') in UE_USAGE_MODES and
              p['id'].startswith('exp-trial-') and runtime['autostart'] is False, 'experimental options')
         _validate_optional_ims(ims, need)
@@ -428,7 +429,7 @@ def stock_trial_profile(mcc, mnc):
 
 def _validate_exp_entry(raw, schema_version, need, prefix=''):
     required = {'mcc', 'mncs', 'allow_isim', 'allow_stock_default_xml', 'data_apns', 'ims'}
-    optional = {'label', 'stock_config', 'ue_usage'} if schema_version == 2 else set()
+    optional = {'label', 'stock_config', 'ue_usage', 'lte_only'} if schema_version == 2 else set()
     need(isinstance(raw, dict) and required <= set(raw) <= (required | optional), prefix + 'keys')
     entry = copy.deepcopy(raw)
     need(type(entry['allow_isim']) is bool, prefix + 'allow_isim')
@@ -441,6 +442,8 @@ def _validate_exp_entry(raw, schema_version, need, prefix=''):
              prefix + 'stock_config')
     if 'ue_usage' in entry:
         need(entry['ue_usage'] in UE_USAGE_MODES, prefix + 'ue_usage')
+    if 'lte_only' in entry:
+        need(type(entry['lte_only']) is bool, prefix + 'lte_only')
     mncs = entry['mncs']
     need(isinstance(mncs, list) and 1 <= len(mncs) <= 16, prefix + 'mncs')
     need(all(match(r'[0-9]{2,3}', item) for item in mncs), prefix + 'mncs')
@@ -609,6 +612,8 @@ def exp_trial_profile(mcc, mnc, trial=None):
     }
     if matched.get('ue_usage') and matched['ue_usage'] != 'auto':
         exp_opts['ue_usage'] = matched['ue_usage']
+    if matched.get('lte_only') is True:
+        exp_opts['lte_only'] = True
     profile['experimental'] = exp_opts
     return validate(profile)
 

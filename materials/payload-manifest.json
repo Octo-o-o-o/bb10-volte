@@ -11,7 +11,7 @@
     "device/native.py": "a8055a901e26781c66f77c940b37faecd0843ee10ee2bef9da3715dbebdb0dd4",
     "device/operator-name-start.sh": "f70a9dbeb4103872da5d3ebe48be9ab66f0205e60d829e413f35e226b310f672",
     "device/operator_name.py": "dfcb7d20f628941f09685b3612f5df1ed3569b46fe15117a000fab776ebff56b",
-    "device/profiles.py": "0954cf533debbd597a9b3bd2a87fb818527de3622a1bc50ad8434b2de88f89de",
+    "device/profiles.py": "88e2e7b9ef35dc7b5bfb6aacf58d42b9c2d7a80067f3f9690ca3ccb3adec8d21",
     "device/radio_api.py": "2e15258df789576edf1ae4f096f862cd40882af319c43f37b16fbd0fce1778e3",
     "device/run.sh": "3af90e97913804e78e9f65c3807698f875d8e83a8a8a83ae59f5d3a79f3587a1",
     "device/service.py": "e486c730c5873ac02c5647aab01a4ff39afd4a5d09303694580c76fa242a8019",

@@ -660,11 +660,25 @@ def set_usage(desired, selected):
     return record
 
 
+def preserves_stock_rat(selected):
+    """Overseas (non-460) trials keep stock multi-RAT unless lte_only=True is explicitly requested."""
+    if not isinstance(selected, dict) or selected.get('operator') != 'other':
+        return False
+    profile = (selected.get('request') or {}).get('profile')
+    exp = profile.get('experimental') if isinstance(profile, dict) else None
+    return not (isinstance(exp, dict) and exp.get('lte_only') is True)
+
+
 def prepare(selected, allow_rplmn_attach=False):
     wait_policy_idle()
     restore_network_selection(preserve_locked_sim=selected.get('sim_sha256'))
     lock = configured_network_lock(selected.get('sim_sha256'))
-    if lock is not None and mobile_radio_state() == 'ON':
+    if preserves_stock_rat(selected):
+        # Do not force LTE-only (16) on overseas / hybrid modems (e.g. Verizon SQC100-5)
+        # where stripping multi-RAT while voice-centric blocks LTE attach and 3G CSFB.
+        # Also cleanly release any prior owned LTE-only override from earlier versions.
+        restore_lte_mode()
+    elif lock is not None and mobile_radio_state() == 'ON':
         apply_network_selection(selected, lock.get('mcc'), lock.get('mnc'), reason='saved_lock')
         ensure_lte_mode(selected)
     elif allow_rplmn_attach:

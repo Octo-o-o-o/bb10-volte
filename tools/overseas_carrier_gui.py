@@ -99,6 +99,7 @@ class OverseasCarrierDialog(tk.Toplevel):
         self.disable_dad_var = tk.BooleanVar(value=False)
         self.stock_config_var = tk.StringVar(value='auto')
         self.ue_usage_var = tk.StringVar(value='auto')
+        self.lte_only_var = tk.BooleanVar(value=False)
         self.use_precond_var = tk.StringVar(value='')
         self.sms_format_var = tk.StringVar(value='')
         self.amr_var = tk.StringVar()
@@ -216,6 +217,7 @@ class OverseasCarrierDialog(tk.Toplevel):
         self._readonly_widgets.append(ue_combo)
         arow += 1
         for text_lbl, var in (
+            (tr('启用后强制锁定纯 LTE（默认关闭，保留原厂多模以兼容海外基带与 CSFB）'), self.lte_only_var),
             (tr('IMS 承载 AlwaysOn（关闭时不阻塞等待 IMS APN）'), self.always_on_var),
             (tr('通过 PCO 请求信令承载（RequestSignallingBearerViaPCO）'), self.sig_pco_var),
             (tr('禁用 IPv6 重复地址检测（DisableDAD）'), self.disable_dad_var),
@@ -394,6 +396,7 @@ class OverseasCarrierDialog(tk.Toplevel):
         self.allow_0xml_var.set(bool(first.get('allow_stock_default_xml', True)))
         self.stock_config_var.set(first.get('stock_config', 'auto'))
         self.ue_usage_var.set(first.get('ue_usage', 'auto'))
+        self.lte_only_var.set(bool(first.get('lte_only', False)))
         self.always_on_var.set(bool(ims.get('always_on', True)))
         self.sig_pco_var.set(bool(ims.get('request_signalling_bearer_via_pco', False)))
         self.disable_dad_var.set(bool(ims.get('disable_dad', False)))
@@ -455,6 +458,7 @@ class OverseasCarrierDialog(tk.Toplevel):
             label=self.label_var.get().strip(),
             stock_config=self.stock_config_var.get().strip() or 'auto',
             ue_usage=self.ue_usage_var.get() or 'auto',
+            lte_only=bool(self.lte_only_var.get()),
             always_on=bool(self.always_on_var.get()),
             request_signalling_bearer_via_pco=bool(self.sig_pco_var.get()),
             disable_dad=bool(self.disable_dad_var.get()),

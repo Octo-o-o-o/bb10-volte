@@ -2059,6 +2059,7 @@ void MobileController::saveOverseasConfig(const QVariantMap &fields)
     const bool alwaysOn = fields.contains("always_on") ? fields.value("always_on").toBool() : true;
     const bool sigPco = fields.value("request_signalling_bearer_via_pco").toBool();
     const bool disableDad = fields.value("disable_dad").toBool();
+    const bool lteOnly = fields.value("lte_only").toBool();
     const QString ueUsage = fields.value("ue_usage").toString().trimmed();
     const QString usePreconditions = fields.value("use_preconditions").toString().trimmed().toLower();
     const QString smsFormat = fields.value("sms_format").toString().trimmed();
@@ -2109,6 +2110,7 @@ void MobileController::saveOverseasConfig(const QVariantMap &fields)
     const QString stockConfig = fields.value("stock_config").toString().trimmed();
     if (!stockConfig.isEmpty() && stockConfig != "auto") entry.insert("stock_config", stockConfig);
     if (ueUsage == "voice_centric" || ueUsage == "data_centric") entry.insert("ue_usage", ueUsage);
+    if (lteOnly) entry.insert("lte_only", true);
 
     QVariantMap cfg;
     cfg.insert("schema", 2);

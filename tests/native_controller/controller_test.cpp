@@ -1198,6 +1198,7 @@ int main(int argc, char **argv)
             const QVariantList carriers = cfg.value("carriers").toList();
             CHECK(carriers.size() == 2);
             const QVariantMap c0 = carriers.at(0).toMap();
+            CHECK(!c0.contains("lte_only"));
             CHECK(c0.value("mncs").toList().size() == 2 && c0.value("mncs").toList().at(0).toString() == "08" && c0.value("mncs").toList().at(1).toString() == "02");
             CHECK(c0.value("data_apns").toList().size() == 2 && c0.value("data_apns").toList().at(0).toString() == "lte.ktfwing.com");
             const QVariantMap c0Ir92 = c0.value("ims").toMap().value("ir92").toMap();
@@ -1208,28 +1209,40 @@ int main(int argc, char **argv)
             CHECK(c1.value("ims").toMap().value("ir92").toMap().value("UsePreconditions").toBool());
             CHECK(c1.value("ims").toMap().value("ims_pps").toMap().value("RegExpiration").toInt() == 3600);
 
+            // Explicit lte_only opt-in emits boolean true; omitted when false.
+            QVariantMap lteFields;
+            lteFields.insert("mcc", "450");
+            lteFields.insert("mncs", "08");
+            lteFields.insert("data_apns", "lte.ktfwing.com");
+            lteFields.insert("lte_only", true);
+            response(okResp);
+            c.saveOverseasConfig(lteFields); finish(c);
+            CHECK(sigCount == 2 && lastAct == "overseas-save" && lastOk && lastErr.isEmpty());
+            const QVariantMap lteCfg = requestFromCommand("overseas-save").value("overseas_config").toMap();
+            CHECK(lteCfg.value("lte_only").type() == QVariant::Bool && lteCfg.value("lte_only").toBool());
+
             // Structured overseas error must NOT poison Home m_error.
             QVariantMap errObj; errObj.insert("code", "service_active");
             QVariantMap errResp; errResp.insert("schema", 2); errResp.insert("ok", false);
             errResp.insert("state", "error"); errResp.insert("error", errObj);
             response(errResp);
             c.clearOverseasConfig(); finish(c);
-            CHECK(sigCount == 2 && lastAct == "overseas-clear" && !lastOk && lastErr == "service_active");
+            CHECK(sigCount == 3 && lastAct == "overseas-clear" && !lastOk && lastErr == "service_active");
             CHECK(c.m_error.isEmpty() && c.m_overseasFeedback == "service_active" && !c.overseasFeedback().isEmpty());
 
             // Pre-dispatch rejection when pending job blocks overseas actions.
             c.m_jobId = JOB;
             CHECK(!c.canManageOverseas());
             c.clearOverseasConfig();
-            CHECK(sigCount == 3 && lastAct == "overseas-clear" && !lastOk && lastErr == "action_unavailable");
+            CHECK(sigCount == 4 && lastAct == "overseas-clear" && !lastOk && lastErr == "action_unavailable");
             CHECK(c.m_error.isEmpty());
             c.m_jobId.clear();
 
             // New translated labels exist in both zh and en.
             c.setLanguage("zh");
-            CHECK(!c.label("pcscf_route_family_none").isEmpty() && !c.label("stock_apn_mismatch").isEmpty() && !c.label("default_apn_required").isEmpty());
+            CHECK(!c.label("pcscf_route_family_none").isEmpty() && !c.label("stock_apn_mismatch").isEmpty() && !c.label("default_apn_required").isEmpty() && !c.label("overseas_lte_only").isEmpty());
             c.setLanguage("en");
-            CHECK(!c.label("pcscf_route_family_none").isEmpty() && !c.label("stock_apn_mismatch").isEmpty() && !c.label("default_apn_required").isEmpty());
+            CHECK(!c.label("pcscf_route_family_none").isEmpty() && !c.label("stock_apn_mismatch").isEmpty() && !c.label("default_apn_required").isEmpty() && !c.label("overseas_lte_only").isEmpty());
         }
         {
             // A changed boot/SIM is enforced by the real worker tests; here the
