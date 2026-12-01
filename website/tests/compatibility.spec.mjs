@@ -89,9 +89,9 @@ test('trial language switching preserves the selected model and dark hero links 
   await page.locator('[data-language-switch]').click();
   await expect(page).toHaveURL(/\/en\/trials\.html#sqc100-3$/);
   await expect(page.locator('#sqc100-3 details')).toHaveAttribute('open', '');
-  for (const theme of ['light', 'dark']) {
+  for (const [theme, expectedColor] of [['light', 'rgb(255, 253, 250)'], ['dark', 'rgb(18, 22, 19)']]) {
     await page.locator('#appearance').selectOption(theme);
-    await expect(page.locator('.guide-hero .button-primary')).toHaveCSS('color', 'rgb(255, 255, 255)');
+    await expect(page.locator('.guide-hero .button-primary')).toHaveCSS('color', expectedColor);
   }
   const context = await browser.newContext({ locale: 'en-US', baseURL });
   const english = await context.newPage();

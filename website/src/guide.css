@@ -263,7 +263,7 @@
 }
 
 .callout-warning {
-  border-left-color: #946200;
+  border-left-color: #B76546;
 }
 
 .guide-section .guide-note {
@@ -634,7 +634,7 @@
 .tutorial-jump { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.4rem 0; }
 .tutorial-jump a { border:1px solid var(--line); border-radius:.6rem; padding:.55rem .8rem; color:var(--text); text-decoration:none; font-size:.9rem; }
 .tutorial-jump a:hover { border-color:var(--accent); }
-.tutorial-video video { display:block; width:100%; height:auto; aspect-ratio:3/2; background:#111b29; border-radius:12px; }
+.tutorial-video video { display:block; width:100%; height:auto; aspect-ratio:3/2; background:#131714; border-radius:12px; }
 .tutorial-video p, .tutorial-shot figcaption { font-size:.88rem; line-height:1.7; }
 .tutorial-shot { margin:1.5rem 0; }
 .tutorial-shot a { display:block; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
@@ -645,6 +645,6 @@
 .tutorial-help p { margin-bottom:0; }
 .tutorial-step { scroll-margin-top:7rem; }
 
-.mobile-install-intro { max-width: 1120px; margin: 24px auto; padding: 20px 24px; border-left: 3px solid var(--accent, #2e654d); font-size: 16px; line-height: 1.8; }
+.mobile-install-intro { max-width: 1120px; margin: 24px auto; padding: 20px 24px; border-left: 3px solid var(--accent, #9E4B2E); font-size: 16px; line-height: 1.8; }
 
-.guide-version-note { max-width: 1120px; margin: 24px auto; padding: 16px 24px; border-bottom: 1px solid #c9d2c3; }
+.guide-version-note { max-width: 1120px; margin: 24px auto; padding: 16px 24px; border-bottom: 1px solid var(--line, #DCDAD0); }

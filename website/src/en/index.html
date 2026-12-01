@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BB10 VoLTE — 4G calling for your BlackBerry</title>
   <meta name="description" content="Q10, Q20, Passport and P’9983 are open for three carriers. Use the phone BAR when rooted, or Windows or Mac for first-time preparation. Tested, in-testing and known-issue results stay separate.">
-  <meta name="theme-color" content="#f4f5f2">
+  <meta name="theme-color" content="#F6F3EC">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/png" href="../assets/icon.png">
   <link rel="apple-touch-icon" href="../assets/app-icon.png">
@@ -92,7 +92,7 @@
             </div>
             <a class="hero-mac-link" data-download="mac" href="https://bb10-downloads.octoooo.com/v0.5.0-r43/bb10-volte-0.5.0-r43-macos-universal.dmg" target="_blank" rel="noopener noreferrer"><svg class="icon icon-fill" aria-hidden="true"><use href="#icon-apple"/></svg><span class="button-copy"><span>Download macOS final release r43</span><small>Apple Silicon macOS 11+ · Intel macOS 10.15+</small></span><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
             <p class="hero-note"><strong>v0.5.0-r43 is the final macOS release.</strong> Due to limited maintenance capacity, no further macOS maintenance or updates will be provided. Downloads remain available; Windows and the phone app are unaffected.</p>
-            <p class="hero-note">Mobile 0.2.6.0 · desktop r64. <a href="#variant-matrix">See the model table</a></p>
+            <p class="hero-note">Mobile 0.2.7.0 · desktop r65. <a href="#variant-matrix">See the model table</a></p>
 
           </div>
 
@@ -114,15 +114,15 @@
 
     <section class="region" id="release" aria-labelledby="release-title">
       <div class="shell">
-        <div class="chapter"><span>00 / r64 · 0.2.6.0</span><span>Only what changed.</span></div>
+        <div class="chapter"><span>00 / r65 · 0.2.7.0</span><span>Only what changed.</span></div>
         <div class="section-heading">
           <h2 id="release-title">What changed.</h2>
-          <p>Overseas (non-460) trials now preserve stock multi-RAT cellular mode by default instead of unconditionally locking LTE-only; desktop and mobile add an opt-in Force LTE-only setting, while mainland China 460 behavior stays unchanged.<br>Mobile updates to 0.2.6.0. macOS stays frozen at r43.</p>
+          <p>Desktop app, native phone app, and website switch to the official OctoLab Brand01 (Ink &amp; Copper) palette and redesigned app icon, with companion Call Recorder updated to v0.1.0-r2; retains the unchanged r64 overseas multi-RAT engine.<br>Mobile updates to 0.2.7.0. macOS stays frozen at r43.</p>
         </div>
         <div class="principles">
-          <article><span>Multi-RAT</span><h3>Keep stock overseas mode</h3><p>Overseas trials no longer force LTE-only automatically and release any stale LTE-only override from earlier builds, avoiding cellular drop-offs on global or Verizon-based modems and preserving CSFB.</p></article>
-          <article><span>Opt-in toggle</span><h3>Force LTE-only only if needed</h3><p>Schema 2 config, Desktop Advanced settings, CLI, and the native 0.2.6.0 mobile editor expose an optional Force LTE-only toggle (off by default) for carriers that explicitly need it.</p></article>
-          <article><span>Smooth upgrade</span><h3>Keep all 4 original backups</h3><p>Registers the r60–r63 / mobile 0.2.5.0 payload digest for direct in-place upgrades to r64 / 0.2.6.0 while preserving the original backups; mainland China carrier logic is untouched.</p></article>
+          <article><span>Brand identity</span><h3>Official OctoLab Ink &amp; Copper</h3><p>Mobile 0.2.7.0 and Windows r65 adopt the new obsidian rounded-square icon with copper 4G lettering, unifying the desktop helper UI and website with octoooo.com.</p></article>
+          <article><span>Multi-RAT</span><h3>Same r64 overseas engine</h3><p>Device runtime payload is byte-identical to r64: overseas trials keep stock multi-RAT and CSFB by default with an opt-in Force LTE-only toggle; mainland China behavior is untouched.</p></article>
+          <article><span>Companion app</span><h3>Call Recorder v0.1.0-r2</h3><p>BB10 Call Recorder updates with the matching OctoLab icon, desktop palette, and mute-key double-press toggle while keeping zero network permissions.</p></article>
         </div>
       </div>
     </section>
@@ -174,7 +174,7 @@
           <p>Check Root and the native installation route.<br>Back up and activate inside the app.<br>Then verify real calls and messages.</p>
         </div>
         <div class="journey-grid">
-          <ol class="journey-steps"><li><span class="journey-number">01</span><div><small>ROOT</small><h3>Wait for Root to be ready</h3><p>Unlock, wait for the Root notification and check your exact model.</p></div><span class="step-mark">First Root is a separate step</span></li><li><span class="journey-number">02</span><div><small>BAR</small><h3>Install the native app</h3><p>Use a compatible BAR installer, or matching desktop assistance. Verify the installed version.</p></div><span class="step-mark">Current mobile release 0.2.6.0</span></li><li><span class="journey-number">03</span><div><small>ENABLE</small><h3>Back up, activate and restart</h3><p>Follow the app’s steps. Passport may need an extra normal restart for network policy changes.</p></div><span class="step-mark">Manage everyday use on the phone</span></li><li><span class="journey-number">04</span><div><small>CALL</small><h3>Make real calls</h3><p>Call out, receive a call and call again, each connected for at least two minutes. Check audio, LTE and SMS.</p></div><span class="step-mark">Save the checks for your current SIM</span></li></ol>
+          <ol class="journey-steps"><li><span class="journey-number">01</span><div><small>ROOT</small><h3>Wait for Root to be ready</h3><p>Unlock, wait for the Root notification and check your exact model.</p></div><span class="step-mark">First Root is a separate step</span></li><li><span class="journey-number">02</span><div><small>BAR</small><h3>Install the native app</h3><p>Use a compatible BAR installer, or matching desktop assistance. Verify the installed version.</p></div><span class="step-mark">Current mobile release 0.2.7.0</span></li><li><span class="journey-number">03</span><div><small>ENABLE</small><h3>Back up, activate and restart</h3><p>Follow the app’s steps. Passport may need an extra normal restart for network policy changes.</p></div><span class="step-mark">Manage everyday use on the phone</span></li><li><span class="journey-number">04</span><div><small>CALL</small><h3>Make real calls</h3><p>Call out, receive a call and call again, each connected for at least two minutes. Check audio, LTE and SMS.</p></div><span class="step-mark">Save the checks for your current SIM</span></li></ol>
 
           <article class="acceptance-paper">
             <div class="paper-heading"><span>FIELD CHECK / 3 MODELS</span><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg></div>
@@ -219,7 +219,7 @@
         <div class="chapter"><span>04 / DOWNLOAD</span><span>Desktop downloads below; see the mobile guide for native BAR installation.</span></div>
         <div class="section-heading">
           <h2 id="download-title">Which computer do you use?<br><em>Get the matching version.</em></h2>
-          <div class="release-summary"><p>Current public release<br><strong data-release-version>Latest release</strong> · Experimental prerelease</p><a class="text-link" data-release-link href="https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.5.0-r64" target="_blank" rel="noopener noreferrer">Release notes<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
+          <div class="release-summary"><p>Current public release<br><strong data-release-version>Latest release</strong> · Experimental prerelease</p><a class="text-link" data-release-link href="https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.5.0-r65" target="_blank" rel="noopener noreferrer">Release notes<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
         </div>
         <div class="download-grid">
           <article class="download-card">
@@ -228,7 +228,7 @@
             <p class="platform-spec">Windows 10 / 11 · 64-bit (x64)</p>
             <p class="platform-detail">Windows 7, 8 / 8.1 and 32-bit systems are not supported.</p>
             <p>Download and open the EXE. Required components are included; no separate Python or OpenSSH installation is needed.</p>
-            <div class="download-actions"><a class="button button-primary" data-download="windows" href="https://bb10-downloads.octoooo.com/v0.5.0-r64/bb10-volte-0.5.0-r64-windows-x64.exe" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download for Windows</a><a class="checksum-link" data-download="windows-sha" href="https://bb10-downloads.octoooo.com/v0.5.0-r64/bb10-volte-0.5.0-r64-windows-x64.exe.sha256" target="_blank" rel="noopener noreferrer">SHA-256 checksum<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
+            <div class="download-actions"><a class="button button-primary" data-download="windows" href="https://bb10-downloads.octoooo.com/v0.5.0-r65/bb10-volte-0.5.0-r65-windows-x64.exe" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download for Windows</a><a class="checksum-link" data-download="windows-sha" href="https://bb10-downloads.octoooo.com/v0.5.0-r65/bb10-volte-0.5.0-r65-windows-x64.exe.sha256" target="_blank" rel="noopener noreferrer">SHA-256 checksum<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
             <small class="package-note">The EXE has no publisher signature. Check the checksum before you run it.</small>
           </article>
           <article class="download-card">
@@ -242,7 +242,7 @@
             <small class="package-note">Signed and notarized. It has started on Apple silicon. Intel has not been tried.</small>
           </article>
         </div>
-        <div class="source-download"><p><strong>Prefer to run from source?</strong>Install Python 3.14 with Tk, then run <code>python tools/gui.py</code>.</p><div><a data-download="source" href="https://bb10-downloads.octoooo.com/v0.5.0-r64/bb10-volte-0.5.0-r64-experimental.zip" target="_blank" rel="noopener noreferrer">Source ZIP</a><a data-download="source-sha" href="https://bb10-downloads.octoooo.com/v0.5.0-r64/bb10-volte-0.5.0-r64-experimental.zip.sha256" target="_blank" rel="noopener noreferrer">Source checksum</a><a data-release-checksums href="https://bb10-downloads.octoooo.com/v0.5.0-r64/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">All checksums</a></div></div><div class="mirror-note"><p><strong>Direct downloads via Cloudflare R2.</strong> No GitHub connection is needed. Use the same-version GitHub copy below if this route is unavailable; file bytes and SHA-256 checksums match.</p><p><a data-github-download="windows" href="https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r64/bb10-volte-0.5.0-r64-windows-x64.exe" target="_blank" rel="noopener noreferrer">GitHub Windows</a> · <a data-github-download="mac" href="https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r43/bb10-volte-0.5.0-r43-macos-universal.dmg" target="_blank" rel="noopener noreferrer">GitHub macOS</a> · <a data-github-download="source" href="https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r64/bb10-volte-0.5.0-r64-experimental.zip" target="_blank" rel="noopener noreferrer">GitHub Source ZIP</a> · <a href="https://bb10-downloads.octoooo.com/v0.5.0-r64/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA-256</a></p></div>
+        <div class="source-download"><p><strong>Prefer to run from source?</strong>Install Python 3.14 with Tk, then run <code>python tools/gui.py</code>.</p><div><a data-download="source" href="https://bb10-downloads.octoooo.com/v0.5.0-r65/bb10-volte-0.5.0-r65-experimental.zip" target="_blank" rel="noopener noreferrer">Source ZIP</a><a data-download="source-sha" href="https://bb10-downloads.octoooo.com/v0.5.0-r65/bb10-volte-0.5.0-r65-experimental.zip.sha256" target="_blank" rel="noopener noreferrer">Source checksum</a><a data-release-checksums href="https://bb10-downloads.octoooo.com/v0.5.0-r65/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">All checksums</a></div></div><div class="mirror-note"><p><strong>Direct downloads via Cloudflare R2.</strong> No GitHub connection is needed. Use the same-version GitHub copy below if this route is unavailable; file bytes and SHA-256 checksums match.</p><p><a data-github-download="windows" href="https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r65/bb10-volte-0.5.0-r65-windows-x64.exe" target="_blank" rel="noopener noreferrer">GitHub Windows</a> · <a data-github-download="mac" href="https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r43/bb10-volte-0.5.0-r43-macos-universal.dmg" target="_blank" rel="noopener noreferrer">GitHub macOS</a> · <a data-github-download="source" href="https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r65/bb10-volte-0.5.0-r65-experimental.zip" target="_blank" rel="noopener noreferrer">GitHub Source ZIP</a> · <a href="https://bb10-downloads.octoooo.com/v0.5.0-r65/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA-256</a></p></div>
         <p class="download-guide-link"><a class="text-link" href="guide.html#verify">Downloaded? Verify the file, then follow the guide<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></p>
       </div>
     </section>
@@ -252,7 +252,7 @@
         <div class="chapter"><span>COMPANION / BB10 CALL RECORDER</span><span>100% offline local call recording · Zero network permissions · Native BB10 playback.</span></div>
         <div class="section-heading">
           <h2 id="recorder-title">Need <em>call recording</em> too?<br>Saved strictly on your phone.</h2>
-          <div class="release-summary"><p>Standalone companion repo<br><strong>v0.1.0-r1</strong> · BAR 0.1.0.1</p><a class="text-link" href="https://github.com/Octo-o-o-o/bb10-call-recorder" target="_blank" rel="noopener noreferrer">GitHub repository<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
+          <div class="release-summary"><p>Standalone companion repo<br><strong>v0.1.0-r2</strong> · BAR 0.1.0.2</p><a class="text-link" href="https://github.com/Octo-o-o-o/bb10-call-recorder" target="_blank" rel="noopener noreferrer">GitHub repository<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
         </div>
         <div class="download-grid">
           <article class="download-card">
@@ -261,7 +261,7 @@
             <p class="platform-spec">Rooted BlackBerry 10 phones (OS 10.3.3.3216)</p>
             <p class="platform-detail">Requests zero internet permissions (no <code>access_internet</code>) and excludes emergency calls.</p>
             <p>Sideload with Sachesi or Darcy BBTools, open BB10 Call Recorder and tap Activate once. Saves standard 16 kHz WAV files playable natively on BB10 (<code>voice/bb10-call-recorder</code>).</p>
-            <div class="download-actions"><a class="button button-primary" href="https://bb10-downloads.octoooo.com/call-recorder/v0.1.0-r1/bb10-call-recorder-0.1.0.1.bar" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download Phone BAR</a><a class="checksum-link" href="https://bb10-downloads.octoooo.com/call-recorder/v0.1.0-r1/bb10-call-recorder-0.1.0.1.bar.sha256" target="_blank" rel="noopener noreferrer">SHA-256 checksum<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
+            <div class="download-actions"><a class="button button-primary" href="https://bb10-downloads.octoooo.com/call-recorder/v0.1.0-r2/bb10-call-recorder-0.1.0.2.bar" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download Phone BAR</a><a class="checksum-link" href="https://bb10-downloads.octoooo.com/call-recorder/v0.1.0-r2/bb10-call-recorder-0.1.0.2.bar.sha256" target="_blank" rel="noopener noreferrer">SHA-256 checksum<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
             <small class="package-note">Verified live on Q20 VoLTE calls. Always comply with local call-consent laws.</small>
           </article>
           <article class="download-card">
@@ -270,11 +270,11 @@
             <p class="platform-spec">Windows 10 / 11 · 64-bit (x64)</p>
             <p class="platform-detail">Automatically reuses an existing BB10 VoLTE pairing on the same PC.</p>
             <p>No third-party sideloader needed: connect your paired phone and click One-Click Install to put the app on your BB10 home screen and enable auto-recording.</p>
-            <div class="download-actions"><a class="button button-primary" href="https://bb10-downloads.octoooo.com/call-recorder/v0.1.0-r1/bb10-call-recorder-0.1.0-r1-windows-x64.exe" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download Windows Helper</a><a class="checksum-link" href="https://bb10-downloads.octoooo.com/call-recorder/v0.1.0-r1/bb10-call-recorder-0.1.0-r1-windows-x64.exe.sha256" target="_blank" rel="noopener noreferrer">SHA-256 checksum<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
+            <div class="download-actions"><a class="button button-primary" href="https://bb10-downloads.octoooo.com/call-recorder/v0.1.0-r2/bb10-call-recorder-0.1.0-r2-windows-x64.exe" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download Windows Helper</a><a class="checksum-link" href="https://bb10-downloads.octoooo.com/call-recorder/v0.1.0-r2/bb10-call-recorder-0.1.0-r2-windows-x64.exe.sha256" target="_blank" rel="noopener noreferrer">SHA-256 checksum<svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a></div>
             <small class="package-note">Licensed under PolyForm Noncommercial 1.0.0 (personal use free · commercial paid).</small>
           </article>
         </div>
-        <div class="source-download"><p><strong>Source &amp; AutoRoot package:</strong> Includes AutoRoot bootstrap archive, architecture notes and GitHub mirror.</p><div><a href="https://bb10-downloads.octoooo.com/call-recorder/v0.1.0-r1/bb10-call-recorder-0.1.0.1-bootstrap.zip" target="_blank" rel="noopener noreferrer">Bootstrap ZIP</a><a href="https://bb10-downloads.octoooo.com/call-recorder/v0.1.0-r1/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">All checksums</a><a href="https://github.com/Octo-o-o-o/bb10-call-recorder/releases/tag/v0.1.0-r1" target="_blank" rel="noopener noreferrer">GitHub Release</a></div></div>
+        <div class="source-download"><p><strong>Source &amp; AutoRoot package:</strong> Includes AutoRoot bootstrap archive, architecture notes and GitHub mirror.</p><div><a href="https://bb10-downloads.octoooo.com/call-recorder/v0.1.0-r2/bb10-call-recorder-0.1.0.2-bootstrap.zip" target="_blank" rel="noopener noreferrer">Bootstrap ZIP</a><a href="https://bb10-downloads.octoooo.com/call-recorder/v0.1.0-r2/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">All checksums</a><a href="https://github.com/Octo-o-o-o/bb10-call-recorder/releases/tag/v0.1.0-r2" target="_blank" rel="noopener noreferrer">GitHub Release</a></div></div>
       </div>
     </section>
 

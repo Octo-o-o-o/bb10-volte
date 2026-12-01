@@ -141,7 +141,7 @@ class OverseasCarrierDialog(tk.Toplevel):
         self.sim_info = ttk.Label(body, text=self._format_sim_summary(), wraplength=800, justify='left')
         self.sim_info.pack(anchor='w', pady=(0, 6))
 
-        self.extra_carriers_label = ttk.Label(body, text='', wraplength=800, justify='left', foreground='#9A610B')
+        self.extra_carriers_label = ttk.Label(body, text='', wraplength=800, justify='left', foreground='#9A5A12')
 
         # Offline Apache-2.0 catalog picker
         preset_frame = ttk.LabelFrame(body, text=tr('离线海外运营商参考库（Apache-2.0，共 {} 项）').format(len(self.catalog)), padding=8)

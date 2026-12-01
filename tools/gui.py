@@ -26,8 +26,8 @@ from storage_gui import open_storage
 from mac_help import CONNECTION_HINT, show_guide as show_mac_guide
 from auto_carrier_view import status_view as unified_status_view, restart_guidance as unified_restart_guidance
 
-BG, INK, MUTED = '#F2F5F9', '#18273F', '#62738B'
-BLUE, GREEN, AMBER, RED = '#235BD7', '#137860', '#9A610B', '#BA3C42'
+BG, INK, MUTED = '#F6F3EC', '#1C201D', '#555B55'
+BLUE, GREEN, AMBER, RED = '#9E4B2E', '#236542', '#9A5A12', '#9F3228'
 NAMES = {'model': tr('手机型号'), 'os': tr('系统版本'), 'root': tr('Root 环境'), 'native': tr('原生文件'),
          'sim': tr('SIM 就绪'), 'carrier': tr('运营商'), 'sim_route': tr('SIM 路线'), 'identity': tr('身份格式'),
          'lte': tr('4G 网络'), 'apn': tr('数据 APN'), 'carrier_config': tr('原厂数据配置'), 'experiment': tr('实测与试用'),

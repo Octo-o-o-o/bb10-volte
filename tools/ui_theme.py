@@ -5,8 +5,9 @@ import tkinter as tk
 from tkinter import ttk
 import zlib
 
-BG, INK, MUTED = '#F2F5F9', '#18273F', '#62738B'
-BLUE, BORDER = '#235BD7', '#D6DEE9'
+# OctoLab official Brand01 · 墨赭 palette (octoooo.com)
+BG, INK, MUTED = '#F6F3EC', '#1C201D', '#555B55'
+BLUE, BORDER = '#9E4B2E', '#DCDAD0'
 
 
 def _image(master, width, height, sample):
@@ -82,31 +83,31 @@ def _image_controls(root, style, font, scale, px):
                              *[(state, image) for state, image in states[1:]],
                              border=px(radius + 1), sticky='nsew')
 
-    neutral = [('', '#FFFFFF', BORDER), ('disabled', '#E9EDF3', '#E9EDF3'),
-               ('pressed', '#E4EBF5', '#B6C6DE'), ('focus', '#FFFFFF', BLUE),
-               ('active', '#F6F8FC', '#AEBED3')]
+    neutral = [('', '#FFFDFA', BORDER), ('disabled', '#EFECE3', '#EFECE3'),
+               ('pressed', '#EAE6DC', '#B8B4A9'), ('focus', '#FFFDFA', BLUE),
+               ('active', '#FAF7F1', '#949A91')]
     rounded('Surface.button', neutral)
-    rounded('Accent.button', [('', BLUE, BLUE), ('disabled', '#DCE5F5', '#DCE5F5'),
-                             ('pressed', '#17449F', '#17449F'), ('focus', BLUE, '#102E6D'),
-                             ('active', '#1C4FBE', '#1C4FBE')])
+    rounded('Accent.button', [('', BLUE, BLUE), ('disabled', '#E8D4C9', '#E8D4C9'),
+                             ('pressed', '#6E311C', '#6E311C'), ('focus', BLUE, '#592615'),
+                             ('active', '#843D24', '#843D24')])
     for name, element in (('TButton', 'Surface.button'), ('Accent.TButton', 'Accent.button')):
         style.layout(name, [(element, {'sticky': 'nsew', 'children': [
             ('Button.padding', {'sticky': 'nsew', 'children': [('Button.label', {'sticky': 'nsew'})]})]})])
         style.configure(name, font=(font, 11), padding=(px(14), px(9)), anchor='center',
-                        foreground='white' if name.startswith('Accent') else INK)
-        style.map(name, foreground=[('disabled', '#7C8BA0')])
+                        foreground='#FFFDFA' if name.startswith('Accent') else INK)
+        style.map(name, foreground=[('disabled', '#8B8F88')])
 
     for name in ('TEntry', 'TCombobox', 'TSpinbox'):
         style.configure(name, font=(font, 11), padding=(px(10), px(8)), foreground=INK,
-                        fieldbackground='white', selectbackground=BLUE, selectforeground='white',
+                        fieldbackground='#FFFDFA', selectbackground=BLUE, selectforeground='#FFFDFA',
                         borderwidth=0, arrowsize=px(16))
-        style.map(name, foreground=[('disabled', '#7C8BA0')],
-                  fieldbackground=[('disabled', '#E9EDF3'), ('readonly', '#FFFFFF')])
-    rounded('Surface.field', [('', '#FFFFFF', BORDER), ('disabled', '#E9EDF3', '#E9EDF3'),
-                              ('focus', '#FFFFFF', BLUE), ('active', '#FFFFFF', '#AEBED3')])
+        style.map(name, foreground=[('disabled', '#8B8F88')],
+                  fieldbackground=[('disabled', '#EFECE3'), ('readonly', '#FFFDFA')])
+    rounded('Surface.field', [('', '#FFFDFA', BORDER), ('disabled', '#EFECE3', '#EFECE3'),
+                              ('focus', '#FFFDFA', BLUE), ('active', '#FFFDFA', '#949A91')])
     style.layout('TEntry', [('Surface.field', {'sticky': 'nsew', 'children': [
         ('Entry.padding', {'sticky': 'nsew', 'children': [('Entry.textarea', {'sticky': 'nsew'})]})]})])
-    arrow, arrow_disabled = _chevron(root, scale, MUTED), _chevron(root, scale, '#99A6B8')
+    arrow, arrow_disabled = _chevron(root, scale, MUTED), _chevron(root, scale, '#949A91')
     images.extend((arrow, arrow_disabled))
     style.element_create('Surface.downarrow', 'image', arrow, ('disabled', arrow_disabled),
                          sticky='', width=px(30))
@@ -119,26 +120,26 @@ def _image_controls(root, style, font, scale, px):
         ('Menubutton.padding', {'sticky': 'nsew', 'children': [
             ('Menubutton.label', {'sticky': 'nsew'})]})]})])
     style.configure('TMenubutton', font=(font, 11), foreground=INK, padding=(px(13), px(9)))
-    style.map('TMenubutton', foreground=[('disabled', '#7C8BA0')])
+    style.map('TMenubutton', foreground=[('disabled', '#8B8F88')])
 
     for orientation, side in (('Vertical', 'top'), ('Horizontal', 'left')):
         thumb = orientation + '.Scrollbar.thumb'
-        rounded(thumb, [('', '#BAC6D6', '#BAC6D6'), ('pressed', '#71849F', '#71849F'),
-                        ('active', '#91A2B9', '#91A2B9')], radius=3)
+        rounded(thumb, [('', '#C5C1B6', '#C5C1B6'), ('pressed', '#616760', '#616760'),
+                        ('active', '#949A91', '#949A91')], radius=3)
         style.layout(orientation + '.TScrollbar', [
             (orientation + '.Scrollbar.trough', {'sticky': 'ns' if side == 'top' else 'ew',
              'children': [(thumb, {'sticky': 'nsew'})]})])
         style.configure(orientation + '.TScrollbar', troughcolor=BG, bordercolor=BG,
                         lightcolor=BG, darkcolor=BG, borderwidth=0, arrowsize=px(10))
 
-    rounded('Horizontal.Progressbar.trough', [('', '#E2E8F2', '#E2E8F2')], radius=2)
+    rounded('Horizontal.Progressbar.trough', [('', '#EAE6DC', '#EAE6DC')], radius=2)
     rounded('Horizontal.Progressbar.pbar', [('', BLUE, BLUE)], radius=2)
     style.layout('Horizontal.TProgressbar', [('Horizontal.Progressbar.trough', {'sticky': 'ew', 'children': [
         ('Horizontal.Progressbar.pbar', {'side': 'left', 'sticky': 'ns'})]})])
     style.configure('Horizontal.TProgressbar', thickness=px(4), borderwidth=0)
 
-    rounded('Surface.tab', [('', BG, BG), ('selected', '#FFFFFF', BORDER),
-                            ('focus', '#E8EEF7', BLUE), ('active', '#E8EEF7', '#E8EEF7')])
+    rounded('Surface.tab', [('', BG, BG), ('selected', '#FFFDFA', BORDER),
+                            ('focus', '#F3E7E0', BLUE), ('active', '#F3E7E0', '#F3E7E0')])
     style.layout('TNotebook.Tab', [('Surface.tab', {'sticky': 'nsew', 'children': [
         ('Notebook.padding', {'sticky': 'nsew', 'children': [
             ('Notebook.focus', {'sticky': 'nsew', 'children': [
@@ -157,35 +158,35 @@ def _windows_controls(style, font, px):
     for name in ('TButton', 'Accent.TButton', 'TMenubutton'):
         accent = name == 'Accent.TButton'
         style.configure(name, font=(font, 11), padding=(px(18), px(9)), anchor='center',
-                        foreground='white' if accent else INK,
-                        background=BLUE if accent else 'white',
-                        borderwidth=1, relief='flat', focuscolor='white' if accent else BLUE)
-        style.map(name, foreground=[('disabled', '#7C8BA0')],
-                  background=[('disabled', '#DCE5F5' if accent else '#E9EDF3'),
-                              ('pressed', '#17449F' if accent else '#E4EBF5'),
-                              ('active', '#1C4FBE' if accent else '#F6F8FC')],
-                  bordercolor=[('disabled', '#E9EDF3'), ('focus', '#102E6D' if accent else BLUE),
-                               ('active', '#AEBED3')],
+                        foreground='#FFFDFA' if accent else INK,
+                        background=BLUE if accent else '#FFFDFA',
+                        borderwidth=1, relief='flat', focuscolor='#FFFDFA' if accent else BLUE)
+        style.map(name, foreground=[('disabled', '#8B8F88')],
+                  background=[('disabled', '#E8D4C9' if accent else '#EFECE3'),
+                              ('pressed', '#6E311C' if accent else '#EAE6DC'),
+                              ('active', '#843D24' if accent else '#FAF7F1')],
+                  bordercolor=[('disabled', '#EFECE3'), ('focus', '#592615' if accent else BLUE),
+                               ('active', '#949A91')],
                   lightcolor=[('focus', BLUE)], darkcolor=[('focus', BLUE)])
     for name in ('TEntry', 'TCombobox', 'TSpinbox'):
         style.configure(name, font=(font, 11), padding=(px(10), px(8)), foreground=INK,
-                        fieldbackground='white', selectbackground=BLUE, selectforeground='white',
+                        fieldbackground='#FFFDFA', selectbackground=BLUE, selectforeground='#FFFDFA',
                         borderwidth=1, arrowsize=px(16), arrowcolor=MUTED)
-        style.map(name, foreground=[('disabled', '#7C8BA0')],
-                  fieldbackground=[('disabled', '#E9EDF3'), ('readonly', 'white')],
-                  background=[('disabled', '#E9EDF3'), ('readonly', 'white')],
+        style.map(name, foreground=[('disabled', '#8B8F88')],
+                  fieldbackground=[('disabled', '#EFECE3'), ('readonly', '#FFFDFA')],
+                  background=[('disabled', '#EFECE3'), ('readonly', '#FFFDFA')],
                   bordercolor=[('focus', BLUE)], lightcolor=[('focus', BLUE)],
-                  darkcolor=[('focus', BLUE)], arrowcolor=[('disabled', '#99A6B8')])
+                  darkcolor=[('focus', BLUE)], arrowcolor=[('disabled', '#949A91')])
     for orientation, sticky in (('Vertical', 'ns'), ('Horizontal', 'ew')):
         name = orientation + '.TScrollbar'
         style.layout(name, [(orientation + '.Scrollbar.trough', {'sticky': sticky,
             'children': [(orientation + '.Scrollbar.thumb', {'sticky': 'nsew'})]})])
-        style.configure(name, background='#BAC6D6', troughcolor=BG, bordercolor=BG,
-                        lightcolor='#BAC6D6', darkcolor='#BAC6D6', borderwidth=0,
+        style.configure(name, background='#C5C1B6', troughcolor=BG, bordercolor=BG,
+                        lightcolor='#C5C1B6', darkcolor='#C5C1B6', borderwidth=0,
                         arrowsize=px(10), gripcount=0)
-        style.map(name, background=[('pressed', '#71849F'), ('active', '#91A2B9')])
-    style.configure('Horizontal.TProgressbar', background=BLUE, troughcolor='#E2E8F2',
-                    lightcolor=BLUE, darkcolor=BLUE, bordercolor='#E2E8F2',
+        style.map(name, background=[('pressed', '#616760'), ('active', '#949A91')])
+    style.configure('Horizontal.TProgressbar', background=BLUE, troughcolor='#EAE6DC',
+                    lightcolor=BLUE, darkcolor=BLUE, bordercolor='#EAE6DC',
                     thickness=px(4), borderwidth=0)
 
 
@@ -209,23 +210,23 @@ def apply_theme(root, font):
     style.configure('TFrame', background=BG)
     style.configure('TLabel', background=BG, foreground=INK, font=(font, 11))
     style.configure('TCheckbutton', font=(font, 11), background=BG, foreground=INK,
-                    padding=(0, px(4)), indicatorbackground='white', indicatorforeground=BLUE,
+                    padding=(0, px(4)), indicatorbackground='#FFFDFA', indicatorforeground=BLUE,
                     indicatormargin=(0, 0, px(7), 0), borderwidth=1)
-    style.map('TCheckbutton', background=[('active', BG)], foreground=[('disabled', '#7C8BA0')])
+    style.map('TCheckbutton', background=[('active', BG)], foreground=[('disabled', '#8B8F88')])
     style.configure('TNotebook', background=BG, borderwidth=0, tabmargins=(0, 0, 0, px(12)))
     style.configure('TNotebook', bordercolor=BG, lightcolor=BG, darkcolor=BG)
     style.configure('TNotebook.Tab', font=(font, 11), padding=(px(16), px(9)),
                     background=BG, foreground=MUTED, borderwidth=0)
-    style.map('TNotebook.Tab', background=[('selected', 'white'), ('active', '#E8EEF7')],
+    style.map('TNotebook.Tab', background=[('selected', '#FFFDFA'), ('active', '#F3E7E0')],
               foreground=[('selected', BLUE)])
-    style.configure('Treeview', font=(font, 12), rowheight=px(34), background='white',
-                    fieldbackground='white', foreground=INK, borderwidth=0)
-    style.configure('Treeview.Heading', font=(font, 11, 'bold'), background='#EDF1F7',
+    style.configure('Treeview', font=(font, 12), rowheight=px(34), background='#FFFDFA',
+                    fieldbackground='#FFFDFA', foreground=INK, borderwidth=0)
+    style.configure('Treeview.Heading', font=(font, 11, 'bold'), background='#EFECE3',
                     foreground=INK, padding=px(9), relief='flat')
-    style.map('Treeview', background=[('selected', '#E4EDFF')], foreground=[('selected', INK)])
+    style.map('Treeview', background=[('selected', '#F3E7E0')], foreground=[('selected', INK)])
     style.configure('TSeparator', background=BORDER)
-    for option, value in (('Font', (font, 11)), ('background', 'white'), ('foreground', INK),
-                          ('selectBackground', '#E4EDFF'), ('selectForeground', INK),
+    for option, value in (('Font', (font, 11)), ('background', '#FFFDFA'), ('foreground', INK),
+                          ('selectBackground', '#F3E7E0'), ('selectForeground', INK),
                           ('relief', 'flat'), ('borderWidth', 0), ('highlightThickness', 0)):
         root.option_add('*TCombobox*Listbox.' + option, value)
     return style

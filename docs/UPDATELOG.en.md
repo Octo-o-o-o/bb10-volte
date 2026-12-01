@@ -1,3 +1,11 @@
+# r65 / mobile 0.2.7.0
+
+- Unified OctoLab (`octoooo.com`) Brand01 ("Ink & Copper") app icon (obsidian rounded-square tile `#1C211D`, ivory seven-piece emblem, and copper `4G`) and updated official OctoLab mark across desktop, native mobile BAR, and website.
+- Switched the Windows desktop GUI (`ui_theme.py`, `gui.py`, and dialogs) and all light, dark, and BB10 WebKit pages of `bb10-volte.octoooo.com` to the official `octoooo.com` Brand01 palette, and updated companion BB10 Call Recorder links to `v0.1.0-r2` (BAR `0.1.0.2`).
+- Device-side `device/` engine payload is byte-identical to `r64`, preserving overseas multi-RAT defaults, opt-in `lte_only`, mainland China carrier logic, and original 4-file backups.
+
+[Release notes](RELEASE-r65.en.md)
+
 # r64 / mobile 0.2.6.0
 
 - Overseas (`non-460`) trials now preserve the phone's stock multi-RAT mode by default (skipping forced `LTE-only = 16` in `ensure_lte_mode`, fixing the Issue #10 Verizon `SQC100-5` / KT `450-08` cellular regression, and cleanly releasing any prior owned LTE-only override). Mainland China (`460-*`) behavior is unchanged.

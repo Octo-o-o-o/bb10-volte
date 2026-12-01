@@ -13,8 +13,8 @@ from support_config import (AMOUNTS, CONTACT_EMAIL, OCTOLAB_URL, PROJECT_WEBSITE
                             receipt_image, receipt_view)
 from ui_theme import BG, BLUE, INK, MUTED
 
-GREEN = '#137860'
-PALE_GREEN = '#E8F5EE'
+GREEN = '#236542'
+PALE_GREEN = '#E5F1EA'
 
 
 class CompletionDialog(tk.Toplevel):
@@ -136,18 +136,18 @@ class CompletionDialog(tk.Toplevel):
 
     def draw_phone(self, parent):
         art = tk.Canvas(parent, width=114, height=78, bg=PALE_GREEN, highlightthickness=0)
-        for x, y, color in ((24, 22, '#C49643'), (132, 43, GREEN), (28, 84, BLUE), (124, 10, GREEN)):
+        for x, y, color in ((24, 22, '#B76546'), (132, 43, GREEN), (28, 84, BLUE), (124, 10, GREEN)):
             art.create_line(x - 4, y, x + 4, y, fill=color, width=2)
             art.create_line(x, y - 4, x, y + 4, fill=color, width=2)
-        art.create_oval(37, 8, 121, 96, fill='#D2EBDD', outline='')
+        art.create_oval(37, 8, 121, 96, fill='#D5E8DC', outline='')
         art.create_rectangle(55, 6, 103, 97, fill=INK, outline=INK, width=3)
-        art.create_line(70, 13, 87, 13, fill='#A4B8C5', width=2)
-        art.create_rectangle(60, 21, 98, 65, fill='#F7FCF9', outline='')
+        art.create_line(70, 13, 87, 13, fill='#949A91', width=2)
+        art.create_rectangle(60, 21, 98, 65, fill='#FFFDFA', outline='')
         art.create_line(68, 43, 76, 51, 91, 34, fill=GREEN, width=4, joinstyle='round')
         for row in range(3):
             for col in range(5):
                 x, y = 61 + col * 7, 73 + row * 6
-                art.create_rectangle(x, y, x + 4, y + 2, fill='#B7C9CE', outline='')
+                art.create_rectangle(x, y, x + 4, y + 2, fill='#C5C1B6', outline='')
         art.scale('all', 0, 0, .73, .73)
         return art
 

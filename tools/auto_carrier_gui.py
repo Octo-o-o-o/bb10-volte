@@ -55,7 +55,7 @@ class AutoCarrierWindow:
                                 wraplength=700, justify='left')
         self.status.pack(anchor='w', pady=(6, 8))
         self.overseas_bar = ttk.Frame(box)
-        self.overseas_label = ttk.Label(self.overseas_bar, text='', wraplength=520, justify='left', foreground='#9A610B')
+        self.overseas_label = ttk.Label(self.overseas_bar, text='', wraplength=520, justify='left', foreground='#9A5A12')
         self.overseas_label.pack(side='left', fill='x', expand=True, padx=(0, 8))
         self.overseas_button = ttk.Button(self.overseas_bar, text=tr('配置海外运营商…'), command=self.open_overseas_dialog)
         self.overseas_button.pack(side='right')

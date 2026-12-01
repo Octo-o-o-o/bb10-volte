@@ -1,3 +1,11 @@
+# r65 / 手机版 0.2.7.0
+
+- 统一 OctoLab（`octoooo.com`）官方「Brand01 · 墨赭」应用图标（透明圆角墨石底板 `#1C211D` + 宣纸白七点几何徽章 + 右上角品牌赤铜 `4G`）与新版 OctoLab 官方支持徽标。
+- Windows 桌面客户端（`ui_theme.py`、`gui.py` 及对话框）与 `bb10-volte.octoooo.com` 官网浅色/深色/BB10 手机页全面切换为 `octoooo.com` 官方「墨赭」配色，并同步配套「BB10 通话录音」入口至 `v0.1.0-r2`（BAR `0.1.0.2`）。
+- 设备侧 `device/` 核心脚本与 `r64` 逐字节一致，完整保留 `r64` 海外多模默认配置、可选 `lte_only`、大陆三网逻辑及 4 份原厂备份。
+
+[Release notes](RELEASE-r65.md)
+
 # r64 / 手机版 0.2.6.0
 
 - 海外（非 `460`）试测配置默认保留原厂多模网络配置（跳过 `ensure_lte_mode` 强锁 `LTE-only=16`，修复美版 Verizon Classic `SQC100-5` 在韩国 KT `450-08` 上因强锁 `LTE-only` 导致的蜂窝掉网回归，并在升级/切换时自动释放先前遗留的锁定）；中国大陆 `460-*` 行为零改动。

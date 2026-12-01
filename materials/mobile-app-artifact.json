@@ -1,26 +1,26 @@
 {
   "schema": 1,
-  "version": "0.2.6.0",
+  "version": "0.2.7.0",
   "identity": {
     "Package-Name": "com.octolab.bb10volte",
     "Package-Id": "testDev_b_bb10volte7b237e48",
     "Package-Author-Id": "gYAOctoLabBB10VoLTE20261102",
     "Package-Architecture": "armle-v7",
-    "Package-Version": "0.2.6.0",
+    "Package-Version": "0.2.7.0",
     "Application-Id": "testDev_b_bb10volte7b237e48",
-    "Application-Version": "0.2.6.0"
+    "Application-Version": "0.2.7.0"
   },
-  "filename": "bb10-volte-0.2.6.0.bar",
-  "bar_sha256": "7f5ade37301d8089acb902896ccbdb950638c169fee4274322508fadfb21a66e",
-  "bar_size": 704073,
-  "platform_manifest_sha256": "33338204059b420b4c32eb02197045b0cecacc47555103f4f88d02ab014f5a87",
+  "filename": "bb10-volte.bar",
+  "bar_sha256": "0f3e26f6ac3fbb7019875aba8f09d0dfb9c03b358a946436a282c9f06ef844b8",
+  "bar_size": 699659,
+  "platform_manifest_sha256": "b2ebf2c4e75c98a9c1559eb61fd94f4b1f55a00642cf9ef95ba9d9f53117cfdc",
   "installed_files": {
     "META-INF/MANIFEST.MF": {
-      "sha256": "33338204059b420b4c32eb02197045b0cecacc47555103f4f88d02ab014f5a87",
+      "sha256": "b2ebf2c4e75c98a9c1559eb61fd94f4b1f55a00642cf9ef95ba9d9f53117cfdc",
       "size": 12372
     },
     "native/bar-descriptor.build.xml": {
-      "sha256": "74ebe2f6951b397470478958a0bbad8c86912a92fd23c6f56318a54b0c7d10da",
+      "sha256": "250d51f53da93566b0428c5c70d7b7e1841c7923c25dcb1bfa612eb1a995459b",
       "size": 1057
     },
     "native/assets/CallCheck.qml": {
@@ -32,8 +32,8 @@
       "size": 3971
     },
     "native/assets/icon.png": {
-      "sha256": "2de547891d9762cda4f82b495ff388b6f7077e552adf093465e721c5544805e9",
-      "size": 6304
+      "sha256": "373074fa725ba2650e7d7099f1ea6da1c231d6005d2844cd9e2474ba2f5779a0",
+      "size": 7683
     },
     "native/assets/main.qml": {
       "sha256": "9d6b6ebe6fac5524b7d4b50c3e83148514f5d8bc6b6be3a3f5d14fe95366f38a",
@@ -44,11 +44,11 @@
       "size": 10621
     },
     "native/assets/manifest.json": {
-      "sha256": "d299ea6532e8a07303d75102bef89a13d4bff72c15ed80695817b823206054f8",
+      "sha256": "d6a8586c41ddb6cb20091293c37c5ed0b97c822bfb82eeea06af13283b16a61d",
       "size": 5423
     },
     "native/assets/manifest.sig.json": {
-      "sha256": "6a58c9497d0ff1f6608a3d0dd5525c4682565f87fbe6d89a63b65c329eb3b4c1",
+      "sha256": "bc01d19b6aa0eabbccd690591129605ae22041d016aa71e383233109f6b6c976",
       "size": 643
     },
     "native/assets/materials/APACHE-2.0.txt": {
@@ -184,7 +184,7 @@
       "size": 1760
     },
     "native/assets/payload/payload.json": {
-      "sha256": "ce0de4c00b8f72437725b112ea8d667fe1bc6eb5651d69fef911e65ba5cd03b7",
+      "sha256": "d4135683e96f15955cfbf75ff3fcc8a32258145137f48a3df859cd208a02bea1",
       "size": 1931
     },
     "native/assets/profiles/china-mobile.json": {
@@ -208,7 +208,7 @@
       "size": 1290
     },
     "native/assets/runtime/entry.py": {
-      "sha256": "2016e82e860297022d2ba960741d733bb38fbf93b4a74895cf6635afb1c4e371",
+      "sha256": "18cc2ced196daf4567d83d41e9bd32c3902e845f46631eab7df24133d68a8c6c",
       "size": 27412
     },
     "native/assets/runtime/job-launcher": {
@@ -248,8 +248,8 @@
       "size": 14002
     },
     "native/assets/support/octoooo-favicon.png": {
-      "sha256": "9b1394343a3e25e3f320e96a8500ad395e833c55b3038b9f1a5876d54ce874bc",
-      "size": 8848
+      "sha256": "f5b80a21d0bb180ebb6b0d0dba5f0f33d5aaff5f8a1af29ab1214245129a98f7",
+      "size": 2898
     },
     "native/assets/support/wechat-19_90.png": {
       "sha256": "68f4197be901c6034a2332326a2ee6a440d2e51ebf062d7724c32de68e3515eb",
@@ -272,7 +272,7 @@
       "size": 7504
     },
     "native/bb10volte": {
-      "sha256": "72f20cbb558b98c7fd860b3ac0af642d088858bc536418cefb60e9bd55e2654d",
+      "sha256": "7da15fd5daf5e782c8b730f0817e9a5b33cf0be66cdade557a72cd9bf3890468",
       "size": 801256
     }
   },

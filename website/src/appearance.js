@@ -26,5 +26,5 @@
   root.dataset.appearance = preference;
   root.dataset.theme = resolved;
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  if (themeColor) themeColor.content = resolved === 'dark' ? '#171d19' : '#f4f5f0';
+  if (themeColor) themeColor.content = resolved === 'dark' ? '#121613' : '#F6F3EC';
 })();

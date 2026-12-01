@@ -2,16 +2,17 @@
 
 **macOS maintenance ended (2026-11-09):** Due to limited maintenance capacity, **v0.5.0-r43 is the final macOS release**. No further maintenance or updates will be provided for macOS. Its installer and source remain available to download. This change does not affect Windows or the phone app.
 
-**Desktop r64 · mobile 0.2.6.0.** Q10, Q20, Passport and P’9983 keep one-click mainland China profiles and include an offline global overseas carrier reference catalog (Apache-2.0 Schema 2, 297 entries) plus custom experimental configuration. Overseas trials now preserve stock multi-RAT cellular mode by default (with an opt-in Force LTE-only setting), while mainland China `460` behavior is unchanged. The app labels untested carriers.
+**Desktop r65 · mobile 0.2.7.0.** Q10, Q20, Passport and P’9983 keep one-click mainland China profiles and include an offline global overseas carrier reference catalog (Apache-2.0 Schema 2, 297 entries) plus custom experimental configuration. Overseas trials now preserve stock multi-RAT cellular mode by default (with an opt-in Force LTE-only setting), while mainland China `460` behavior is unchanged. The app labels untested carriers.
 
 The owner reports all three carriers passed on SQC100-1 and P’9983 SQK100-1. SQK100-2 is untested. SQW100-2 has no confirmed identity. You still need Root, OS 10.3.3.3216, matching native files and a backup you can restore.
 
-[Model table](docs/COMPATIBILITY.en.md) · [Release notes](docs/RELEASE-r64.en.md)
+[Model table](docs/COMPATIBILITY.en.md) · [Release notes](docs/RELEASE-r65.en.md)
 
 Read the [network waiting, safe retry and optional selection guide](docs/NETWORK-RESILIENCE.en.md). The behavior remains in the current Windows download; device validation remains pending.
 
 ## What changed
 
+- Unified OctoLab (`octoooo.com`) Brand01 ("Ink & Copper") app icon, Windows desktop GUI theme, and website palette, rebuilding the native mobile BAR as `0.2.7.0` and updating companion Call Recorder links to `v0.1.0-r2` (device engine payload is unchanged from `r64`).
 - Overseas (`operator == 'other'` / non-`460`) trials now preserve the baseband's stock multi-RAT mode by default instead of unconditionally forcing `LTE-only` via `ensure_lte_mode()`, releasing any stale owned `LTE-only` lock from earlier builds to avoid cellular drop-offs on global/Verizon-based modems and preserve CSFB. An explicit opt-in `lte_only` toggle (off by default) is available in Schema 2, Desktop Advanced settings, CLI, and the native mobile `0.2.6.0` editor.
 - Mainland China (`460-*`) network preparation and LTE protection remain completely unchanged.
 - Registers the `r60`–`r63` / mobile `0.2.5.0` payload digest in `PREVIOUS_PAYLOADS` for in-place upgrade to `r64` / `0.2.6.0` while preserving the original 4-file pre-install backups.
@@ -62,10 +63,10 @@ If GitHub is blocked, use the website’s Cloudflare R2 copy. Both are the same 
 
 | File | R2 direct download | GitHub alternative |
 | --- | --- | --- |
-| Windows x64 EXE | [Download](https://bb10-downloads.octoooo.com/v0.5.0-r64/bb10-volte-0.5.0-r64-windows-x64.exe) | [Download](https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r64/bb10-volte-0.5.0-r64-windows-x64.exe) |
+| Windows x64 EXE | [Download](https://bb10-downloads.octoooo.com/v0.5.0-r65/bb10-volte-0.5.0-r65-windows-x64.exe) | [Download](https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r65/bb10-volte-0.5.0-r65-windows-x64.exe) |
 | macOS universal DMG (final: r43) | [Download](https://bb10-downloads.octoooo.com/v0.5.0-r43/bb10-volte-0.5.0-r43-macos-universal.dmg) | [Download](https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r43/bb10-volte-0.5.0-r43-macos-universal.dmg) |
-| Full source ZIP, including website | [Download](https://bb10-downloads.octoooo.com/v0.5.0-r64/bb10-volte-0.5.0-r64-experimental.zip) | [Download](https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r64/bb10-volte-0.5.0-r64-experimental.zip) |
-| SHA-256 checksums | [View](https://bb10-downloads.octoooo.com/v0.5.0-r64/SHA256SUMS.txt) | [View](https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r64/SHA256SUMS.txt) |
+| Full source ZIP, including website | [Download](https://bb10-downloads.octoooo.com/v0.5.0-r65/bb10-volte-0.5.0-r65-experimental.zip) | [Download](https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r65/bb10-volte-0.5.0-r65-experimental.zip) |
+| SHA-256 checksums | [View](https://bb10-downloads.octoooo.com/v0.5.0-r65/SHA256SUMS.txt) | [View](https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r65/SHA256SUMS.txt) |
 
 EXE and DMG include Python and Tk. Windows includes SSH/SCP; Mac uses the system tools. The Windows EXE has no Authenticode publisher signature. The Mac app and DMG have Developer ID signatures, notarization and stapled tickets; Intel architecture is checked inside the package but has not run on Intel hardware. r14 adds Mac/Q20 first Root plus SMS and short bidirectional calls on Q20/Unicom and Passport/Mobile.
 

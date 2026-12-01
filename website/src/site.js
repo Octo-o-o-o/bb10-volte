@@ -1,7 +1,7 @@
 export const REPOSITORY_URL = 'https://github.com/Octo-o-o-o/bb10-volte';
 export const RELEASE_KEYS = ['windows', 'windows-sha', 'mac', 'mac-sha', 'source', 'source-sha'];
 // Update these together with the static HTML only after both copies are verified.
-export const RELEASE_TAG = 'v0.5.0-r64';
+export const RELEASE_TAG = 'v0.5.0-r65';
 // macOS maintenance ended on 2026-11-09. Do not advance with Windows releases.
 export const MACOS_RELEASE_TAG = 'v0.5.0-r43';
 export const MIRROR_BASE = 'https://bb10-downloads.octoooo.com';
@@ -86,7 +86,7 @@ function initializeAppearance() {
     root.dataset.theme = resolved;
     select.value = preference;
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = resolved === 'dark' ? '#171d19' : '#f4f5f0';
+    if (themeColor) themeColor.content = resolved === 'dark' ? '#121613' : '#F6F3EC';
     if (save) {
       try { localStorage.setItem('bb10-volte-theme', preference); } catch {}
     }

@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "bb10-unified-carriers-v1",
   "version": "0.5.0",
-  "desktop_revision": 64,
+  "desktop_revision": 65,
   "files": {
     "device/native.py": "a8055a901e26781c66f77c940b37faecd0843ee10ee2bef9da3715dbebdb0dd4",
     "device/profiles.py": "88e2e7b9ef35dc7b5bfb6aacf58d42b9c2d7a80067f3f9690ca3ccb3adec8d21",
