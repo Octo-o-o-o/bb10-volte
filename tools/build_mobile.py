@@ -50,8 +50,8 @@ def build(key, version=MOBILE_VERSION):
     ET.fromstring(descriptor)
     (source / 'bar-descriptor.build.xml').write_text(descriptor, encoding='utf-8', newline='\n')
     subprocess.run(command + ['blackberry-nativepackager', '-devMode', '-package',
-        'build/com.octolab.bb10volte.bar', 'bar-descriptor.build.xml', '-configuration', 'Device-Debug'], check=True)
-    bar = source / 'build/com.octolab.bb10volte.bar'
+        'build/com.octoooo.bb10volte.bar', 'bar-descriptor.build.xml', '-configuration', 'Device-Debug'], check=True)
+    bar = source / 'build/com.octoooo.bb10volte.bar'
     if not bar.is_file():
         raise RuntimeError('The native builder did not produce the expected BAR')
     return package(key, version, bar)

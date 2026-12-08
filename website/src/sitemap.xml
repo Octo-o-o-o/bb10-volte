@@ -1,17 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bb10-volte.octoooo.com/</loc></url>
-  <url><loc>https://bb10-volte.octoooo.com/guide</loc></url>
-  <url><loc>https://bb10-volte.octoooo.com/mobile.html</loc></url>
-  <url><loc>https://bb10-volte.octoooo.com/en/</loc></url>
-  <url><loc>https://bb10-volte.octoooo.com/en/guide</loc></url>
-  <url><loc>https://bb10-volte.octoooo.com/en/mobile.html</loc></url>
-  <url><loc>https://bb10-volte.octoooo.com/trials</loc></url>
-  <url><loc>https://bb10-volte.octoooo.com/en/trials</loc></url>
-<url><loc>https://bb10-volte.octoooo.com/guides.html</loc></url>
-<url><loc>https://bb10-volte.octoooo.com/mobile-installer.html</loc></url>
-<url><loc>https://bb10-volte.octoooo.com/mobile-manual.html</loc></url>
-<url><loc>https://bb10-volte.octoooo.com/en/guides.html</loc></url>
-<url><loc>https://bb10-volte.octoooo.com/en/mobile-installer.html</loc></url>
-<url><loc>https://bb10-volte.octoooo.com/en/mobile-manual.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://bb10-volte.octoooo.com/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/"/>
+  </url>
+  <url>
+    <loc>https://bb10-volte.octoooo.com/en/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/"/>
+  </url>
+  <url>
+    <loc>https://bb10-volte.octoooo.com/guide</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/guide"/>
+  </url>
+  <url>
+    <loc>https://bb10-volte.octoooo.com/en/guide</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/guide"/>
+  </url>
+  <url>
+    <loc>https://bb10-volte.octoooo.com/guides</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/guides"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/guides"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/guides"/>
+  </url>
+  <url>
+    <loc>https://bb10-volte.octoooo.com/en/guides</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/guides"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/guides"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/guides"/>
+  </url>
+  <url>
+    <loc>https://bb10-volte.octoooo.com/mobile</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/mobile"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/mobile"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/mobile"/>
+  </url>
+  <url>
+    <loc>https://bb10-volte.octoooo.com/en/mobile</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/mobile"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/mobile"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/mobile"/>
+  </url>
+  <url>
+    <loc>https://bb10-volte.octoooo.com/mobile-installer</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/mobile-installer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/mobile-installer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/mobile-installer"/>
+  </url>
+  <url>
+    <loc>https://bb10-volte.octoooo.com/en/mobile-installer</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/mobile-installer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/mobile-installer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/mobile-installer"/>
+  </url>
+  <url>
+    <loc>https://bb10-volte.octoooo.com/mobile-manual</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/mobile-manual"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/mobile-manual"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/mobile-manual"/>
+  </url>
+  <url>
+    <loc>https://bb10-volte.octoooo.com/en/mobile-manual</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/mobile-manual"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/mobile-manual"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/mobile-manual"/>
+  </url>
+  <url>
+    <loc>https://bb10-volte.octoooo.com/trials</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/trials"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/trials"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/trials"/>
+  </url>
+  <url>
+    <loc>https://bb10-volte.octoooo.com/en/trials</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/trials"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/trials"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/trials"/>
+  </url>
 </urlset>

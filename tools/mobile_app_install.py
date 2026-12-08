@@ -66,9 +66,9 @@ def make_release_pin(bar, destination):
         identity_keys = ('Package-Name', 'Package-Id', 'Package-Author-Id', 'Package-Architecture',
                          'Package-Version', 'Application-Id', 'Application-Version')
         identity = {key: info[key] for key in identity_keys}
-        if (identity['Package-Name'] != 'com.octolab.bb10volte' or
-                identity['Package-Author-Id'] != 'gYAOctoLabBB10VoLTE20261102' or
-                identity['Package-Id'] != 'testDev_b_bb10volte7b237e48' or
+        if (identity['Package-Name'] != 'com.octoooo.bb10volte' or
+                identity['Package-Author-Id'] != 'gYAOctooooBB10Vlt2026120201' or
+                identity['Package-Id'] != 'testDev_o_bb10volte4200b0ca' or
                 identity['Application-Id'] != identity['Package-Id'] or
                 identity['Package-Architecture'] != 'armle-v7' or
                 identity['Package-Version'] != identity['Application-Version']):

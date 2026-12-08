@@ -74,6 +74,8 @@ def runtime_data():
                   'materials/q20-peer-telecom-comparison-2026-10-31.json'})
     names.update(p.relative_to(ROOT).as_posix() for p in (ROOT / 'profiles').glob('*.json'))
     names.update(p.relative_to(ROOT).as_posix() for p in (ROOT / 'docs').glob('*.md'))
+    if (ROOT / 'i18n/desktop').is_dir():
+        names.update(p.relative_to(ROOT).as_posix() for p in (ROOT / 'i18n/desktop').glob('*.json'))
     names.add(SUPPORT_ICON)
     names.update(bundled_receipt_images(ROOT))
     return sorted(names)

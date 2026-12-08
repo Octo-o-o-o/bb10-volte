@@ -29,7 +29,8 @@ TRIAL_OPERATORS = {'mobile': ('00', ['cmnet']), 'unicom': ('01', ['3gnet']),
 # does not assert that every possible location has incompatible radio coverage.
 # Historical failed trials are evidence, not an activation veto.
 UNSUPPORTED_OPERATORS = {}
-OPTIONAL_IMS_KEYS = ('always_on', 'request_signalling_bearer_via_pco', 'disable_dad', 'ir92', 'ims_pps')
+OPTIONAL_IMS_KEYS = ('always_on', 'request_signalling_bearer_via_pco', 'disable_dad',
+                     'protect_routing', 'ir92', 'ims_pps')
 IR92_KEYS = ('UsePreconditions', 'SMS_Format', 'amr_modeset_list', 'amrwb_modeset_list')
 IMS_PPS_KEYS = ('SilentRedial', 'SIP_Timer_CSFB', 'IPsec', 'SIP_transport', 'RegExpiration')
 UE_USAGE_MODES = ('auto', 'voice_centric', 'data_centric')
@@ -63,7 +64,7 @@ def _validate_modeset(value, max_mode):
 def _validate_optional_ims(ims, need):
     extra = set(ims) - set(DEFAULT['ims'])
     need(extra <= set(OPTIONAL_IMS_KEYS), 'ims keys')
-    for flag in ('always_on', 'request_signalling_bearer_via_pco', 'disable_dad'):
+    for flag in ('always_on', 'request_signalling_bearer_via_pco', 'disable_dad', 'protect_routing'):
         if flag in ims:
             need(type(ims[flag]) is bool, 'ims.' + flag)
     if 'ir92' in ims:
@@ -284,10 +285,27 @@ def identity_matches(imsi, mcc, mnc):
             match(r'[0-9]{15}', imsi) and imsi.startswith(mcc + mnc))
 
 
+def protect_routing_enabled(profile):
+    """Keep IMS routing protected except on China Unicom, where that blocks the PDN.
+
+    Absent means Unicom (460-01/06/09) is routable and every other carrier stays
+    protected. An explicit boolean always wins, including an Unicom trial that
+    opts back into protection.
+    """
+    p = validate(profile)
+    if 'protect_routing' in p['ims']:
+        return bool(p['ims']['protect_routing'])
+    mncs = p['carrier']['mncs']
+    unicom = (p['carrier']['mcc'] == '460' and isinstance(mncs, list) and bool(mncs) and
+              set(mncs) <= set(OPERATOR_MNCS['unicom']))
+    return not unicom
+
+
 def ims_section(profile):
     p = validate(profile)
     # Only schema-validated APN/type text is interpolated, never identity or XML.
     always_on = 'true' if p['ims'].get('always_on', True) else 'false'
+    protect = 'true' if protect_routing_enabled(p) else 'false'
     disable_dad = '<DisableDAD>true</DisableDAD>' if p['ims'].get('disable_dad') else ''
     sig_pco = ('<RequestSignallingBearerViaPCO>true</RequestSignallingBearerViaPCO>'
                if p['ims'].get('request_signalling_bearer_via_pco') else '')
@@ -298,14 +316,14 @@ def ims_section(profile):
       <AppModifiable>false</AppModifiable>
       <LTEAttachService>false</LTEAttachService>
       <NetworkInterfaceConfiguration><IPConfiguration>
-        <Type>{family}</Type><ProtectRouting>true</ProtectRouting>{disable_dad}
+        <Type>{family}</Type><ProtectRouting>{protect}</ProtectRouting>{disable_dad}
       </IPConfiguration></NetworkInterfaceConfiguration>
       <BearerManagementTimer/>
       <RadioAccessTechnology><NetworkServiceFilter>LTE</NetworkServiceFilter><APN>{apn}</APN></RadioAccessTechnology>
       <IMSConfiguration><RequestPCSCFViaPCO>true</RequestPCSCFViaPCO>{sig_pco}</IMSConfiguration>
       <EPDGConfiguration/>
     </ServiceConfiguration>'''.format(
-        always_on=always_on, family=p['ims']['ip_family'], disable_dad=disable_dad,
+        always_on=always_on, protect=protect, family=p['ims']['ip_family'], disable_dad=disable_dad,
         apn=p['ims']['apn'], sig_pco=sig_pco)).encode('ascii')
 
 

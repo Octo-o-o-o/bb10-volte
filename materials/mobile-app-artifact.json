@@ -1,54 +1,70 @@
 {
   "schema": 1,
-  "version": "0.2.7.0",
+  "version": "0.2.9.0",
   "identity": {
-    "Package-Name": "com.octolab.bb10volte",
-    "Package-Id": "testDev_b_bb10volte7b237e48",
-    "Package-Author-Id": "gYAOctoLabBB10VoLTE20261102",
+    "Package-Name": "com.octoooo.bb10volte",
+    "Package-Id": "testDev_o_bb10volte4200b0ca",
+    "Package-Author-Id": "gYAOctooooBB10Vlt2026120201",
     "Package-Architecture": "armle-v7",
-    "Package-Version": "0.2.7.0",
-    "Application-Id": "testDev_b_bb10volte7b237e48",
-    "Application-Version": "0.2.7.0"
+    "Package-Version": "0.2.9.0",
+    "Application-Id": "testDev_o_bb10volte4200b0ca",
+    "Application-Version": "0.2.9.0"
   },
   "filename": "bb10-volte.bar",
-  "bar_sha256": "0f3e26f6ac3fbb7019875aba8f09d0dfb9c03b358a946436a282c9f06ef844b8",
-  "bar_size": 699659,
-  "platform_manifest_sha256": "b2ebf2c4e75c98a9c1559eb61fd94f4b1f55a00642cf9ef95ba9d9f53117cfdc",
+  "bar_sha256": "f5eefd7291bc8d36a2d9392b75a86c97328470408511ae6b35c5f03961564d4f",
+  "bar_size": 768139,
+  "platform_manifest_sha256": "ebf826ae303d2b9b3d1de24b65bcfdd029624b54b8e22ec412c1e5d5dc418695",
   "installed_files": {
     "META-INF/MANIFEST.MF": {
-      "sha256": "b2ebf2c4e75c98a9c1559eb61fd94f4b1f55a00642cf9ef95ba9d9f53117cfdc",
-      "size": 12372
+      "sha256": "ebf826ae303d2b9b3d1de24b65bcfdd029624b54b8e22ec412c1e5d5dc418695",
+      "size": 13064
+    },
+    "META-INF/MANIFEST_zh.bbr": {
+      "sha256": "bb88ecfa6b754876a535bd21559ab970ee0d508f90bfdbb8fc117952091d6875",
+      "size": 253
+    },
+    "META-INF/MANIFEST_en.bbr": {
+      "sha256": "de9e8d1553ccf80415d89daea9621c57c9c595b16bc9143a8b6f6556e82caf05",
+      "size": 227
     },
     "native/bar-descriptor.build.xml": {
-      "sha256": "250d51f53da93566b0428c5c70d7b7e1841c7923c25dcb1bfa612eb1a995459b",
-      "size": 1057
+      "sha256": "25e82c133051c84d35437752d5b8c9f5cca5d1283cacf0c64ea6f206a138e30a",
+      "size": 1190
     },
     "native/assets/CallCheck.qml": {
-      "sha256": "e04272945df089132b22fae2543f099370f4024d1cffc597e54c53e4c08b118c",
-      "size": 2865
+      "sha256": "4dfbf3d3bc38f7e6bb9feccd98f747bd62099729eed1068addb7fb0def764832",
+      "size": 2889
     },
     "native/assets/Experimental.qml": {
-      "sha256": "b9edbc0420388933c285cd3d2f9bc78133cfd36ba80c3d8aaf8961f16326c358",
-      "size": 3971
+      "sha256": "058381bec75e6f8176282b1b824c2de946dc5258505879bfdc323d61efe9767a",
+      "size": 3995
+    },
+    "native/assets/i18n/en.json": {
+      "sha256": "75143e05596ec4c714dadc97064f1314d5c0a8417ba1e0f2a2445facf66e0860",
+      "size": 53041
+    },
+    "native/assets/i18n/zh.json": {
+      "sha256": "8f73eafcfa08b8f1978873dfe64b9c3af139901aaef0a2bc7613f57fe8d8029b",
+      "size": 50510
     },
     "native/assets/icon.png": {
-      "sha256": "373074fa725ba2650e7d7099f1ea6da1c231d6005d2844cd9e2474ba2f5779a0",
-      "size": 7683
+      "sha256": "89f4d9dae7c5260bb1cb4bc958b037ff06118b41118967521e74b12ac7aae3c2",
+      "size": 3183
     },
     "native/assets/main.qml": {
-      "sha256": "9d6b6ebe6fac5524b7d4b50c3e83148514f5d8bc6b6be3a3f5d14fe95366f38a",
-      "size": 10782
+      "sha256": "9ce523e539e75abfa194b102e171aca37861a04d2021416df68893b7bd1bf73a",
+      "size": 10806
     },
     "native/assets/Manage.qml": {
-      "sha256": "33ba831f9af18f280eb1ac19d4c21e87f1b147fb6391ab771247b5902acc323c",
-      "size": 10621
+      "sha256": "8ae667499d15088836b98868e7fe8421e15184981d9ce7ddb171e19aca84871d",
+      "size": 11396
     },
     "native/assets/manifest.json": {
-      "sha256": "d6a8586c41ddb6cb20091293c37c5ed0b97c822bfb82eeea06af13283b16a61d",
+      "sha256": "d73c655e985a53708adeb3a7e7aa0fd503292da6a1fe1ecf8c56865028b771b2",
       "size": 5423
     },
     "native/assets/manifest.sig.json": {
-      "sha256": "bc01d19b6aa0eabbccd690591129605ae22041d016aa71e383233109f6b6c976",
+      "sha256": "486deaf1ef9d009e0edbbc74281fb100c80eb3e7fd47f53faec72fa5ca4b01a4",
       "size": 643
     },
     "native/assets/materials/APACHE-2.0.txt": {
@@ -72,12 +88,12 @@
       "size": 23
     },
     "native/assets/OverseasCarrier.qml": {
-      "sha256": "6ef9b5e7f229b89a609e70f55f1e152bd5716a9f26e02ed14f66d588b450ccf9",
-      "size": 21958
+      "sha256": "0b6e4ebaf21e8ed92260a539548e902ec07a918c96f16c23a6a3435b05da4d2f",
+      "size": 21982
     },
     "native/assets/Pairing.qml": {
-      "sha256": "1b63ed2a6c8adb525e130a1ea4700a223fbd93f15efcc000fb0c2f53a48dcf4d",
-      "size": 4129
+      "sha256": "28d3dd6db8bab83474cedc910533883ab0539c2afd85a223171424d380e1cbe2",
+      "size": 4153
     },
     "native/assets/payload/device/addon-start.sh": {
       "sha256": "3bc35654be9be137e105c693e362396a1b14968abd88e20ee147755ff836bfee",
@@ -88,12 +104,12 @@
       "size": 5264
     },
     "native/assets/payload/device/carrier_policy.py": {
-      "sha256": "fc09e7bb8386bc909465699e074a7072bc72a3d2372c681bd2cabe34bdfd983d",
-      "size": 6069
+      "sha256": "cf20d5eb4d33182d9c1b05431073e93061c77f02d91c31d3a4abe8d1929f136d",
+      "size": 6201
     },
     "native/assets/payload/device/compatibility.py": {
-      "sha256": "09fa10b126ebb56e48b2621f33682b53f0de3feae6c9f222fc604dd21ef7d11b",
-      "size": 39385
+      "sha256": "c512af9a446b297b2aa062851eb762bf20ec29d9c8d94a30f24e3a5e47c585fd",
+      "size": 40833
     },
     "native/assets/payload/device/device_info.py": {
       "sha256": "08fbeb0476abd75cd50e34f6affbe354c00e2fa178728a14df7a74eeed84776e",
@@ -120,8 +136,8 @@
       "size": 11801
     },
     "native/assets/payload/device/profiles.py": {
-      "sha256": "88e2e7b9ef35dc7b5bfb6aacf58d42b9c2d7a80067f3f9690ca3ccb3adec8d21",
-      "size": 36048
+      "sha256": "4d50ee134f1e884543277de3489128cf74d438511078b0982ee2f35f7f00c74a",
+      "size": 36831
     },
     "native/assets/payload/device/radio_api.py": {
       "sha256": "2e15258df789576edf1ae4f096f862cd40882af319c43f37b16fbd0fce1778e3",
@@ -132,8 +148,8 @@
       "size": 602
     },
     "native/assets/payload/device/service.py": {
-      "sha256": "e486c730c5873ac02c5647aab01a4ff39afd4a5d09303694580c76fa242a8019",
-      "size": 75376
+      "sha256": "1b7d7426f4d08d0f75ab885dc89aefbb69f796c2fe56a1c0505a99b2c88738dc",
+      "size": 81046
     },
     "native/assets/payload/device/telecom_attach.py": {
       "sha256": "5c03203e5e40f797a1c1fbe2adcf514e53ef13cdab406c59979165b001883265",
@@ -152,12 +168,12 @@
       "size": 961
     },
     "native/assets/payload/device/unified_dca.py": {
-      "sha256": "8bd6ce90f6ee3934af3497e2c3631cca79dc3472c3535b50459da1ce49d19c91",
-      "size": 34396
+      "sha256": "83bf4bb0eb3521eefd5511f958fb428c9f125639c31bc1f3a2ab8b9c8731079a",
+      "size": 35971
     },
     "native/assets/payload/device/unified_install.py": {
-      "sha256": "8b87b67eae8cbedb0bac2d8c4b6729a02a961de3f7eaafb1de69ec55a717a53f",
-      "size": 88684
+      "sha256": "caa767b3a8ecfd87ce87dc34a03819b256dea09a554908e0abe5d39073e5a408",
+      "size": 88854
     },
     "native/assets/payload/device/unified_migrate.py": {
       "sha256": "d1f84f549506897638819ef49d021a09ef2c47cad96bf0d6b56a5c8bb5ae4afb",
@@ -172,20 +188,20 @@
       "size": 6443
     },
     "native/assets/payload/device/unified_service.py": {
-      "sha256": "960f0705c0b1e01c8f0bf417451e502cd6a01b70e515fc540d98a89ad92ebd19",
-      "size": 66613
+      "sha256": "2c8ce0659bec5ae1f4309fef4009a6b032019fded661a797e725d29ea62837b0",
+      "size": 67577
     },
     "native/assets/payload/driver/devnp-volte_swcrypto_probe.so": {
       "sha256": "504a6f5bdfb55f03aaf64b1a73f423e1a802e4786433f2621cd701c993224254",
       "size": 5264
     },
     "native/assets/payload/payload-manifest.json": {
-      "sha256": "6d9b28247cf177854e9bbbdb17b43404b886ccdfb1733b49732c4494aee4f5e1",
-      "size": 1760
+      "sha256": "a02c612b1ec9cb85dfee716330707a49e8e112713f7d55dd4a6ab09e0b485be9",
+      "size": 1737
     },
     "native/assets/payload/payload.json": {
-      "sha256": "d4135683e96f15955cfbf75ff3fcc8a32258145137f48a3df859cd208a02bea1",
-      "size": 1931
+      "sha256": "8c9940e1ca07ac01cde901e92835ad4c7d5de4719707ac759e0a31397c0dbabe",
+      "size": 1905
     },
     "native/assets/profiles/china-mobile.json": {
       "sha256": "ee3b90cb4586b6f868beb468d5dd683bf813bf1b2c8ea857dae02cb0a4774967",
@@ -208,7 +224,7 @@
       "size": 1290
     },
     "native/assets/runtime/entry.py": {
-      "sha256": "18cc2ced196daf4567d83d41e9bd32c3902e845f46631eab7df24133d68a8c6c",
+      "sha256": "274aa6a5bcdc2b8f7fb2a6dc3c4b16fa5b2c093886c5d59da34ab27c84ca0040",
       "size": 27412
     },
     "native/assets/runtime/job-launcher": {
@@ -268,14 +284,14 @@
       "size": 22477
     },
     "native/assets/Support.qml": {
-      "sha256": "c967bff32f3a4501cac518af6569271d49fe92e7f44de5533921997bb70105d3",
-      "size": 7504
+      "sha256": "cb40c4038c110ada3c26db683494ec138097def836e4fc38e770d38f805cc571",
+      "size": 7528
     },
     "native/bb10volte": {
-      "sha256": "7da15fd5daf5e782c8b730f0817e9a5b33cf0be66cdade557a72cd9bf3890468",
-      "size": 801256
+      "sha256": "b45702aee3bf5423691e655d7cc67dd284d6ee8dca835c885c06079ac8c5aa45",
+      "size": 931052
     }
   },
-  "helper_sha256": "33813d81f8dc282e664ae2150039336c27b2c742b1ef92e2061bedbb44b11409",
+  "helper_sha256": "ed2eaf03f56f55174184ee6f92e985070cff1072860546b7c21f4f12bc25617d",
   "installer_sha256": "b5b98e0ad73c944810bd4d9135386f9d83b01a630fcbd077d9c2a2de9b65e740"
 }

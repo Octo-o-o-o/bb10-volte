@@ -9,7 +9,7 @@ Page {
     onCallContextChanged: {
         if (initialized) { outgoing.checked = false; incoming.checked = false; audio.checked = false; lte.checked = false; }
     }
-    function t(key) { var language = volteController.language; return volteController.label(key); }
+    function t(key) { var language = volteController.language; var _r = i18n.revision; return volteController.label(key); }
     titleBar: TitleBar { title: page.t("calls_title") }
     ScrollView {
         scrollViewProperties.scrollMode: ScrollMode.Vertical

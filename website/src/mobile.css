@@ -46,6 +46,8 @@ code { padding: 1px 3px; background: #EFECE3; font: 14px/1.8 Consolas, monospace
 .route-note { padding-top: 16px; border-top: 1px solid #DCDAD0; color: #555B55; font-size: 14px; }
 .mobile-callout { padding: 22px 24px; margin: 26px 0 0; background: #F3E7E0; border-left: 3px solid #9E4B2E; }
 .mobile-callout > :last-child { margin-bottom: 0; }
+.toolkit-note { display: block; margin: 28px 0 8px; padding: 26px; background: #FFFDFA; border: 1px solid #DCDAD0; border-left: 4px solid #9E4B2E; }
+.toolkit-note > :last-child { margin-bottom: 0; }
 .mobile-steps { padding-left: 28px; margin: 28px 0; }
 .mobile-steps > li { padding: 0 0 12px 8px; margin-bottom: 24px; border-bottom: 1px solid #DCDAD0; }
 .mobile-steps p { max-width: 800px; }
@@ -61,7 +63,7 @@ code { padding: 1px 3px; background: #EFECE3; font: 14px/1.8 Consolas, monospace
   h2 { font-size: 27px; }
   .mobile-lead { font-size: 17px; }
   .mobile-section { padding-top: 38px; padding-bottom: 38px; }
-  .release-status, .route-card, .mobile-callout { padding: 18px; }
+  .release-status, .route-card, .mobile-callout, .toolkit-note { padding: 18px; }
   .mobile-brand small { display: none; }
   .mobile-nav a, .mobile-contents a { margin-right: 16px; }
   .mobile-button { display: block; margin-right: 0; text-align: center; }
@@ -74,7 +76,7 @@ code { padding: 1px 3px; background: #EFECE3; font: 14px/1.8 Consolas, monospace
   }
 }
 @media print {
-  body, html, .route-card, .release-status, .mobile-callout { background: #fff; color: #000; }
+  body, html, .route-card, .release-status, .mobile-callout, .toolkit-note { background: #fff; color: #000; }
   .mobile-header, .mobile-contents, .mobile-footer nav { display: none; }
   .mobile-shell { max-width: none; padding: 0; }
   .entry-routes { display: block; }

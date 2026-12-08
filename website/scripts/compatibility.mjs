@@ -4,7 +4,7 @@ export const operators = { mobile: {zh:'移动',en:'Mobile'}, unicom: {zh:'联�
 const evidence = { passed:{zh:'能用',en:'Works'}, issues:{zh:'有问题',en:'Issues'}, failed:{zh:'没通过',en:'Did not work'}, untested:{zh:'还没测',en:'Not tested'} };
 const families = {q10:'Q10',classic:'Q20 / Classic',passport:'Passport',p9983:'P’9983'};
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-export function instructions(model, language, rev = 'r65') {
+export function instructions(model, language, rev = 'r66') {
  const en=language==='en';
  return (en ? [
  `BB10 VoLTE ${rev} — ${model.variant} testing instructions`,

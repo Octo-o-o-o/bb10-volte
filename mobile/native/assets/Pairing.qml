@@ -2,7 +2,7 @@ import bb.cascades 1.4
 import bb.cascades.pickers 1.0
 Page {
     id: page
-    function t(key) { var language = volteController.language; return volteController.label(key); }
+    function t(key) { var language = volteController.language; var _r = i18n.revision; return volteController.label(key); }
     onCreationCompleted: {
         if (!pairingController.hasRequest && !pairingController.done && !pairingController.busy)
             pairingController.loadDownloadRequest();

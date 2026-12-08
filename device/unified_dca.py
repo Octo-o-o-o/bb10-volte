@@ -234,17 +234,21 @@ def scan_mode_snapshot():
 def serving_network_snapshot():
     """Read current radio technology and serving PLMN without exposing cell IDs."""
     try:
+        import compatibility as radio_facts
         attrs = n.attrs(n.read(RADIO_PUBLIC))
-        serving = n.value(attrs, 'serving_network', {})
-        serving = serving if isinstance(serving, dict) else {}
-        mcc, mnc = serving.get('mcc'), serving.get('mnc')
+        pair = radio_facts.serving_pair_from_attrs(attrs)
+        if pair is None:
+            try:
+                pair = radio_facts.serving_pair_from_attrs(n.attrs(n.read(radio_facts.CELL_RADIO)))
+            except (IOError, OSError, ValueError, TypeError, AttributeError, KeyError):
+                pair = None
         service = n.value(attrs, 'network_service')
         tech = n.value(attrs, 'network_technology')
         return {
             'power_on': n.value(attrs, 'power_status') == 'ON',
             'lte': tech == ['lte'],
-            'mcc': str(mcc) if mcc is not None and profiles.match(r'[0-9]{3}', str(mcc)) else None,
-            'mnc': str(mnc) if mnc is not None and profiles.match(r'[0-9]{2,3}', str(mnc)) else None,
+            'mcc': pair[0] if pair else None,
+            'mnc': pair[1] if pair else None,
             'emergency_only': bool(service & 0x1) and not bool(service & 0x200000) if type(service) is int and 0 <= service <= 0xffffffff else False,
         }
     except (IOError, OSError, ValueError, TypeError, AttributeError):
@@ -367,6 +371,35 @@ def restore_network_selection(preserve_locked_sim=None):
     if has_lock:
         os.unlink(NETWORK_LOCK)
     return {'restored': True, 'changed': changed}
+
+
+def nudge_home_plmn(selected):
+    """One AUTO reselection when the serving cell is a different 460 operator.
+
+    System MANUAL, overseas, a busy phone, or an enabled crypto provider are
+    left untouched. Same-operator MNCs (460-01/06/09) are not foreign.
+    """
+    operator = selected.get('operator') if isinstance(selected, dict) else None
+    if operator not in ('mobile', 'unicom', 'telecom'):
+        return {'attempted': False, 'reason': 'not_mainland'}
+    if n.crypto_policy() != {'swcr_id': -1, 'crypto_support': 0}:
+        return {'attempted': False, 'reason': 'crypto_active'}
+    if not s.phone_idle() or n.ims_pids() or n.active_vpn_sessions():
+        return {'attempted': False, 'reason': 'not_idle'}
+    if scan_mode_snapshot() != 'AUTO':
+        return {'attempted': False, 'reason': 'scan_not_auto'}
+    import compatibility as radio_facts
+    serving = serving_network_snapshot()
+    # A visited non-460 network is roaming, not a wrong domestic camp.
+    if serving.get('mcc') != '460':
+        return {'attempted': False, 'reason': 'not_domestic_cell'}
+    sim_mnc = selected['request']['profile']['carrier']['mncs'][0]
+    home = radio_facts.home_operator('460', sim_mnc, serving.get('mcc'), serving.get('mnc'))
+    if home is not False:
+        return {'attempted': False, 'reason': 'not_foreign'}
+    target = PRIMARY_LTE_MNCS[operator]
+    apply_network_selection(selected, '460', target, reason='foreign_camp')
+    return {'attempted': True, 'target': '460-' + target}
 
 
 def set_network_lock(selected, mcc=None, mnc=None):

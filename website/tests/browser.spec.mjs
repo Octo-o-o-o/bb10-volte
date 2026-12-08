@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
-const windowsFallback = 'https://bb10-downloads.octoooo.com/v0.5.0-r65/bb10-volte-0.5.0-r65-windows-x64.exe';
+const windowsFallback = 'https://bb10-downloads.octoooo.com/v0.5.0-r66/bb10-volte-0.5.0-r66-windows-x64.exe';
 
 test('homepage renders real content, image and downloads without script errors', async ({ page }) => {
   const errors = [];
@@ -37,7 +37,7 @@ test('mobile installation guide works without JavaScript on small square screens
   for (const pathname of ['/mobile.html', '/en/mobile.html']) {
     await page.goto(pathname);
     await expect(page.locator('.mobile-nav')).toBeVisible();
-    await expect(page.locator('#release-status')).toContainText('r65');
+    await expect(page.locator('#release-status')).toContainText('r66');
     await page.locator('.mobile-contents a[href="#entry"]').click();
     await expect(page).toHaveURL(/#entry$/);
     await expect(page.locator('#entry-title')).toBeInViewport();
@@ -122,8 +122,8 @@ test('GitHub API failure preserves verified release downloads and star label', a
 });
 
 test('guide updates version, package names and checksum commands together', async ({ page }) => {
-  const tag = 'v0.5.0-r65';
-  const basename = 'bb10-volte-0.5.0-r65';
+  const tag = 'v0.5.0-r66';
+  const basename = 'bb10-volte-0.5.0-r66';
   const macName = 'bb10-volte-0.5.0-r43-macos-universal.dmg';
   const names = [
     `${basename}-windows-x64.exe`, `${basename}-windows-x64.exe.sha256`,
@@ -214,18 +214,21 @@ test('language switch follows sections selected after page load', async ({ page 
   await expect(page.locator('#acceptance')).toBeInViewport();
 });
 
-test('English browser gets English homepage while explicit Chinese URLs remain Chinese', async ({ browser, baseURL }) => {
+test('English browser keeps Chinese root indexable while explicit English routes load English', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ locale: 'en-US', baseURL });
   const page = await context.newPage();
   await page.goto('/?from=browser#download');
-  await expect(page).toHaveURL(/\/en\/index\.html\?from=browser#download$/);
+  await expect(page).toHaveURL(/\/\?from=browser#download$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  await page.goto('/en/?from=browser#download');
+  await expect(page).toHaveURL(/\/en\/\?from=browser#download$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('.software-figure > img')).toHaveJSProperty('naturalWidth', 1502);
   await expect(page.locator('.software-figure > img')).toHaveAttribute('src', '../assets/app-status-en.jpg');
   await page.goto('/index.html');
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
-  await page.goto('/guide?from=browser#verify');
-  await expect(page).toHaveURL(/\/en\/guide\.html\?from=browser#verify$/);
+  await page.goto('/en/guide?from=browser#verify');
+  await expect(page).toHaveURL(/\/en\/guide\?from=browser#verify$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await context.close();
 });
@@ -242,8 +245,8 @@ test('a neutral missing route keeps its 404 status while using the browser langu
   await context.close();
 });
 
-test('homepage uses the first preferred language and falls back to Chinese when unavailable', async ({ browser, baseURL }) => {
-  for (const [languages, language, expected] of [
+test('homepage records browser preferred language without auto-redirecting crawlers', async ({ browser, baseURL }) => {
+  for (const [languages, language, expectedSystem] of [
     [['zh-Hant-TW', 'en-US'], 'zh-Hant-TW', 'zh-CN'],
     [['ja-JP', 'zh-CN'], 'ja-JP', 'en'],
     [['und'], 'und', 'zh-CN'],
@@ -256,7 +259,8 @@ test('homepage uses the first preferred language and falls back to Chinese when 
     }, { languages, language });
     const page = await context.newPage();
     await page.goto('/?source=language#download');
-    await expect(page.locator('html')).toHaveAttribute('lang', expected);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+    await expect(page.locator('html')).toHaveAttribute('data-system-language', expectedSystem);
     expect(new URL(page.url()).search + new URL(page.url()).hash).toBe('?source=language#download');
     await context.close();
   }

@@ -6,6 +6,8 @@ from workflow import registered
 PHASES = {
     'starting_handoff': '等待系统 IMS 初始化结束',
     'waiting_for_sim': '等待 SIM 就绪', 'waiting_for_lte_and_usim': '等待 SIM 和正常 LTE 数据服务',
+    'bootstrapping_ims': '正在归属 LTE 上先配置 IMS',
+    'camped_on_other_operator': '当前驻留的不是这张卡的归属网',
     'registering': '正在注册 IMS', 'running': 'IMS 已连接，请验收双向通话',
     'reboot_required': '请使用手机电源菜单正常重启',
     'carrier_reboot_required': '运营商入网策略已保存，请再正常重启一次',
@@ -119,6 +121,14 @@ def status_view(state):
     elif phase == 'waiting_for_lte_and_usim':
         title = tr(PHASES[phase])
         guidance = tr('当前仍在等待正常 4G/LTE 数据网络就绪，尚未进入 IMS 注册阶段（并非 IMS 失败）。请确认手机移动网络已开启、关闭飞行模式、顶部出现 4G/LTE 且能正常打开网页，再点击“刷新状态”。')
+    elif phase == 'bootstrapping_ims':
+        title = tr(PHASES[phase])
+        guidance = tr('这张卡的归属 LTE 在 IMS 注册前只提供紧急服务。工具会先写入 IMS 并启动注册，正常数据出现后才算接通。此阶段不要把注册成功当成通话已经可用。')
+        code = 'unified_bootstrapping_ims'
+    elif phase == 'camped_on_other_operator':
+        title = tr(PHASES[phase])
+        guidance = tr('手机 LTE 正驻留在另一家运营商（例如联通卡驻留在移动）。扫描模式为自动、且没有通话和 IMS 进程时，工具会尝试选回归属网一次。请到归属网信号更好的地方，不要在系统里选择“全局模式”。')
+        code = 'unified_camped_on_other_operator'
     elif phase == 'registering' and state.get('sms_service_busy') is True:
         title = tr('等待短信服务空闲')
         guidance = tr('系统仍报告短信忙，可能阻塞通话注册。请勿重发已送达短信；若持续等待，请导出报告。无需重复启用或连续重启。')

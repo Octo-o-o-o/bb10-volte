@@ -11,7 +11,7 @@ Page {
     property int catalogTotal: 0
     property variant extraCarriers: []
     property variant preservedMeta: ({})
-    function t(key) { var language = volteController.language; return volteController.label(key); }
+    function t(key) { var language = volteController.language; var _r = i18n.revision; return volteController.label(key); }
     function usableApn(val) {
         if (!val) return "";
         var s = String(val).toLowerCase().replace(/^\s+|\s+$/g, "");

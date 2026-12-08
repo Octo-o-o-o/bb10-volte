@@ -1,5 +1,6 @@
 #include "mobilecontroller.h"
 #include "bundle_identity.h"
+#include "i18n.h"
 #include "ui_strings.h"
 #include "state_strings.h"
 #include <bb/cascades/Application>
@@ -102,8 +103,8 @@ bool newerVersion(const QString &candidate, const QString &current)
 }
 }
 
-MobileController::MobileController(QObject *parent)
-    : QObject(parent), m_settings(), m_progressScanOffset(0), m_busy(false), m_timedOut(false), m_runtimeError(false),
+MobileController::MobileController(I18n *i18n, QObject *parent)
+    : QObject(parent), m_settings(), m_i18n(i18n), m_progressScanOffset(0), m_busy(false), m_timedOut(false), m_runtimeError(false),
       m_waitingForRoot(false), m_refreshLegacy(false),
       m_foreground(true), m_sleeping(false), m_experimentalVisible(false),
       m_pickerOpen(false), m_pickerClosed(false), m_pickerResultHandled(false), m_refreshPending(false), m_reconcilingCalls(false),
@@ -111,8 +112,11 @@ MobileController::MobileController(QObject *parent)
       m_preservePendingForRequest(false), m_newPendingForRequest(false),
       m_network(this), m_reply(0), m_compatLoaded(false), m_overseasCatalogLoaded(false), m_downloadBytes(0), m_redirects(0)
 {
-    m_language = m_settings.value("language", QLocale::system().name().startsWith("zh") ? "zh" : "en").toString();
-    if (m_language != "zh") m_language = "en";
+    if (m_i18n && !m_settings.contains("i18n/language") && m_settings.contains("language")) {
+        const QString legacyLang = m_settings.value("language").toString().trimmed();
+        if (!legacyLang.isEmpty()) m_i18n->setLanguage(legacyLang);
+    }
+    m_language = m_i18n ? m_i18n->effectiveLanguage() : QString("en");
     m_backupLocation = m_settings.value("backup_location", sdAvailable() ? "sdcard" : "internal").toString();
     if (m_backupLocation != "sdcard" || !sdAvailable()) m_backupLocation = "internal";
     m_legacyProfile = m_settings.value("legacy_profile", "china-mobile").toString();
@@ -278,6 +282,7 @@ void MobileController::setExperimentalVisible(bool visible)
 
 QString MobileController::label(const QString &key) const
 {
+    if (m_i18n && m_i18n->hasKey(key)) return m_i18n->tr(key);
     for (int i = 0; UI_STRINGS[i].key; ++i)
         if (key == QLatin1String(UI_STRINGS[i].key))
             return QString::fromUtf8(m_language == "zh" ? UI_STRINGS[i].zh : UI_STRINGS[i].en);
@@ -286,15 +291,38 @@ QString MobileController::label(const QString &key) const
 
 void MobileController::setLanguage(const QString &value)
 {
-    if ((value != "zh" && value != "en") || value == m_language) return;
-    m_language = value;
-    m_settings.setValue("language", value);
+    const QString prevPref = m_i18n ? m_i18n->language() : m_language;
+    const QString prevEff = m_language;
+    if (m_i18n) {
+        m_i18n->setLanguage(value);
+        m_language = m_i18n->effectiveLanguage();
+        m_settings.setValue("language", m_i18n->language());
+    } else {
+        if ((value != "zh" && value != "en") || value == m_language) return;
+        m_language = value;
+        m_settings.setValue("language", value);
+    }
     m_settings.sync();
+    if (m_i18n && m_i18n->language() == prevPref && m_language == prevEff) return;
     // Language is presentation only. In-flight, failed and experimental
     // results are translated in place without scheduling another operation.
     emit languageChanged();
     emit modelChanged();
     emit settingsChanged();
+}
+
+QString MobileController::stateText(const QString &stateName, int field) const
+{
+    if (field < 0 || field > 2) return QString();
+    const QString fName = (field == 0) ? QString("title") : (field == 1) ? QString("message") : QString("primary_label");
+    const QString sKey = QString("state.") + stateName + "." + fName;
+    if (m_i18n && m_i18n->hasKey(sKey)) {
+        return m_i18n->tr(sKey);
+    }
+    for (int i = 0; UI_STATE_STRINGS[i].state; ++i)
+        if (stateName == QLatin1String(UI_STATE_STRINGS[i].state))
+            return QString::fromUtf8(m_language == "zh" ? UI_STATE_STRINGS[i].zh[field] : UI_STATE_STRINGS[i].en[field]);
+    return QString();
 }
 
 QString MobileController::display(const QString &key, const QString &code) const
@@ -305,26 +333,34 @@ QString MobileController::display(const QString &key, const QString &code) const
     // restart wording. These known states have the same protocol meaning, so
     // the current client supplies its own presentation in either language.
     if (field >= 0 && (state == "registered" || state == "reboot_required" || state == "carrier_reboot_required")) {
-        for (int i = 0; UI_STATE_STRINGS[i].state; ++i)
-            if (state == QLatin1String(UI_STATE_STRINGS[i].state))
-                return QString::fromUtf8(m_language == "zh" ? UI_STATE_STRINGS[i].zh[field] : UI_STATE_STRINGS[i].en[field]);
+        const QString text = stateText(state, field);
+        if (!text.isEmpty()) return text;
+    }
+    const bool communityLang = (m_language != "zh" && m_language != "en");
+    if (communityLang && field >= 0) {
+        const QString codeState = bounded(m_model.value("title_code"), 80);
+        if (state == "sim_unsupported" && codeState.startsWith("sim_")) {
+            const QString text = stateText(codeState, field);
+            if (!text.isEmpty()) return text;
+        }
+        const QString text = stateText(state, field);
+        if (!text.isEmpty()) return text;
     }
     const QString localized = bounded(m_model.value("display_i18n").toMap().value(m_language).toMap().value(key));
     if (!localized.isEmpty()) return localized;
     // A response may arrive after the user changes language. Never label that
     // response using the language selected after its request was sent.
     const QString supplied = bounded(m_model.value("display").toMap().value(key));
-    if (m_modelLanguage == m_language && !supplied.isEmpty()) return supplied;
+    const QString wireLang = (m_language == "zh") ? QString("zh") : QString("en");
+    if (m_modelLanguage == wireLang && !supplied.isEmpty()) return supplied;
     if (field >= 0) {
         const QString codeState = bounded(m_model.value("title_code"), 80);
         if (state == "sim_unsupported" && codeState.startsWith("sim_")) {
-            for (int i = 0; UI_STATE_STRINGS[i].state; ++i)
-                if (codeState == QLatin1String(UI_STATE_STRINGS[i].state))
-                    return QString::fromUtf8(m_language == "zh" ? UI_STATE_STRINGS[i].zh[field] : UI_STATE_STRINGS[i].en[field]);
+            const QString text = stateText(codeState, field);
+            if (!text.isEmpty()) return text;
         }
-        for (int i = 0; UI_STATE_STRINGS[i].state; ++i)
-            if (state == QLatin1String(UI_STATE_STRINGS[i].state))
-                return QString::fromUtf8(m_language == "zh" ? UI_STATE_STRINGS[i].zh[field] : UI_STATE_STRINGS[i].en[field]);
+        const QString text = stateText(state, field);
+        if (!text.isEmpty()) return text;
     }
     const QString local = label(bounded(m_model.value(code), 100));
     if (!local.isEmpty()) return local;
@@ -458,7 +494,11 @@ QString MobileController::compatibilityText() const
             m_compatModels = parseObject(file.readAll()).value("models").toMap();
     }
     const QVariantMap row = m_compatModels.value(deviceText()).toMap();
-    return row.value("summary").toMap().value(m_language == "en" ? "en" : "zh").toString().left(2048);
+    const QVariantMap summary = row.value("summary").toMap();
+    QString text = summary.value(m_language).toString();
+    if (text.isEmpty()) text = summary.value("en").toString();
+    if (text.isEmpty()) text = summary.value("zh").toString();
+    return text.left(2048);
 }
 
 QString MobileController::carrierText() const
@@ -935,8 +975,9 @@ void MobileController::invoke(const QString &action, const QVariantMap &extra)
         extra.value("profile_id").toString() != m_legacyProfile)) { fail("action_unavailable"); return; }
     QVariantMap request(extra);
     request.insert("schema", 2);
-    request.insert("language", m_language);
-    m_requestLanguage = m_language;
+    const QString wireLang = (m_language == "zh") ? QString("zh") : QString("en");
+    request.insert("language", wireLang);
+    m_requestLanguage = wireLang;
     request.insert("backup_location", m_backupLocation);
     if (!m_packagePath.isEmpty() && action == "update") request.insert("package_path", m_packagePath);
     if (action == "update" && !m_packagePath.isEmpty() && !m_expectedUpdateVersion.isEmpty()) {

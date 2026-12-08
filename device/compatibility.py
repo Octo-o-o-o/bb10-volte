@@ -27,6 +27,7 @@ V04_FILES = V03_FILES | {'device/telecom_attach.py', 'device/telecom_dca.py', 'd
 V04_AUTH_FILES = V04_FILES | {'device/autostart_evidence.py'}
 FILES = V04_AUTH_FILES | {'device/operator_name.py', 'device/operator-name-start.sh'}
 RADIO = '/pps/services/cellular/radioctrl/status_public'
+CELL_RADIO = '/pps/services/cellular/radioctrl/status_cell_public'
 DATA = '/pps/services/cds/cnice/status'
 DATA_SETTINGS = '/pps/services/cds/cnice/status_persistent'
 NETWORK_FLAGS = ('radio_on', 'lte', 'apn_matches', 'data_connected',
@@ -73,6 +74,45 @@ def network_service_flags(value):
     valid = type(value) is int and 0 <= value <= 0xffffffff
     return {'emergency_service': bool(value & 0x1) if valid else None,
             'lte_data_service': bool(value & 0x200000) if valid else None}
+
+
+def plmn_pair(value):
+    if not isinstance(value, dict):
+        return None
+    mcc, mnc = str(value.get('mcc') or ''), str(value.get('mnc') or '')
+    if profiles.match(r'[0-9]{3}', mcc) and profiles.match(r'[0-9]{2,3}', mnc):
+        return mcc, mnc
+    return None
+
+
+def home_operator(sim_mcc, sim_mnc, srv_mcc, srv_mnc):
+    """True/False when both PLMNs are known. None when the SIM is not a 460 operator group."""
+    if sim_mcc != '460' or not sim_mnc or not srv_mcc or not srv_mnc:
+        return None
+    home_group = next((mncs for mncs in profiles.OPERATOR_MNCS.values() if sim_mnc in mncs), ())
+    if not home_group:
+        return None
+    return srv_mcc == '460' and srv_mnc in home_group
+
+
+def serving_pair_from_attrs(attrs):
+    """Serving PLMN from serving_network, else a serving cell_info entry. No cell IDs."""
+    pair = plmn_pair(n.value(attrs, 'serving_network', {}))
+    if pair:
+        return pair
+    cells = n.value(attrs, 'cell_info', [])
+    if isinstance(cells, dict):
+        cells = [cells]
+    if not isinstance(cells, list):
+        return None
+    for item in cells:
+        if not isinstance(item, dict) or item.get('serving') is not True:
+            continue
+        info = item.get('info') if isinstance(item.get('info'), dict) else item
+        found = plmn_pair(info)
+        if found:
+            return found
+    return None
 
 
 def decode_lte_bands(mask):
@@ -251,13 +291,17 @@ def read_network(profile=None):
         scan_mode = n.value(radio, 'scan_mode')
         if isinstance(scan_mode, str) and scan_mode in ('AUTO', 'MANUAL'):
             result['scan_mode'] = scan_mode
-        serving = n.value(radio, 'serving_network', {})
-        if isinstance(serving, dict) and result.get('mcc') == '460' and result.get('mnc'):
-            srv_mcc, srv_mnc = str(serving.get('mcc') or ''), str(serving.get('mnc') or '')
-            if profiles.match(r'[0-9]{3}', srv_mcc) and profiles.match(r'[0-9]{2,3}', srv_mnc):
-                home_group = next((mncs for mncs in profiles.OPERATOR_MNCS.values() if result['mnc'] in mncs), ())
-                if home_group:
-                    result['serving_home_operator'] = (srv_mcc == '460' and srv_mnc in home_group)
+        pair = serving_pair_from_attrs(radio)
+        if pair is None:
+            try:
+                pair = serving_pair_from_attrs(n.attrs(n.read(CELL_RADIO)))
+            except (IOError, OSError, ValueError, TypeError, AttributeError, KeyError):
+                pair = None
+        if pair and result.get('mcc') == '460' and result.get('mnc'):
+            home = home_operator(result['mcc'], result['mnc'], pair[0], pair[1])
+            if home is not None:
+                result['serving_mcc'], result['serving_mnc'] = pair
+                result['serving_home_operator'] = home
         for key, source in (('lte_active_band_mask', 'active_bands'),
                             ('lte_band_capability_mask', 'band_capability')):
             bands = n.value(radio, source, {})

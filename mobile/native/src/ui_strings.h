@@ -472,6 +472,7 @@ static const UiString UI_STRINGS[] = {
     {"invalid_encoding", "请求数据编码无效或超出长度上限，请精简参数后重试。", "Request encoding is invalid or exceeds the size limit. Reduce fields and retry."},
     {"local_operation_failed", "手机本地操作未完成，请保留现场并重新检查。", "The local phone operation did not complete. Preserve state and check again."},
     {"management_busy", "另一项管理操作正在进行，请稍候重试。", "Another management operation is in progress. Wait a moment and retry."},
+    {"lang_auto", "跟随系统", "Follow System"},
     {0, 0, 0}
 };
 #endif

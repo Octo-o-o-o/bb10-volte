@@ -1,11 +1,15 @@
-"""Keep native fallback state text aligned with the phone runtime's bilingual text."""
+"""Keep native fallback state text and bundled i18n JSON packs aligned with runtime texts."""
 import argparse
 import ast
 import json
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 HEADER = ROOT / 'mobile/native/src/state_strings.h'
+UI_STRINGS_H = ROOT / 'mobile/native/src/ui_strings.h'
+I18N_DIR = ROOT / 'mobile/native/assets/i18n'
+_UI_ROW_RE = re.compile(r'\{"([^"\n]+)",\s*"((?:\\.|[^"\\])*)",\s*"((?:\\.|[^"\\])*)"\}')
 
 
 def state_messages():
@@ -14,6 +18,18 @@ def state_messages():
         if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'MESSAGES' for t in node.targets):
             return ast.literal_eval(node.value)
     raise ValueError('Missing runtime state translations')
+
+
+def ui_string_rows():
+    text = UI_STRINGS_H.read_text(encoding='utf-8')
+    rows = []
+    for key, zh_lit, en_lit in _UI_ROW_RE.findall(text):
+        zh = json.loads('"' + zh_lit + '"')
+        en = json.loads('"' + en_lit + '"')
+        rows.append((key, zh, en))
+    if not rows:
+        raise ValueError('No rows parsed from ui_strings.h')
+    return rows
 
 
 def rendered_header():
@@ -31,9 +47,44 @@ def rendered_header():
     return '\n'.join(lines)
 
 
+def rendered_packs():
+    en_strings = {}
+    zh_strings = {}
+    for key, zh, en in ui_string_rows():
+        en_strings[key] = en
+        zh_strings[key] = zh
+    for state, values in sorted(state_messages().items()):
+        zh0, zh1, zh2, en0, en1, en2 = values
+        en_strings['state.' + state + '.title'] = en0
+        en_strings['state.' + state + '.message'] = en1
+        en_strings['state.' + state + '.primary_label'] = en2
+        zh_strings['state.' + state + '.title'] = zh0
+        zh_strings['state.' + state + '.message'] = zh1
+        zh_strings['state.' + state + '.primary_label'] = zh2
+    en_pack = {
+        '_meta': {'code': 'en', 'name': 'English', 'native_name': 'English', 'direction': 'ltr'},
+        'strings': en_strings,
+    }
+    zh_pack = {
+        '_meta': {'code': 'zh', 'name': 'Simplified Chinese', 'native_name': '简体中文', 'direction': 'ltr'},
+        'strings': zh_strings,
+    }
+    return (
+        json.dumps(en_pack, ensure_ascii=False, indent=2) + '\n',
+        json.dumps(zh_pack, ensure_ascii=False, indent=2) + '\n',
+    )
+
+
 def check_generated():
     if HEADER.read_text(encoding='utf-8') != rendered_header():
         raise ValueError('Native state translations differ; run tools/mobile_i18n.py --write')
+    en_expected, zh_expected = rendered_packs()
+    en_path = I18N_DIR / 'en.json'
+    zh_path = I18N_DIR / 'zh.json'
+    if not en_path.is_file() or not zh_path.is_file():
+        raise ValueError('Mobile JSON i18n packs missing; run tools/mobile_i18n.py --write')
+    if en_path.read_text(encoding='utf-8') != en_expected or zh_path.read_text(encoding='utf-8') != zh_expected:
+        raise ValueError('Mobile JSON i18n packs out of sync; run tools/mobile_i18n.py --write')
 
 
 if __name__ == '__main__':
@@ -42,4 +93,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.write:
         HEADER.write_text(rendered_header(), encoding='utf-8', newline='\n')
+        en_text, zh_text = rendered_packs()
+        I18N_DIR.mkdir(parents=True, exist_ok=True)
+        (I18N_DIR / 'en.json').write_text(en_text, encoding='utf-8', newline='\n')
+        (I18N_DIR / 'zh.json').write_text(zh_text, encoding='utf-8', newline='\n')
     check_generated()

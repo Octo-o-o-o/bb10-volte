@@ -4,9 +4,9 @@ A static, bilingual website. The website explains the tool; it does not change t
 
 ## Pages and languages
 
-- Chinese: `/index.html`, `/guide.html`, `/trials.html`, `/404.html`
-- English: `/en/index.html`, `/en/guide.html`, `/en/trials.html`, `/en/404.html`
-- Opening `/` chooses Chinese or English from the first browser language. Unsupported browser languages fall back to English. Explicit language URLs are never automatically redirected.
+- Chinese: `/index.html`, `/guide.html`, `/guides.html`, `/mobile.html`, `/mobile-installer.html`, `/mobile-manual.html`, `/trials.html`, `/404.html`
+- English: `/en/index.html`, `/en/guide.html`, `/en/guides.html`, `/en/mobile.html`, `/en/mobile-installer.html`, `/en/mobile-manual.html`, `/en/trials.html`, `/en/404.html`
+- Language URLs are never automatically redirected by JavaScript so search crawlers (which render as `en-US`) can index both Chinese and English routes cleanly via `hreflang`. Neutral 404 pages still localize in place without redirecting.
 - The language link preserves query parameters and the current section. Switching also works if storage is blocked.
 - Pages, downloads and language links remain available without JavaScript. Appearance preferences use local storage when available.
 
@@ -40,7 +40,7 @@ Browser checks cover 320–3840 px, both themes, containment of the SMS evidence
 
 Run `npm run build` and publish `dist` to the existing Cloudflare Pages project `bb10-volte`, production branch `main`. The official domain is https://bb10-volte.octoooo.com/; the Pages domain remains available. The output includes both languages, security headers, the sitemap and redacted `acceptance.json`.
 
-Windows, source and checksum links are pinned to `v0.5.0-r65` in static HTML and `src/site.js`. Primary downloads use the dedicated R2 bucket `bb10-volte-releases` through https://bb10-downloads.octoooo.com/, with matching GitHub alternatives. Upload and anonymously verify all files and checksums before deploying a version update. The GitHub API must not downgrade the curated version or replace its matching R2 URLs. Update both translations, `RELEASE_TAG`, file names and checksums together for maintained platforms. macOS maintenance ended on 2026-11-09 due to limited capacity: `MACOS_RELEASE_TAG` stays at `v0.5.0-r43`. Keep its static links, DMG, per-file checksum and verification command pinned to r43 when Windows advances; newer releases need not contain a Mac asset. Preserve the final signed release and its frozen source.
+Windows, source and checksum links are pinned to `v0.5.0-r66` in static HTML and `src/site.js`. Primary downloads use the dedicated R2 bucket `bb10-volte-releases` through https://bb10-downloads.octoooo.com/, with matching GitHub alternatives. Upload and anonymously verify all files and checksums before deploying a version update. The GitHub API must not downgrade the curated version or replace its matching R2 URLs. Update both translations, `RELEASE_TAG`, file names and checksums together for maintained platforms. macOS maintenance ended on 2026-11-09 due to limited capacity: `MACOS_RELEASE_TAG` stays at `v0.5.0-r43`. Keep its static links, DMG, per-file checksum and verification command pinned to r43 when Windows advances; newer releases need not contain a Mac asset. Preserve the final signed release and its frozen source.
 
 No Cloudflare credentials or raw phone evidence belong in this directory. Local builds and browser tests do not publish the website or establish real-phone call compatibility.
 

@@ -11,11 +11,7 @@
     }
   } catch { /* The system language is unavailable; keep Chinese. */ }
   root.dataset.systemLanguage = language;
-  // Neutral URLs follow the browser. Explicit language URLs stay shareable.
-  const neutralTarget = { '/': '/en/index.html', '/guide': '/en/guide.html', '/trials': '/en/trials.html' }[location.pathname];
-  if (neutralTarget && language === 'en') {
-    location.replace(`${neutralTarget}${location.search}${location.hash}`);
-  }
+  // Explicit language URLs (/ for zh-CN, /en/ for en) never auto-redirect so search crawlers index both cleanly.
   const media = window.matchMedia('(prefers-color-scheme: dark)');
   let preference = 'system';
   try {

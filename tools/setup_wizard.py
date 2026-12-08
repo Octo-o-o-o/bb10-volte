@@ -89,7 +89,17 @@ def review_flash_lock(parent):
         lines.append(tr('记录阶段：{}').format(info.get('stage') or info.get('failed_phase')))
     if info.get('exit_code') is not None:
         lines.append(tr('工具退出码：{}').format(info['exit_code']))
-    if info.get('writing_started') is False:
+    radio_failed = (info.get('failed_phase') in ('radio', 'stock_radio') or
+                    info.get('stage') in ('radio_started', 'radio_uncertain', 'stock_radio_started'))
+    if radio_failed:
+        lines.append('')
+        lines.append(tr('判断结果：系统镜像（OS）已写入，但无线固件（radio）阶段中断；手机闪红灯或暂无法开机属于未写完状态，并未变砖。'))
+        if info.get('stock_recovery_file'):
+            lines.append(tr('恢复方法：保持 USB 连接并确认已安装 BootROM 驱动，关闭旧版 BlackBerry Link / Blend / Device Manager 进程后，在准备目录的 stock 文件夹中运行原版固件 {} 即可恢复正常开机。').format(info['stock_recovery_file']))
+        else:
+            lines.append(tr('恢复方法：保持 USB 连接并确认已安装 BootROM 驱动，关闭旧版 BlackBerry Link / Blend / Device Manager 进程后，运行对应机型的原版 10.3.3.3216 固件 EXE 即可恢复正常开机。'))
+        lines.append(tr('提示：手机处于红灯或 BootROM 状态时，普通“检测机型”无法读取型号属于正常现象，直接运行原版固件恢复即可。'))
+    elif info.get('writing_started') is False:
         lines.append('')
         lines.append(tr('判断结果：未检测到进入写入阶段。常见原因为 Windows 缺少 BlackBerry USB（Bootrom）驱动、刷写窗口连接超时或密码提示中断。'))
         lines.append(tr('建议先在“Windows 驱动”页安装驱动，然后解除暂停再重试；原有镜像与日志仍会保留。'))

@@ -5,7 +5,7 @@ NavigationPane {
     id: navigation
     backButtonsVisible: !volteController.operationInProgress && !pairingController.busy
     peekEnabled: false
-    function t(key) { var language = volteController.language; return volteController.label(key); }
+    function t(key) { var language = volteController.language; var _r = i18n.revision; return volteController.label(key); }
     function syncOperationDialog() {
         if (volteController.operationInProgress && !operationProgress.opened) operationProgress.open();
         else if (!volteController.operationInProgress && operationProgress.opened) operationProgress.close();

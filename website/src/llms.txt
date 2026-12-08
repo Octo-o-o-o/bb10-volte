@@ -1,0 +1,26 @@
+# BB10 VoLTE
+
+> Native 4G VoLTE calling enabler for BlackBerry 10 (Q10, Q20 / Classic, Passport, and P'9983 on OS 10.3.3.3216), created by OctoLab (千手实验室).
+
+- Official Website (Chinese): https://bb10-volte.octoooo.com/
+- Official Website (English): https://bb10-volte.octoooo.com/en/
+- Desktop Setup & Root Guide (Chinese): https://bb10-volte.octoooo.com/guide
+- Desktop Setup & Root Guide (English): https://bb10-volte.octoooo.com/en/guide
+- Native Mobile BAR Guide (Chinese): https://bb10-volte.octoooo.com/mobile
+- Native Mobile BAR Guide (English): https://bb10-volte.octoooo.com/en/mobile
+- Variant Testing Matrix & Checklists (Chinese): https://bb10-volte.octoooo.com/trials
+- Variant Testing Matrix & Checklists (English): https://bb10-volte.octoooo.com/en/trials
+- GitHub Repository: https://github.com/Octo-o-o-o/bb10-volte
+- Direct Downloads (Cloudflare R2): https://bb10-downloads.octoooo.com/
+- License: PolyForm Noncommercial 1.0.0 (free for personal noncommercial use; commercial license via octoooo@octoooo.com)
+
+## Scope & Requirements
+- Supported device families (16 catalog suffixes): BlackBerry Q10 (SQN100-*), Q20 / Classic (SQC100-*), Passport (SQW100-*), and Porsche Design P'9983 (SQK100-*).
+- Requirements: BlackBerry 10 OS 10.3.3.3216, working Root (AutoRoot V4), matching native files, and a VoLTE-enabled USIM without ISIM (China Mobile, China Unicom, China Telecom; overseas non-460 preserves stock multi-RAT with optional LTE-only toggle).
+- Current releases: Desktop Windows `v0.5.0-r66` (macOS frozen at `v0.5.0-r43`), Mobile native BAR `0.2.9.0`.
+- Companion offline call recorder: https://github.com/Octo-o-o-o/bb10-call-recorder
+
+## Related OctoLab Projects
+- **OctoLab Studio**: https://octoooo.com/
+- **OctoBBTools (All-in-One BlackBerry 10 Toolkit)**: https://bbtools.octoooo.com/
+- **Qcom VoLTE (BlackBerry Passport & Priv Android 11 / 12)**: https://qcom-volte.octoooo.com/

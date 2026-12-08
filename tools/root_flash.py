@@ -305,6 +305,9 @@ def run_stage(folder, phase, token):
             result['exit_code'], tr('是') if result.get('writing_started') else tr('否')), flush=True)
         if result.get('launch_error'):
             print(tr('未能启动刷写程序（{}）；请检查安全软件拦截或文件权限。').format(result['launch_error']), flush=True)
+        elif phase == 'radio':
+            print(tr('系统镜像（OS）已写入，但无线固件（radio）阶段中断；手机可能闪红灯且暂时无法进入系统，这属于未写完状态，并未变砖。'), flush=True)
+            print(tr('恢复方法：保持 USB 连接，关闭旧版 BlackBerry Link / Device Manager 进程后，运行对应机型的原版 10.3.3.3216 固件 EXE 即可完整恢复开机。'), flush=True)
         elif not result.get('writing_started'):
             print(tr('未检测到进入写入阶段。常见原因：Windows 缺少 BlackBerry USB（Bootrom）驱动、未识别连接超时或密码提示中断。'), flush=True)
             print(tr('可在应用“Windows 驱动”页安装驱动，并通过“查看刷写日志并解除暂停”核对后重试。'), flush=True)

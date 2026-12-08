@@ -141,6 +141,8 @@ SERVICE_PHASES = {'waiting_for_native_ims': tr('等待系统 IMS 初始化结束
                   'waiting_for_phone_idle': tr('等待手机和通话服务空闲'),
                   'waiting_for_sim': tr('等待 SIM 就绪'),
                   'waiting_for_lte_and_usim': tr('等待 SIM 和正常 LTE 数据服务'),
+                  'bootstrapping_ims': tr('正在归属 LTE 上先配置 IMS'),
+                  'camped_on_other_operator': tr('当前驻留的不是这张卡的归属网'),
                   'reboot_required': tr('请使用手机电源菜单正常重启'),
                   'carrier_reboot_required': tr('运营商入网策略已保存，请再正常重启一次'),
                   'unsupported_sim': tr('当前 SIM 不在支持范围内，未启动自动适配'),

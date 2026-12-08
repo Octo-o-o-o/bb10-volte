@@ -20,8 +20,8 @@ if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/build/pairing_payload.h")
     endif()
     file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/generated/pairing_payload.h" "#pragma once\nstatic const char BB10_PAIRING_PAYLOAD_B64[] = \"\";\n")
 endif()
-qt4_wrap_cpp(MOC_SOURCES src/mobilecontroller.h src/supportcontroller.h src/pairingcontroller.h)
-add_executable(bb10volte src/main.cpp src/mobilecontroller.cpp src/supportcontroller.cpp src/pairingcontroller.cpp ${MOC_SOURCES})
+qt4_wrap_cpp(MOC_SOURCES src/mobilecontroller.h src/supportcontroller.h src/pairingcontroller.h src/i18n.h)
+add_executable(bb10volte src/main.cpp src/mobilecontroller.cpp src/supportcontroller.cpp src/pairingcontroller.cpp src/i18n.cpp ${MOC_SOURCES})
 target_include_directories(bb10volte PRIVATE src "${CMAKE_CURRENT_SOURCE_DIR}/build" "${CMAKE_CURRENT_BINARY_DIR}/generated")
 target_link_libraries(bb10volte PRIVATE
     bbcascades bbdata bbsystem bbcascadespickers

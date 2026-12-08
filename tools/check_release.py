@@ -10,14 +10,15 @@ from urllib.parse import unquote
 from support_config import SUPPORT_ICON, bundled_receipt_images
 
 ROOT = Path(__file__).resolve().parents[1]
-TOP = {SUPPORT_ICON, '.gitignore', '.gitattributes', 'README.md', 'README.en.md', 'CONTRIBUTING.md',
+TOP = {SUPPORT_ICON, '.gitignore', '.gitattributes', 'README.md', 'README.en.md', 'TRANSLATING.md', 'CONTRIBUTING.md',
        'KT-ISIM-TRIAL-README.md', 'kt-45008-trial.json',
        'LICENSE', 'NOTICE.md', 'licenses/APACHE-2.0.txt', 'project.json', '.github/workflows/check.yml', 'Start-GUI.cmd',
        'tools/windows-freeze-requirements.txt', 'tools/macos-freeze-requirements.txt',
        'assets/icon.png', 'assets/icon-96.png', 'assets/app.ico', 'assets/app.icns',
        'website/.gitignore', 'website/README.md', 'website/package.json',
        'website/package-lock.json', 'website/playwright.config.mjs',
-       'website/src/_headers', 'website/src/robots.txt',
+       'website/src/_headers', 'website/src/robots.txt', 'website/src/llms.txt',
+       'website/src/3011d70558c9f484d894e23c255d5a6f.txt',
        'website/src/mobile/latest.json',
        'website/src/assets/app-icon.png', 'website/src/assets/app-status.png',
        'website/src/assets/app-status-en.jpg', 'website/src/assets/icon.png',
@@ -44,8 +45,8 @@ PATTERNS = ('device/*.py', 'device/*.sh', 'driver/*.c', 'driver/*.exports',
             'tests/native_controller/bb/cascades/Window',
             'website/scripts/*.mjs', 'website/tests/*.mjs', 'website/src/*.html',
             'website/src/en/*.html', 'website/src/*.css', 'website/src/*.js',
-            'website/src/*.xml', 'website/src/*.json', 'mobile/runtime/*.py',
-            'mobile/native/src/*.c', 'mobile/native/src/*.cpp', 'mobile/native/src/*.h', 'mobile/native/assets/*.qml',
+            'website/src/*.xml', 'website/src/*.json', 'mobile/runtime/*.py', 'i18n/desktop/*.json',
+            'mobile/native/src/*.c', 'mobile/native/src/*.cpp', 'mobile/native/src/*.h', 'mobile/native/assets/*.qml', 'mobile/native/assets/i18n/*.json',
             '.agents/skills/bb10-volte/SKILL.md', '.agents/skills/bb10-volte/references/*.md',
             '.agents/skills/bb10-volte/scripts/*.py')
 HELPER = 'driver/devnp-volte_swcrypto_probe.so'

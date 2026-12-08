@@ -226,7 +226,7 @@ def package(private_key, version=MOBILE_VERSION, bar=None):
             if 'META-INF/MANIFEST.MF' not in names:
                 raise ValueError('BAR is missing platform manifest')
             platform = parsed.read('META-INF/MANIFEST.MF')
-            if b'com.octolab.bb10volte' not in platform or not any(name.endswith('entry.py') for name in names):
+            if b'com.octoooo.bb10volte' not in platform or not any(name.endswith('entry.py') for name in names):
                 raise ValueError('BAR identity or runtime assets mismatch')
             expected_assets = {'native/assets/' + name: data
                                for name, data in dict(blobs, **{'manifest.json': manifest, 'manifest.sig.json': signature}).items()}

@@ -380,7 +380,7 @@ def main():
     require(re.match(r'\A/var/bb10_volte_app_stage_[a-f0-9]{32}\Z', stage), 'invalid_stage')
     private_directory(stage)
     release = load(stage + '/release.json')
-    require(release.get('schema') == 1 and release['identity']['Package-Name'] == 'com.octolab.bb10volte', 'invalid_release')
+    require(release.get('schema') == 1 and release['identity']['Package-Name'] == 'com.octoooo.bb10volte', 'invalid_release')
     version(release['version'])
     private_directory(BASE, True)
     private_directory(BASE + '/jobs', True)

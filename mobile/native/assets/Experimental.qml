@@ -3,7 +3,7 @@ import bb.cascades 1.4
 Page {
     id: page
     objectName: "experimentalPage"
-    function t(key) { var language = volteController.language; return volteController.label(key); }
+    function t(key) { var language = volteController.language; var _r = i18n.revision; return volteController.label(key); }
     titleBar: TitleBar { title: page.t("legacy") }
     ScrollView {
         scrollViewProperties.scrollMode: ScrollMode.Vertical

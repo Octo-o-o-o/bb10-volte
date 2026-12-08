@@ -6,7 +6,7 @@ Page {
     property bool coffeeExpanded: false
     property string provider: "alipay"
     property string amount: "custom"
-    function t(key) { var language = volteController.language; return volteController.label(key); }
+    function t(key) { var language = volteController.language; var _r = i18n.revision; return volteController.label(key); }
     onCreationCompleted: supportController.reset()
     titleBar: TitleBar {
         title: "OctoLab"

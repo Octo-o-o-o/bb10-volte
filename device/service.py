@@ -3,6 +3,7 @@
 No phone calls are initiated. Stock executable files are never overwritten.
 Python 3.2 compatible; intended only for the exact native hashes in native.py.
 """
+import base64
 import json
 import os
 import posixpath
@@ -253,6 +254,39 @@ def ready():
     return compatibility.network_state(compatibility.read_network(ACTIVE_PROFILE), ACTIVE_PROFILE) == 'ready'
 
 
+def emergency_ims_bootstrap(network=None):
+    """Mainland home LTE that is still emergency-only may configure IMS before PS data.
+
+    Install and probe stay fail-closed: network_state remains not_ready. This
+    predicate is only for an already selected 460 profile whose serving PLMN
+    is positively the same operator. A missing or foreign cell does not qualify.
+    """
+    try:
+        network = compatibility.read_network(ACTIVE_PROFILE) if network is None else network
+    except (IOError, OSError, ValueError, TypeError, AttributeError, KeyError):
+        return False
+    carrier = ACTIVE_PROFILE.get('carrier') or {}
+    if carrier.get('mcc') != '460' or network.get('mcc') != '460':
+        return False
+    if network.get('mnc') not in (carrier.get('mncs') or ()):
+        return False
+    if not (network.get('radio_on') and network.get('lte')):
+        return False
+    if network.get('serving_home_operator') is not True:
+        return False
+    flags = compatibility.network_service_flags(network.get('network_service'))
+    return flags['emergency_service'] is True and flags['lte_data_service'] is not True
+
+
+def waiting_status(snapshot):
+    flags = compatibility.network_service_flags(snapshot.get('network_service') if isinstance(snapshot, dict) else None)
+    if (isinstance(snapshot, dict) and snapshot.get('serving_home_operator') is False and
+            flags.get('emergency_service') is True):
+        status('camped_on_other_operator')
+    else:
+        status('waiting_for_lte_and_usim')
+
+
 def wait_for_network(timeout=None):
     timeout = ACTIVE_PROFILE['runtime']['sim_wait_seconds'] if timeout is None else timeout
     deadline = time.time() + timeout
@@ -261,12 +295,12 @@ def wait_for_network(timeout=None):
         state = compatibility.network_state(snapshot, ACTIVE_PROFILE)
         if state == 'needs_adaptation':
             raise RuntimeError('SIM/carrier needs adaptation; check the installed profile and USIM-without-ISIM route')
-        if state == 'ready':
+        if state == 'ready' or emergency_ims_bootstrap(snapshot):
             return True
         if stopping():
             status('stopped_before_configuration')
             return False
-        status('waiting_for_lte_and_usim')
+        waiting_status(snapshot)
         time.sleep(ACTIVE_PROFILE['runtime']['poll_seconds'])
     raise RuntimeError('Readiness timed out after %s seconds; check SIM, LTE and the profile data APN' % timeout)
 
@@ -295,6 +329,11 @@ def profile_updates(profile, mcc, mnc):
         ims_fields['SIP_transport'] = ':' + ims_pps['SIP_transport']
     if 'RegExpiration' in ims_pps:
         ims_fields['RegExpiration'] = 'n:' + str(ims_pps['RegExpiration'])
+    # Stock ims_rrm leaves IMS/VoLTE switches at 0 unless these PPS booleans
+    # are set. Mainland only; overseas profiles keep whatever the carrier XML says.
+    if mcc == '460' and any(mnc in group for group in profiles.OPERATOR_MNCS.values()):
+        ims_fields['enableImsSwitch'] = 'b:true'
+        ims_fields['enableVolteSwitch'] = 'b:true'
     result = {VOICE: {'voice_domain_preference_EUTRAN': 'n:3'},
               IMS: ims_fields,
               CDSC: {'cdsc_xml': ':' + APN}}
@@ -438,7 +477,8 @@ def _valid_initial_pps_value(path, key, value, unified=False):
             return value in (None, 'n:0', 'n:1', 'n:2', 'n:3')
         return value in (None, 'n:0', 'n:1', 'n:2') if unified else value is None
     if path == IMS:
-        if key in ('SMS_Over_IP_Network_Indication', 'SilentRedial', 'IPsec'):
+        if key in ('SMS_Over_IP_Network_Indication', 'SilentRedial', 'IPsec',
+                   'enableImsSwitch', 'enableVolteSwitch'):
             return value in (None, 'b:true', 'b:false')
         if key in ('SIP_Timer_CSFB', 'RegExpiration'):
             return value is None or (isinstance(value, str) and re.match(r'\An:[0-9]{1,6}\Z', value) is not None)
@@ -473,6 +513,11 @@ def init_journal(allow_known_empty_overlays=False):
         assert j['owner'] == 'q10-unicom-volte-v1' and j['original_voice_policy'] == 0
         return
     assert not n.ims_pids(), 'Existing IMS instance; wait or stop the other experiment first'
+    for name in ('ims_rrm', 'carrier/36-ims.xml', 'carrier/emergency.xml'):
+        stale = RUNTIME + '/' + name
+        if os.path.lexists(stale):
+            assert not os.path.islink(stale) and os.path.isfile(stale), 'Refuse to remove changed file: ' + stale
+            os.unlink(stale)
     assert not os.path.lexists(XML) and not os.path.lexists(CFG_DIR), 'Existing IMS override'
     overlays = sorted(os.listdir(CDSC_OVERLAYS))
     if overlays:
@@ -1169,6 +1214,7 @@ def remove_platform():
 
 def restore():
     stop_native()
+    restore_unicom_provisioning()
     applied_map = applied_updates()
     for path in (IMS, IR92, CDSC, VOICE):
         if path not in applied_map:
@@ -1182,6 +1228,7 @@ def restore():
         n.update_pps(path, updates)
         assert all(n.attrs(n.read(path)).get(k) == v for k, v in updates.items())
     remove_owned(XML)
+    remove_runtime_owned()
     remove_platform()
     policy = n.crypto_policy()
     if policy['swcr_id'] >= 0:
@@ -1217,8 +1264,64 @@ def audio_tap_requested():
         return False
 
 
+def patch_unicom_provisioning(mcc, mnc):
+    """Flip the stock carrier flag the engine actually reads. Journal the original bytes."""
+    if mcc != '460' or mnc not in profiles.OPERATOR_MNCS['unicom']:
+        return
+    config_id = str(ACTIVE_PROFILE['carrier'].get('stock_config') or '')
+    if not profiles.match(r'[0-9]{1,6}', config_id):
+        return
+    path = '/var/ims/carrier/imsconfig_%s.xml' % config_id.zfill(3)
+    if os.path.islink(path) or not os.path.isfile(path):
+        return
+    disabled = b'<AllowVoLteProvisioning>disabled</AllowVoLteProvisioning>'
+    enabled = b'<AllowVoLteProvisioning>enabled</AllowVoLteProvisioning>'
+    original = n.read(path)
+    if len(original) > 65536 or original.count(disabled) != 1 or enabled in original:
+        return
+    updated = original.replace(disabled, enabled, 1)
+    record = {'path': path, 'before_sha256': n.digest(original), 'after_sha256': n.digest(updated),
+              'before_b64': base64.b64encode(original).decode('ascii')}
+    j['volte_provision_patch'] = record
+    save_journal()
+    n.atomic(path, updated, 0o644)
+    assert n.digest(n.read(path)) == record['after_sha256'], 'volte_provision_unconfirmed'
+
+
+def restore_unicom_provisioning():
+    record = j.get('volte_provision_patch') if j else None
+    if not isinstance(record, dict):
+        return
+    path = record.get('path')
+    prefix = '/var/ims/carrier/imsconfig_'
+    if not isinstance(path, str) or not path.startswith(prefix) or not path.endswith('.xml'):
+        return
+    if os.path.lexists(path):
+        assert not os.path.islink(path)
+        current = n.digest(n.read(path))
+        assert current in (record.get('before_sha256'), record.get('after_sha256')), 'volte_provision_changed'
+        if current == record.get('after_sha256'):
+            raw = base64.b64decode(record['before_b64'])
+            assert n.digest(raw) == record['before_sha256']
+            n.atomic(path, raw, 0o644)
+            assert n.digest(n.read(path)) == record['before_sha256'], 'volte_provision_restore_unconfirmed'
+    j['volte_provision_patch'] = None
+
+
+def remove_runtime_owned():
+    """Delete runtime copies this journal still owns. A hash mismatch stays cleanup_required."""
+    for path in list(j.get('managed_files') or {}):
+        if not (isinstance(path, str) and path.startswith(RUNTIME + '/')):
+            continue
+        remove_owned(path)
+        j['managed_files'].pop(path, None)
+
+
 def configure():
-    assert ready(), 'SIM/network changed after preflight; recheck compatibility'
+    bootstrapping = not ready()
+    if bootstrapping:
+        assert emergency_ims_bootstrap(), 'SIM/network changed after preflight; recheck compatibility'
+        status('bootstrapping_ims')
     imsi = current_usim()
     network = compatibility.read_network(ACTIVE_PROFILE)
     assert profiles.identity_matches(imsi, network.get('mcc'), network.get('mnc')), 'SIM identity changed during configuration'
@@ -1266,10 +1369,14 @@ def configure():
                        bool((network.get('sim_type') or 0) & 16))
     if not use_native_isim:
         impi = imsi + '@' + profiles.home_domain(ACTIVE_PROFILE, network['mcc'], network['mnc'])
+        provision = ''
+        if network.get('mcc') == '460' and network.get('mnc') in profiles.OPERATOR_MNCS['unicom']:
+            provision = '<AllowVoLteProvisioning>enabled</AllowVoLteProvisioning>'
         xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<ims><ImsConfig>'
-               '<Impi>%s</Impi><Imsi>%s</Imsi><ImpuList><Impu>sip:%s</Impu></ImpuList>'
-               '</ImsConfig></ims>\n' % (impi, imsi, impi)).encode('ascii')
+               '%s<Impi>%s</Impi><Imsi>%s</Imsi><ImpuList><Impu>sip:%s</Impu></ImpuList>'
+               '</ImsConfig></ims>\n' % (provision, impi, imsi, impi)).encode('ascii')
         write_owned(XML, xml, 0o600, 453, 31)
+        patch_unicom_provisioning(network.get('mcc'), network.get('mnc'))
     policy = n.voice_policy()
     assert policy in (0, 3), 'Unexpected modem policy'
     if policy == 0:
@@ -1553,6 +1660,15 @@ def monitor_native():
             phase = ('running' if state.get('ims') == 'connected' and
                      state.get('register_status') == '200 OK' else
                      'registering' if complete else 'monitoring_unknown')
+            if phase == 'running':
+                try:
+                    bits = compatibility.network_service_flags(
+                        n.value(n.attrs(n.read(RADIO)), 'network_service'))
+                    # 200 OK while the cell is still emergency-only is not a finished attach.
+                    if bits.get('emergency_service') is True:
+                        phase = 'registering'
+                except (IOError, OSError, ValueError, TypeError, AttributeError):
+                    pass
             now = time.time()
             lte_connected = (phase == 'running' and state.get('ran') in ('LTE', 'lte')
                              and state.get('radio') == ['lte'] and state.get('power') == 'ON')

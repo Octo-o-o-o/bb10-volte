@@ -129,13 +129,16 @@ def transition(previous, selected, boot, provider_clear, attempt=None):
     return 'reconcile_then_start' if previous else 'start'
 
 
-def restore_fields(actual, before, applied):
+def restore_fields(actual, before, applied, allow_absent_on_reboot=False):
     """Never overwrite an independent carrier edit, including a changed SIM."""
     changes = {}
     for key, value in applied.items():
         original = before[key]
-        if actual.get(key) not in (original, value):
+        current = actual.get(key)
+        if current not in (original, value):
+            if allow_absent_on_reboot and current is None:
+                continue
             raise ValueError('carrier_configuration_changed')
-        if actual.get(key) != original:
+        if current != original:
             changes[key] = original
     return changes

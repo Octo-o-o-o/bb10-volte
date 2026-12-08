@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <qnx xmlns="http://www.qnx.com/schemas/application/1.0">
-    <id>com.octolab.bb10volte</id>
-    <name>BB10 VoLTE</name>
-    <versionNumber>0.2.7</versionNumber>
+    <id>com.octoooo.bb10volte</id>
+    <name>
+        BB10 VoLTE
+        <text xml:lang="en">BB10 VoLTE</text>
+        <text xml:lang="zh">BB10 联通高清通话</text>
+    </name>
+    <versionNumber>0.2.9</versionNumber>
     <buildId>0</buildId>
     <description>Manage BB10 VoLTE, backups and restoration on your rooted phone.</description>
-    <author>OctoLab</author>
-    <authorId>gYAOctoLabBB10VoLTE20261102</authorId>
+    <author>OctoLab (octoooo.com)</author>
+    <authorId>gYAOctooooBB10Vlt2026120201</authorId>
     <icon><image>assets/icon.png</image></icon>
     <initialWindow><autoOrients>false</autoOrients><systemChrome>none</systemChrome></initialWindow>
     <configuration name="Device-Debug">

@@ -1,3 +1,12 @@
+# r66 / 手机版 0.2.9.0
+
+- 中国大陆归属 LTE 在确认服务小区属于本运营商、但仍只有紧急服务时，先配置 IMS 并启动注册，不再一直停在等待正常数据。安装前检查仍把紧急位视为未就绪。
+- 大陆配置写入 `enableImsSwitch` / `enableVolteSwitch`。联通 ims 承载改为 `ProtectRouting=false`，并在运营商 XML 里把 `AllowVoLteProvisioning` 从 disabled 改成 enabled（可恢复）。
+- 驻留到另一家 460 运营商时给出明确状态；扫描为自动且手机空闲时尝试选回归属网一次。紧急态下的 `200 OK` 不显示为已接通。不修改引擎 `isRouteable`。
+- 新增社区可扩展 JSON 多语言框架（手机端 `mobile/native/assets/i18n/` 与桌面端 `i18n/desktop/`，内置 `en`/`zh` 与英文回退，支持 `vi.json` 等社区语言零代码扩充，见 [TRANSLATING.md](../TRANSLATING.md)），并修复 `unified_service.py` `public_status()` 变量遮蔽缺陷。
+
+[Release notes](RELEASE-r66.md) · [English](RELEASE-r66.en.md)
+
 # r65 / 手机版 0.2.7.0
 
 - 统一 OctoLab（`octoooo.com`）官方「Brand01 · 墨赭」应用图标（透明圆角墨石底板 `#1C211D` + 宣纸白七点几何徽章 + 右上角品牌赤铜 `4G`）与新版 OctoLab 官方支持徽标。

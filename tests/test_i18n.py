@@ -133,6 +133,23 @@ print('OK')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn(result.stdout.strip(), ('OK', 'NO_DISPLAY'))
 
+    def test_community_vi_pack_drop_in_and_fallback(self):
+        import json
+        en_pack = json.loads((ROOT / 'i18n/desktop/en.json').read_text(encoding='utf-8'))
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            (p / 'en.json').write_text(json.dumps(en_pack, ensure_ascii=False), encoding='utf-8')
+            (p / 'vi.json').write_text(json.dumps({
+                '_meta': {'code': 'vi', 'name': 'Vietnamese', 'native_name': 'Tiếng Việt', 'direction': 'ltr'},
+                'strings': {'Connect phone': 'Kết nối điện thoại'},
+            }, ensure_ascii=False), encoding='utf-8')
+            packs = i18n.load_packs(p)
+            self.assertEqual(i18n.language_from_tag('vi-VN', packs=packs), 'vi')
+            self.assertEqual(i18n.language_from_tag('fr-FR', packs=packs), 'en')
+            with patch.object(i18n, 'PACKS', packs), patch.object(i18n, 'LANGUAGE', 'vi'):
+                self.assertEqual(i18n.tr('连接手机'), 'Kết nối điện thoại')
+                self.assertEqual(i18n.tr('电脑公钥指纹：'), ENGLISH['电脑公钥指纹：'])
+
 
 if __name__ == '__main__':
     unittest.main()

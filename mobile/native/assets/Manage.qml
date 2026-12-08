@@ -5,7 +5,28 @@ Page {
     id: page
     property variant appNavigation
     property bool advancedOpen: false
-    function t(key) { var language = volteController.language; return volteController.label(key); }
+    property bool populatingLang: false
+    function t(key) { var language = volteController.language; var _r = i18n.revision; return volteController.label(key); }
+    function rebuildLanguageOptions() {
+        populatingLang = true;
+        langDropDown.removeAll();
+        var langs = i18n.availableLanguages;
+        var currentPref = i18n.language;
+        var sel = 0;
+        for (var i = 0; i < langs.length; i++) {
+            var opt = langOptionDef.createObject(langDropDown);
+            opt.text = langs[i].name;
+            opt.value = langs[i].code;
+            langDropDown.add(opt);
+            if (langs[i].code === currentPref) sel = i;
+        }
+        langDropDown.selectedIndex = sel;
+        populatingLang = false;
+    }
+    onCreationCompleted: {
+        rebuildLanguageOptions();
+        i18n.languageChanged.connect(page.rebuildLanguageOptions);
+    }
     function allows(action) { var model = volteController.model; return volteController.allowed(action); }
     titleBar: TitleBar { title: page.t("advanced") }
     actions: [
@@ -40,12 +61,13 @@ Page {
             Label { text: page.t("pair_optional"); multiline: true; textStyle.fontSize: FontSize.Small; textFormat: TextFormat.Plain }
             Divider {}
             DropDown {
+                id: langDropDown
                 title: page.t("language")
-                options: [
-                    Option { text: "中文"; value: "zh"; selected: volteController.language === "zh" },
-                    Option { text: page.t("language_english"); value: "en"; selected: volteController.language === "en" }
-                ]
-                onSelectedOptionChanged: { if (selectedOption) volteController.language = selectedOption.value; }
+                onSelectedOptionChanged: {
+                    if (!page.populatingLang && selectedOption && selectedOption.value !== i18n.language) {
+                        volteController.language = selectedOption.value;
+                    }
+                }
             }
             DropDown {
                 title: page.t("backup_title")
@@ -145,6 +167,7 @@ Page {
         }
     }
     attachedObjects: [
+        ComponentDefinition { id: langOptionDef; Option { text: ""; value: "" } },
         ComponentDefinition { id: pairingPage; source: "Pairing.qml" },
         ComponentDefinition { id: experimentalPage; source: "Experimental.qml" },
         ComponentDefinition { id: callPage; source: "CallCheck.qml" },

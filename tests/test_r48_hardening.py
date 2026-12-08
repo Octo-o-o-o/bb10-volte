@@ -182,7 +182,7 @@ class R48HardeningTests(unittest.TestCase):
              patch.object(mobile_app_device, 'installed', side_effect=Py32DistinctIOError('eacces')), \
              patch.object(mobile_app_device, 'read_pps', return_value='modelnumber::SQW100-1\n'):
             summary = mobile_app_device.summary(
-                {'version': '0.1.0.48', 'identity': {'Package-Name': 'com.octolab.bb10volte'}, 'installer_sha256': '0' * 64},
+                {'version': '0.1.0.48', 'identity': {'Package-Name': 'com.octoooo.bb10volte'}, 'installer_sha256': '0' * 64},
                 'dev1',
             )
             self.assertEqual(summary['state'], 'conflict')

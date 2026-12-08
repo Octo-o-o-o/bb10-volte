@@ -12,6 +12,8 @@
 #include <QFile>
 #include <openssl/sha.h>
 
+class I18n;
+
 class MobileController : public QObject {
     Q_OBJECT
     Q_PROPERTY(QVariantMap model READ model NOTIFY modelChanged)
@@ -56,7 +58,7 @@ class MobileController : public QObject {
     Q_PROPERTY(QVariantMap overseasState READ overseasState NOTIFY overseasStateChanged)
 
 public:
-    explicit MobileController(QObject *parent = 0);
+    explicit MobileController(I18n *i18n, QObject *parent = 0);
     void initialize();
     QVariantMap model() const { return m_model; }
     QString language() const { return m_language; }
@@ -188,9 +190,11 @@ private:
     static int requestTimeoutForElapsed(qint64 elapsed);
     void resetRequestDeadline();
     QString display(const QString &key, const QString &code) const;
+    QString stateText(const QString &stateName, int field) const;
     QString newOperationId() const;
 
     QSettings m_settings;
+    I18n *m_i18n;
     QVariantMap m_model;
     QString m_language;
     QString m_requestLanguage;

@@ -607,6 +607,8 @@ def inspect_flash_lock():
         'operation': operation,
         'process_running': running,
         'kit_name': kit_dir.name if kit_dir else '',
+        'variant': None,
+        'stock_recovery_file': None,
         'stage': None,
         'failed_phase': None,
         'exit_code': None,
@@ -624,8 +626,19 @@ def inspect_flash_lock():
         jpath = kit_dir / journal_name
         if jpath.is_file() and not jpath.is_symlink() and jpath.stat().st_size <= 65536:
             jdata = json.loads(jpath.read_text(encoding='utf-8'))
-            if isinstance(jdata, dict) and isinstance(jdata.get('stage'), str):
-                info['stage'] = jdata['stage']
+            if isinstance(jdata, dict):
+                if isinstance(jdata.get('stage'), str):
+                    info['stage'] = jdata['stage']
+                variant = jdata.get('variant')
+                if isinstance(variant, str) and variant in firmware_variants():
+                    info['variant'] = variant
+                    try:
+                        stock = stock_firmware(variant)
+                        stock_path = kit_dir / 'stock' / stock['extracted_file']
+                        if stock_path.is_file() and not stock_path.is_symlink():
+                            info['stock_recovery_file'] = stock['extracted_file']
+                    except SetupError:
+                        pass
     except (OSError, ValueError):
         pass
     # Inspect ALL stages so a pre-write failure in stage 2 (e.g. radio) NEVER hides

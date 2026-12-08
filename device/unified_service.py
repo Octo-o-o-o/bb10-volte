@@ -630,6 +630,7 @@ def restore(previous_boot=False):
         else:
             assert s.j.get('boot') == boot_token(), 'journal_boot_mismatch'
         s.stop_native()
+        s.restore_unicom_provisioning()
         pps_before = s.j.get('pps_before') or {}
         for path, applied in s.applied_updates().items():
             assert path in (s.IMS, s.CDSC, s.VOICE,
@@ -640,11 +641,14 @@ def restore(previous_boot=False):
             applied_subset = {k: v for k, v in applied.items() if k in before_path}
             if not applied_subset:
                 continue
-            changes = policy.restore_fields(n.attrs(n.read(path)), before_path, applied_subset)
+            changes = policy.restore_fields(
+                n.attrs(n.read(path)), before_path, applied_subset,
+                allow_absent_on_reboot=bool(previous_boot and path != s.CDSC))
             if changes:
                 n.update_pps(path, changes)
             assert all(n.attrs(n.read(path)).get(k) == v for k, v in changes.items()), 'pps_restore_unconfirmed'
         s.remove_owned(s.XML)
+        s.remove_runtime_owned()
         s.remove_platform()
         crypto = n.crypto_policy()
         if crypto['swcr_id'] >= 0:
@@ -760,9 +764,9 @@ def wait_for_managed_network(facts, selected):
             state = s.compatibility.network_state(snapshot, s.ACTIVE_PROFILE)
             if state == 'needs_adaptation':
                 raise RuntimeError('SIM/carrier needs adaptation; check the installed profile and USIM-without-ISIM route')
-            if state == 'ready':
+            if state == 'ready' or s.emergency_ims_bootstrap(snapshot):
                 return True
-            s.status('waiting_for_lte_and_usim')
+            s.waiting_status(snapshot)
             waiter.wait(30)
         s.status('stopped_before_configuration')
         return False
@@ -849,6 +853,10 @@ def prepare(managed_locking=False):
             save(ATTEMPT, {'owner': policy.OWNER, 'boot': token, 'at': time.time(), 'stage': 'policy_reboot'})
             s.status('carrier_reboot_required')
             return False
+        try:
+            unified_dca.nudge_home_plmn(selected)
+        except Exception:
+            s.status('camped_on_other_operator')
     network_ready = wait_for_managed_network(facts, selected) if managed_locking else s.wait_for_network()
     if not network_ready and core_stopping():
         return False
@@ -1200,6 +1208,15 @@ def public_status():
     serving = unified_dca.serving_network_snapshot()
     if serving.get('mcc') and serving.get('mnc'):
         value['serving_plmn'] = serving['mcc'] + '-' + serving['mnc']
+    if type(serving.get('emergency_only')) is bool:
+        value['emergency_only'] = serving['emergency_only']
+    try:
+        ims_attrs = n.attrs(n.read(s.IMS))
+        for key, out in (('enableImsSwitch', 'ims_switch'), ('enableVolteSwitch', 'volte_switch')):
+            sw_val = ims_attrs.get(key)
+            value[out] = sw_val if sw_val in ('b:true', 'b:false') else None
+    except (IOError, OSError, ValueError, TypeError, AttributeError):
+        pass
     if raw.get('status_from_current_boot') is True and raw.get('error') == 'Existing APN overlay':
         value['startup_blocker'] = 'existing_apn_overlay'
     if (raw.get('status_from_current_boot') is True and
@@ -1320,6 +1337,9 @@ def service_action(action):
             try:
                 if s.j.get('boot') == boot_token():
                     restore()
+                elif not n.ims_pids() and n.crypto_policy() == {'swcr_id': -1, 'crypto_support': 0}:
+                    s.j = None
+                    reconcile()
             except Exception as error:
                 first_error = error
             finally:

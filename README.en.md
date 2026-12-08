@@ -1,5 +1,7 @@
 # bb10-volte — Q10, Q20, Passport and P’9983
 
+[中文](README.md) · **English** · [Translating](TRANSLATING.md)
+
 **macOS maintenance ended (2026-11-09):** Due to limited maintenance capacity, **v0.5.0-r43 is the final macOS release**. No further maintenance or updates will be provided for macOS. Its installer and source remain available to download. This change does not affect Windows or the phone app.
 
 **Desktop r65 · mobile 0.2.7.0.** Q10, Q20, Passport and P’9983 keep one-click mainland China profiles and include an offline global overseas carrier reference catalog (Apache-2.0 Schema 2, 297 entries) plus custom experimental configuration. Overseas trials now preserve stock multi-RAT cellular mode by default (with an opt-in Force LTE-only setting), while mainland China `460` behavior is unchanged. The app labels untested carriers.

@@ -49,9 +49,9 @@ class NativeDeliveryContracts(unittest.TestCase):
 
     def test_bar_keeps_upgrade_identity_and_minimum_permissions(self):
         root = ET.parse(NATIVE / "bar-descriptor.xml").getroot()
-        self.assertEqual(root.findtext("q:id", namespaces=NS), "com.octolab.bb10volte")
-        self.assertEqual(root.findtext("q:author", namespaces=NS), "OctoLab")
-        self.assertEqual(root.findtext("q:authorId", namespaces=NS), "gYAOctoLabBB10VoLTE20261102")
+        self.assertEqual(root.findtext("q:id", namespaces=NS), "com.octoooo.bb10volte")
+        self.assertEqual(root.findtext("q:author", namespaces=NS), "OctoLab (octoooo.com)")
+        self.assertEqual(root.findtext("q:authorId", namespaces=NS), "gYAOctooooBB10Vlt2026120201")
         self.assertEqual({e.text for e in root.findall("q:permission", NS)},
                          {"run_native", "access_shared", "access_internet"})
         self.assertEqual(root.findtext("q:configuration/q:platformArchitecture", namespaces=NS), "armle-v7")
@@ -75,6 +75,11 @@ class NativeDeliveryContracts(unittest.TestCase):
             for filename in re.findall(r'source:\s*"([^"\n]+\.qml)"', text):
                 self.assertTrue((page.parent / filename).is_file(), filename)
             self.assertIn("ScrollView", text, page.name)
+        import json
+        en_pack = json.loads((NATIVE / "assets/i18n/en.json").read_text(encoding="utf-8"))
+        zh_pack = json.loads((NATIVE / "assets/i18n/zh.json").read_text(encoding="utf-8"))
+        self.assertTrue(keys <= set(en_pack["strings"]))
+        self.assertTrue(keys <= set(zh_pack["strings"]))
 
     def test_client_never_exposes_shell_or_dialing_to_qml(self):
         header = (NATIVE / "src/mobilecontroller.h").read_text(encoding="utf-8")

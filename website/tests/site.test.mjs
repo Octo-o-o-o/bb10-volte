@@ -8,7 +8,7 @@ import { applyRelease, menuLabel, RELEASE_KEYS, RELEASE_TAG, MACOS_RELEASE_TAG, 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pages = ['index.html', 'guides.html', 'mobile-installer.html', 'mobile-manual.html', 'guide.html', 'mobile.html', 'trials.html', '404.html', 'en/index.html', 'en/guides.html', 'en/mobile-installer.html', 'en/mobile-manual.html', 'en/guide.html', 'en/mobile.html', 'en/trials.html', 'en/404.html'];
 const html = Object.fromEntries(await Promise.all(pages.map(async (page) => [page, await readFile(path.join(root, 'dist', page), 'utf8')])));
-const windowsFallbackBase = 'https://bb10-downloads.octoooo.com/v0.5.0-r65/bb10-volte-0.5.0-r65';
+const windowsFallbackBase = 'https://bb10-downloads.octoooo.com/v0.5.0-r66/bb10-volte-0.5.0-r66';
 const macFallbackBase = 'https://bb10-downloads.octoooo.com/v0.5.0-r43/bb10-volte-0.5.0-r43';
 
 test('candidate guide keeps open entry separate from completed tests', () => {
@@ -287,11 +287,11 @@ test('mobile installation has two static routes and versioned R2 downloads', asy
       assert.ok(idsFor(source).has(id), `${page}: missing ${id}`);
     }
     assert.match(source, /https:\/\/github\.com\/Octo-o-o-o\/bb10-volte\/releases"/);
-    assert.match(source, /v0\.5\.0-r65/);
+    assert.match(source, /v0\.5\.0-r66/);
     assert.match(source, /120/);
     assert.match(source, /SUD success/);
     assert.match(source, /mobile-installer\.html/); assert.match(source, /mobile-manual\.html/); assert.doesNotMatch(source, /尚未公开发布|not publicly released/);
-    assert.ok(html[(page.startsWith('en/') ? 'en/' : '') + 'mobile-manual.html'].includes('https://bb10-downloads.octoooo.com/mobile/bb10-volte-0.2.7.0.bar'));
+    assert.ok(html[(page.startsWith('en/') ? 'en/' : '') + 'mobile-manual.html'].includes('https://bb10-downloads.octoooo.com/mobile/bb10-volte-0.2.9.0.bar'));
   }
   for (const page of ['index.html', 'guide.html', 'en/index.html', 'en/guide.html']) {
     assert.match(html[page], /href="mobile\.html"/);
@@ -323,4 +323,48 @@ test('all pages declare PolyForm Noncommercial and paid commercial licensing wit
   }
   assert.match(html['index.html'], /octoooo@octoooo\.com/);
   assert.match(html['en/index.html'], /octoooo@octoooo\.com/);
+});
+
+test('every page points readers to the full OctoBBTools site', () => {
+  for (const [page, source] of Object.entries(html)) {
+    assert.ok(source.includes('https://bbtools.octoooo.com/'), `${page}: missing OctoBBTools link`);
+    assert.ok(source.includes('>OctoBBTools<'), `${page}: missing OctoBBTools label`);
+  }
+  for (const page of ['index.html', 'en/index.html', 'mobile.html', 'en/mobile.html', 'guides.html', 'en/guides.html']) {
+    assert.ok(html[page].includes('id="toolkit"'), `${page}: missing toolkit section`);
+    assert.ok(html[page].includes('id="toolkit-title"'), `${page}: missing toolkit heading`);
+  }
+});
+
+test('all indexable pages have clean canonical URLs, hreflang, OG/Twitter tags, valid JSON-LD, sitemap, llms.txt and IndexNow key', async () => {
+  const indexable = pages.filter((p) => !p.endsWith('404.html'));
+  for (const page of indexable) {
+    const source = html[page];
+    assert.match(source, /<meta name="robots" content="index, follow/);
+    assert.match(source, /<link rel="canonical" href="https:\/\/bb10-volte\.octoooo\.com\/[^"]*">/);
+    assert.doesNotMatch(source, /<link rel="canonical" href="[^"]*\.html"/, `${page}: canonical should use clean URL`);
+    assert.match(source, /property="og:image" content="https:\/\/bb10-volte\.octoooo\.com\//);
+    assert.match(source, /name="twitter:card" content="summary_large_image"/);
+    for (const lang of ['zh-CN', 'en', 'x-default']) {
+      assert.ok(source.includes(`hreflang="${lang}"`), `${page}: missing hreflang=${lang}`);
+    }
+    assert.equal(source.includes('qcom32-volte.octoooo.com'), false, `${page}: stale qcom32-volte link`);
+    assert.equal(source.includes('Octo-o-o-o/qcom32-volte'), false, `${page}: stale qcom32-volte repo link`);
+  }
+  for (const page of ['index.html', 'en/index.html', 'guide.html', 'en/guide.html', 'trials.html', 'en/trials.html']) {
+    const ldMatch = html[page].match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(ldMatch, `${page}: missing JSON-LD`);
+    const parsed = JSON.parse(ldMatch[1]);
+    assert.equal(parsed['@context'], 'https://schema.org');
+  }
+  const appearance = await readFile(path.join(root, 'dist', 'appearance.js'), 'utf8');
+  assert.doesNotMatch(appearance, /location\.replace/);
+  const sitemap = await readFile(path.join(root, 'dist', 'sitemap.xml'), 'utf8');
+  assert.match(sitemap, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
+  assert.match(sitemap, /<lastmod>/);
+  assert.doesNotMatch(sitemap, /\.html<\/loc>/);
+  const llms = await readFile(path.join(root, 'dist', 'llms.txt'), 'utf8');
+  assert.match(llms, /https:\/\/bb10-volte\.octoooo\.com\//);
+  const key = (await readFile(path.join(root, 'dist', '3011d70558c9f484d894e23c255d5a6f.txt'), 'utf8')).trim();
+  assert.equal(key, '3011d70558c9f484d894e23c255d5a6f');
 });

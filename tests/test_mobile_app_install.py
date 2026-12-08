@@ -21,10 +21,10 @@ import mobile_app_install as host
 from workflow import WorkflowError
 
 
-def fixture(folder, version='0.1.0.12', author='gYAOctoLabBB10VoLTE20261102'):
-    identity = {'Package-Name': 'com.octolab.bb10volte', 'Package-Id': 'testDev_b_bb10volte7b237e48',
+def fixture(folder, version='0.1.0.12', author='gYAOctooooBB10Vlt2026120201'):
+    identity = {'Package-Name': 'com.octoooo.bb10volte', 'Package-Id': 'testDev_o_bb10volte4200b0ca',
                 'Package-Author-Id': author, 'Package-Architecture': 'armle-v7',
-                'Package-Version': version, 'Application-Id': 'testDev_b_bb10volte7b237e48',
+                'Package-Version': version, 'Application-Id': 'testDev_o_bb10volte4200b0ca',
                 'Application-Version': version}
     manifest = ''.join(k + ': ' + v + '\n' for k, v in identity.items()).encode()
     files = {'META-INF/MANIFEST.MF': manifest, 'native/bb10volte': b'reviewed ELF',
@@ -164,8 +164,8 @@ class AppArtifactTests(unittest.TestCase):
     def test_sud_success_for_an_old_version_is_not_install_success(self):
         job = {'id': 'a' * 32, 'state': 'submitted', 'bar_sha256': 'b' * 64, 'sud_job': '/pps/owned-job'}
         pin = {'bar_sha256': 'b' * 64, 'version': '0.1.0.12',
-               'identity': {'Package-Name': 'com.octolab.bb10volte', 'Package-Id': 'app-id', 'Package-Author-Id': 'author'}}
-        result = {'result': 'success', 'actual_name': 'com.octolab.bb10volte', 'actual_id': 'app-id',
+               'identity': {'Package-Name': 'com.octoooo.bb10volte', 'Package-Id': 'app-id', 'Package-Author-Id': 'author'}}
+        result = {'result': 'success', 'actual_name': 'com.octoooo.bb10volte', 'actual_id': 'app-id',
                   'actual_author_id': 'author', 'actual_version': '0.1.0.11'}
         with patch.object(device, 'pps', return_value=result), patch.object(device, 'save'), \
              patch.object(device, 'installed') as inspect:
@@ -174,8 +174,8 @@ class AppArtifactTests(unittest.TestCase):
 
     def test_matching_sud_result_requires_all_actual_installed_files(self):
         pin = {'bar_sha256': 'b' * 64, 'version': '0.1.0.12',
-               'identity': {'Package-Name': 'com.octolab.bb10volte', 'Package-Id': 'app-id', 'Package-Author-Id': 'author'}}
-        result = {'result': 'success', 'actual_name': 'com.octolab.bb10volte', 'actual_id': 'app-id',
+               'identity': {'Package-Name': 'com.octoooo.bb10volte', 'Package-Id': 'app-id', 'Package-Author-Id': 'author'}}
+        result = {'result': 'success', 'actual_name': 'com.octoooo.bb10volte', 'actual_id': 'app-id',
                   'actual_author_id': 'author', 'actual_version': '0.1.0.12'}
         for actual, expected in (({'state': 'installed', 'all_files_verified': True}, 'completed'),
                                  ({'state': 'upgrade_available', 'all_files_verified': False}, 'conflict')):
@@ -225,7 +225,7 @@ class InstalledAppFilesystemTests(unittest.TestCase):
         self.bar, self.pin, self.files = fixture(self.folder)
         self.apps = self.folder / 'apps'
         self.apps.mkdir()
-        self.app = self.apps / ('com.octolab.bb10volte.' + self.pin['identity']['Package-Id'])
+        self.app = self.apps / ('com.octoooo.bb10volte.' + self.pin['identity']['Package-Id'])
         self.patch = patch.object(device, 'APP_ROOT', str(self.apps)); self.patch.start()
 
     def tearDown(self):

@@ -96,6 +96,11 @@ test('trial language switching preserves the selected model and dark hero links 
   const context = await browser.newContext({ locale: 'en-US', baseURL });
   const english = await context.newPage();
   await english.goto('/trials#sqw100-3');
-  await expect(english).toHaveURL(/\/en\/trials\.html#sqw100-3$/);
+  await expect(english).toHaveURL(/\/trials#sqw100-3$/);
+  await expect(english.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  await english.goto('/en/trials#sqw100-3');
+  await expect(english).toHaveURL(/\/en\/trials#sqw100-3$/);
+  await expect(english.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(english.locator('#sqw100-3 details')).toHaveAttribute('open', '');
   await context.close();
 });

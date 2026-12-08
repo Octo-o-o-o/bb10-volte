@@ -3,19 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>手机原生版安装说明 — BB10 VoLTE</title>
-  <meta name="description" content="BB10 VoLTE 手机原生版的安装前提、两种安装入口、备份、自动启动与可选通话检查说明。提供安装器和手动 BAR 两种入口。">
+  <title>黑莓 10 手机原生版 BAR 安装与使用说明 — BB10 VoLTE</title>
+  <meta name="description" content="BB10 VoLTE 手机原生 BAR 应用（v0.2.9.0）安装前提、桌面安装器与手动 BAR 两种入口、备份保存、自动服务开启及通话验收说明。">
+  <meta name="keywords" content="BB10 VoLTE手机版,BB10 BAR安装,黑莓10原生VoLTE,Q10手机端VoLTE,Q20手机端VoLTE,Passport手机端VoLTE,BARinstaller">
+  <meta name="author" content="OctoLab (千手实验室)">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#F6F3EC">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/png" href="assets/icon.png">
-  <link rel="canonical" href="https://bb10-volte.octoooo.com/mobile.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/mobile.html">
-  <link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/mobile.html">
-  <link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/mobile.html">
-  <meta property="og:title" content="手机原生版安装说明 — BB10 VoLTE">
-  <meta property="og:description" content="先确认本机安装入口，再备份、开启并正常重启。通话检查可选。Q20 与 Passport 实验发行。">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://bb10-volte.octoooo.com/mobile.html">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <link rel="canonical" href="https://bb10-volte.octoooo.com/mobile">
+  <link rel="alternate" hreflang="zh-CN" href="https://bb10-volte.octoooo.com/mobile">
+  <link rel="alternate" hreflang="en" href="https://bb10-volte.octoooo.com/en/mobile">
+  <link rel="alternate" hreflang="x-default" href="https://bb10-volte.octoooo.com/mobile">
+  <meta property="og:title" content="黑莓 10 手机原生版 BAR 安装与使用说明 — BB10 VoLTE">
+  <meta property="og:description" content="已 Root 的黑莓 10 优先安装原生 BAR：支持桌面安装器与手动 BAR 两种入口，手机端直接检查、备份、开启并自动管理 VoLTE。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bb10-volte.octoooo.com/mobile">
+  <meta property="og:site_name" content="BB10 VoLTE · 千手实验室">
   <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://bb10-volte.octoooo.com/assets/app-status.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="780">
+  <meta property="og:image:alt" content="BB10 VoLTE 手机原生版安装说明与状态界面">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="黑莓 10 手机原生版 BAR 安装与使用说明 — BB10 VoLTE">
+  <meta name="twitter:description" content="已 Root 黑莓 10 原生 BAR 安装与管理指南，支持桌面安装器与手动 BAR 侧载。">
+  <meta name="twitter:image" content="https://bb10-volte.octoooo.com/assets/app-status.png">
+  <meta name="twitter:image:alt" content="BB10 VoLTE 手机原生版安装说明与状态界面">
   <link rel="stylesheet" href="mobile.css">
 </head>
 <body class="mobile-page">
@@ -24,7 +41,7 @@
     <div class="mobile-shell">
       <a class="mobile-brand" href="index.html"><img src="assets/icon.png" width="38" height="38" alt=""><span>BB10 VoLTE</span><small>OCTOLAB</small></a>
       <nav class="mobile-nav" aria-label="主导航">
-        <a href="index.html">首页</a><a href="guide.html">桌面使用指南</a><a href="#entry">安装入口</a><a href="#steps">使用步骤</a>
+        <a href="index.html">首页</a><a href="guide.html">桌面使用指南</a><a href="#toolkit">工具箱</a><a href="#entry">安装入口</a><a href="#steps">使用步骤</a>
         <a class="language-switch" data-language-switch="en" href="en/mobile.html" lang="en" hreflang="en" aria-label="Switch to English">English</a>
       </nav>
     </div>
@@ -35,12 +52,18 @@
         <p class="mobile-kicker">BLACKBERRY 10 / NATIVE MOBILE</p>
         <h1 id="mobile-title">Root 之后，<br>把 VoLTE 装进手机。</h1>
         <p class="mobile-lead">已 Root 的 BB10，推荐使用原生 BAR 应用：由手机系统安装服务注册，随后在手机里管理 VoLTE。本机 BAR 安装器与电脑辅助首装，是进入同一个原生应用的两种入口。</p>
-        <div class="release-status" id="release-status" role="note"><strong>手机版 0.2.7.0 · 桌面版 v0.5.0-r65</strong><p>此版换装 OctoLab 官方「墨赭」应用图标与桌面/官网统一配色，设备侧引擎与 r64 完全一致（海外非 460 默认保留原厂多模与可选「强制纯 LTE」开关，中国大陆三网行为不变），并保留原厂 4 份备份机制。新版本真机效果待验证。</p><p class="mobile-actions"><a class="mobile-button" href="mobile-installer.html">使用安装器安装</a><a class="mobile-button mobile-button-plain" href="mobile-manual.html">下载 BAR 手动安装</a></p><p class="small-copy">两种入口使用同一版本，直链下载不需要访问 GitHub。 <a href="https://github.com/Octo-o-o-o/bb10-volte/releases">发行记录</a></p></div>
-        <nav class="mobile-contents" aria-label="本页目录"><a href="#standard">推荐安装方式</a><a href="#entry">先选安装入口</a><a href="#steps">备份与开启</a><a href="#backup">备份保存在哪里</a><a href="#updates">更新与恢复</a><a href="#scope">已验证到哪里</a></nav>
+        <div class="release-status" id="release-status" role="note"><strong>手机版 0.2.9.0 · 桌面版 v0.5.0-r66</strong><p>此版换装 OctoLab 官方「墨赭」应用图标与桌面/官网统一配色，设备侧引擎与 r64 完全一致（海外非 460 默认保留原厂多模与可选「强制纯 LTE」开关，中国大陆三网行为不变），并保留原厂 4 份备份机制。新版本真机效果待验证。</p><p class="mobile-actions"><a class="mobile-button" href="mobile-installer.html">使用安装器安装</a><a class="mobile-button mobile-button-plain" href="mobile-manual.html">下载 BAR 手动安装</a></p><p class="small-copy">两种入口使用同一版本，直链下载不需要访问 GitHub。 <a href="https://github.com/Octo-o-o-o/bb10-volte/releases">发行记录</a></p></div>
+        <nav class="mobile-contents" aria-label="本页目录"><a href="#toolkit">完整工具箱</a><a href="#standard">推荐安装方式</a><a href="#entry">先选安装入口</a><a href="#steps">备份与开启</a><a href="#backup">备份保存在哪里</a><a href="#updates">更新与恢复</a><a href="#scope">已验证到哪里</a></nav>
       </div>
     </section>
 
     <div class="mobile-shell mobile-content">
+      <section class="mobile-section" id="toolkit" aria-labelledby="toolkit-title">
+        <p class="mobile-kicker">OCTOBBTOOLS / FULL TOOLKIT</p>
+        <h2 id="toolkit-title">一次装齐，请到 OctoBBTools</h2>
+        <p>已经 Root 的黑莓 10，可以打开 <a href="https://bbtools.octoooo.com/" target="_blank" rel="noopener noreferrer">bbtools.octoooo.com</a>。工具箱一次启用天气、地图、语音输入、系统邮箱和中文字体，并离线安装通话录音、VoLTE 与两步验证器。Q10 与 Q20 已在该项目实机验证。本页随后说明单独安装 VoLTE 的步骤；尚未 Root 时，先看桌面准备指南。</p>
+        <p><a class="mobile-button" href="https://bbtools.octoooo.com/" target="_blank" rel="noopener noreferrer">前往 bbtools.octoooo.com</a></p>
+      </section>
       <section class="mobile-section" id="standard" aria-labelledby="standard-title">
         <p class="mobile-kicker">RECOMMENDED / ROOT → BAR → SYSTEM INSTALLER</p>
         <h2 id="standard-title">Root 后，优先走原生安装路线</h2>
@@ -55,7 +78,7 @@
         <p class="mobile-kicker">01 / FIRST INSTALL</p>
         <h2 id="entry-title">选择一种安装方式</h2>
         <p>Root 是系统管理员权限。Root 标记、SSH 可连接、终端图标和能够安装 BAR，是不同条件；不能互相替代。首次出现系统安装或存储权限提示时，需要你在手机上正常确认。</p>
-<div class="entry-routes"><article class="route-card" id="no-entry"><p class="route-index">01 / 推荐首次使用</p><h3>使用安装器安装</h3><p>Windows r65 已内置并核对同一份 0.2.7.0 BAR（macOS 封板于 r43，内置 0.1.0.43）。检查手机，再确认安装，不必另外找包。</p><a class="mobile-button" href="mobile-installer.html">使用桌面安装器</a></article><article class="route-card" id="barinstaller"><p class="route-index">02 / 已有本机入口</p><h3>下载 BAR 手动安装</h3><p>适合已有兼容 BARinstaller 的用户。通过 R2 直链获取同一应用与校验码。</p><a class="mobile-button mobile-button-plain" href="mobile-manual.html">下载 BAR 与查看步骤</a></article></div><p id="root-terminal"><a href="mobile-manual.html#root-terminal">高级方式：AutoRoot v4 本机终端引导</a></p><p id="not-rooted"><a href="guide.html#prepare">尚未 Root？先看桌面准备指南。</a></p><p class="mobile-callout" id="install-result">同一任务的 SUD success 与实际安装版本都正确，才算成功。120 秒超时后的 completed 文本不代表完成；结果未知时保留原任务。</p>
+<div class="entry-routes"><article class="route-card" id="no-entry"><p class="route-index">01 / 推荐首次使用</p><h3>使用安装器安装</h3><p>Windows r66 已内置并核对同一份 0.2.9.0 BAR（macOS 封板于 r43，内置 0.1.0.43）。检查手机，再确认安装，不必另外找包。</p><a class="mobile-button" href="mobile-installer.html">使用桌面安装器</a></article><article class="route-card" id="barinstaller"><p class="route-index">02 / 已有本机入口</p><h3>下载 BAR 手动安装</h3><p>适合已有兼容 BARinstaller 的用户。通过 R2 直链获取同一应用与校验码。</p><a class="mobile-button mobile-button-plain" href="mobile-manual.html">下载 BAR 与查看步骤</a></article></div><p id="root-terminal"><a href="mobile-manual.html#root-terminal">高级方式：AutoRoot v4 本机终端引导</a></p><p id="not-rooted"><a href="guide.html#prepare">尚未 Root？先看桌面准备指南。</a></p><p class="mobile-callout" id="install-result">同一任务的 SUD success 与实际安装版本都正确，才算成功。120 秒超时后的 completed 文本不代表完成；结果未知时保留原任务。</p>
       </section>
 
       <section class="mobile-section" id="steps" aria-labelledby="steps-title">
@@ -107,6 +130,6 @@
       </section>
     </div>
   </main>
-  <footer class="mobile-footer"><div class="mobile-shell"><p><strong>BB10 VoLTE</strong> · 让老黑莓再多用一阵。</p><nav aria-label="页脚导航"><a href="index.html#download">桌面下载</a><a href="guide.html">使用指南</a><a href="https://github.com/Octo-o-o-o/bb10-volte/releases" target="_blank" rel="noopener noreferrer">Releases</a><a href="https://octoooo.com" target="_blank" rel="noopener noreferrer">OctoLab</a></nav><p class="small-copy">© 2026 OctoLab · PolyForm Noncommercial（个人免费 · 商用需授权） · 独立源码公开项目，与 BlackBerry 官方无关。核心内容与导航不依赖 JavaScript。</p></div></footer>
+  <footer class="mobile-footer"><div class="mobile-shell"><p><strong>BB10 VoLTE</strong> · 让老黑莓再多用一阵。</p><nav aria-label="页脚导航"><a href="index.html#download">桌面下载</a><a href="guide.html">使用指南</a><a href="https://github.com/Octo-o-o-o/bb10-volte/releases" target="_blank" rel="noopener noreferrer">Releases</a><a href="https://bbtools.octoooo.com/" target="_blank" rel="noopener noreferrer">OctoBBTools</a><a href="https://octoooo.com" target="_blank" rel="noopener noreferrer">OctoLab</a></nav><p class="small-copy">© 2026 OctoLab · PolyForm Noncommercial（个人免费 · 商用需授权） · 独立源码公开项目，与 BlackBerry 官方无关。核心内容与导航不依赖 JavaScript。</p></div></footer>
 </body>
 </html>

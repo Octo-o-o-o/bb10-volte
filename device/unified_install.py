@@ -33,6 +33,8 @@ _lock_pid = None
 # r34/mobile35: accepted before the idle/notice candidate.
 # r35/mobile36: previous idle/notification candidate.
 PREVIOUS_PAYLOADS = (
+                    # r65 / mobile 0.2.8.0 before Unicom emergency IMS bootstrap.
+                    '59553ea991bb08cd25f2ae75ab42a7ab3cf846ecb0f91d93b93a9a93705b5293',
                     # r60-r63 / mobile 0.2.5.0 before overseas multi-RAT preservation (lte_only opt-in).
                     'bfdb6412081c67ab23f7dca8ee425c2a45092f1f4797fef779c38be975559f02',
                     # r59 / mobile 0.2.4.0 before r60 overseas reliability, catalog schema 2 and GUI/QML fixes.
