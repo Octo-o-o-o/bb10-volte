@@ -7,5 +7,5 @@
   "state": "experimental_public_release",
   "repository": "https://github.com/Octo-o-o-o/bb10-volte",
   "license": "PolyForm-Noncommercial-1.0.0",
-  "scope": "BB10 10.3.3.3216 on the 16 catalog variants. The established China carrier profiles remain available. Other home PLMNs can try compatible stock carrier profiles and are marked untested. Root, native ABI, supported SIM authentication, working LTE and original recovery backups remain required. macOS is frozen at r43."
+  "scope": "BB10 10.3.3.3216 on the 16 catalog variants. The established China carrier profiles remain available. Other home PLMNs can try compatible stock carrier profiles and are marked untested. Root, native ABI, supported SIM authentication, working LTE and original recovery backups remain required. macOS is frozen-updated at r66 with irregular follow-ups; the phone app and Windows remain the default maintenance scope."
 }
