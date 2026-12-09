@@ -8,3 +8,13 @@
 - 不修改 `ims_rrm` 的 `isRouteable` 判断，也不冻结 `wireless_manager`。
 
 手机版是 0.2.9.0，和桌面 r66 使用同一套设备侧修复。可以用新的桌面程序、手机应用或工具箱安装；安装后用电源菜单正常重启。不要再用 r65 或手机版 0.2.8.0 覆盖。
+
+## macOS 通用版（2026-12-09 补充）
+
+`r66` 恢复提供 macOS 通用 DMG（Apple 芯片与 Intel），由同一份源码在 MacBook Pro（macOS 27.3、Xcode 27.2）构建：
+
+- 文件为 `bb10-volte-0.5.0-r66-macos-universal.dmg` 及同名 `.dmg.sha256`，Developer ID `Yixiao Wang (5CS6HUB4P2)` 签名、Apple 公证并附票。
+- 构建时从挂载后的 DMG 内应用执行离线沙盒自检并通过；构建机 Gatekeeper 原本关闭且未改动，因此 `spctl` 结果不作为强制拦截验收。
+- 为适配 macOS／Tk 9 字体与较长的英文文案，“三网自动适配”窗口会按内容需要增高，避免详情框被压缩；这是打包自检在 Mac 上暴露并修复的问题。
+- 本轮没有连接或修改手机，没有新增 Mac 实机通话、短信或数据验收；既有 Mac 实机记录仍按其原版本范围。
+- 源码对照：`85047a7`（r66 标签之后的 macOS 追版提交）。
