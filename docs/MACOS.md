@@ -5,7 +5,7 @@
 r14：Apple 芯片 Mac／Q20 SQC100-2 已完成原生首次 Root、手机新密钥 UID 0、正常菜单重启及短信／短时双向通话。完整 GUI 首次使用、其他机型首次 Root 和 Intel USB 刷写尚未验证。下方注明 r5／r6／2026-10-29 的内容为历史记录；最新范围见[实机验收](SMS-ROOT-ACCEPTANCE-2026-11-01.md)。
 
 <!-- unified-current:start -->
-**当前 macOS 版本：`bb10-volte-0.5.0-r66-macos-universal.dmg`。** 下载与固定源码见 [v0.5.0-r66](https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.5.0-r66)。该版使用三网自动适配流程及手机版 0.2.9.0 载荷；r66 的签名、公证和离线自检在构建机通过，没有新增 Mac 实机手机验收；macOS 此后不定期更新，项目默认维护手机版与 Windows 版。r66 的 macOS 布局修复在标签之后的提交 ``85047a7``，用 r66 源码 ZIP 直接构建前需包含该提交。下文历史记录保留原版本及验证范围。
+**当前 macOS 版本：`bb10-volte-0.5.0-r66-macos-universal.dmg`。** 下载与固定源码见 [v0.5.0-r66](https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.5.0-r66)。该版使用三网自动适配流程及手机版 0.2.9.0 载荷；r66 的签名、公证和离线自检在构建机通过，没有新增 Mac 实机手机验收；macOS 此后不定期更新，项目默认维护手机版与 Windows 版。r66 的 macOS 布局修复在标签之后的提交 `85047a7`，用 r66 源码 ZIP 直接构建前需包含该提交。下文历史记录保留原版本及验证范围。
 <!-- unified-current:end -->
 
 
