@@ -83,6 +83,16 @@ class AutoCarrierWindow:
         self.details.pack(side='left', fill='both', expand=True)
         self.window._feedback_status_labels = [self.status, self.details]
         self.refresh()
+        # macOS and the longer English copy need more vertical space than the
+        # original Windows-sized window. Grow the window to the height the
+        # content really asks for (capped by the screen) so the details area
+        # cannot be squeezed below its configured line count.
+        self.window.update_idletasks()
+        required_height = self.window.winfo_reqheight()
+        if required_height > 700:
+            height = min(required_height, max(700, self.window.winfo_screenheight() - 120))
+            self.window.geometry('780x%d' % height)
+            self.window.minsize(740, height)
         self.poll_job = self.window.after(150, self.poll)
         self.window.protocol('WM_DELETE_WINDOW', self.close)
         if auto_probe:

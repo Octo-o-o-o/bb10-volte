@@ -1,6 +1,6 @@
 # 首次使用与连接准备
 
-当前版本已开放 Q10、Q20 Classic、Passport 与 P’9983 全部 **16 个目录型号**的三网自动适配入口（详见[兼容性矩阵](../materials/compatibility-matrix.json)与[三网自动适配](AUTO-CARRIERS.md)），并在下载和刷写前显示准确型号的支持状态与实机验证记录。未在目录中或仅做系统恢复／独立 Root 时可明确选择对应用途。macOS 版已封板停留在 `v0.5.0-r43`；Windows 版持续维护。
+当前版本已开放 Q10、Q20 Classic、Passport 与 P’9983 全部 **16 个目录型号**的三网自动适配入口（详见[兼容性矩阵](../materials/compatibility-matrix.json)与[三网自动适配](AUTO-CARRIERS.md)），并在下载和刷写前显示准确型号的支持状态与实机验证记录。未在目录中或仅做系统恢复／独立 Root 时可明确选择对应用途。macOS 版已同步到 `v0.5.0-r66`；Windows 版持续维护。
 
 `0.3.3-r3` 从“连接手机 / 连接帮助”进入，SSH 文件路径移至高级设置。已发布 r6 及更早应用仍使用下文部分旧入口名称；本版 Windows EXE、Mac DMG 与源码共用新流程。重新打开时会复查上次成功连接，授权和已完成的镜像准备可以继续；完整场景见[连接流程](CONNECTION-FLOW.md)。
 

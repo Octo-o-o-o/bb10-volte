@@ -203,7 +203,7 @@ class StorageLocationTests(unittest.TestCase):
         with patch.object(storage.sys, 'platform', 'darwin'):
             self.assertEqual(storage.preparation_parent(self.stable), self.stable)
             self.assertEqual(storage.active_download_root(self.stable), self.bundle / 'downloads')
-            self.assertEqual(storage.location_status(self.stable)['problem'], 'macos_frozen')
+            self.assertEqual(storage.location_status(self.stable)['problem'], 'macos_original_dirs')
 
     def test_frozen_program_directory_is_rejected(self):
         program = Path(self.temp.name) / 'program'

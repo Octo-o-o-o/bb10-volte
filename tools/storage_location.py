@@ -197,10 +197,10 @@ def _resolve(stable=None, setting=None):
         setting = read_setting(stable)
     download = default_download_location(stable)
     work = setting.get('work_root')
-    # The published Mac app stays on r43. Source checkouts on macOS keep the
-    # original directories so a chosen folder cannot split downloads from kits.
+    # macOS keeps the original directories so a chosen folder cannot split
+    # downloads from prepared Root kits; a saved folder is reported, not used.
     if sys.platform == 'darwin':
-        return stable, download, 'macos_frozen' if work else None
+        return stable, download, 'macos_original_dirs' if work else None
     if not work:
         return stable, download, None
     ok, problem = usable_work_directory(work, stable)

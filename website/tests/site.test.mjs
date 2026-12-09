@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const pages = ['index.html', 'guides.html', 'mobile-installer.html', 'mobile-manual.html', 'guide.html', 'mobile.html', 'trials.html', '404.html', 'en/index.html', 'en/guides.html', 'en/mobile-installer.html', 'en/mobile-manual.html', 'en/guide.html', 'en/mobile.html', 'en/trials.html', 'en/404.html'];
 const html = Object.fromEntries(await Promise.all(pages.map(async (page) => [page, await readFile(path.join(root, 'dist', page), 'utf8')])));
 const windowsFallbackBase = 'https://bb10-downloads.octoooo.com/v0.5.0-r66/bb10-volte-0.5.0-r66';
-const macFallbackBase = 'https://bb10-downloads.octoooo.com/v0.5.0-r43/bb10-volte-0.5.0-r43';
+const macFallbackBase = 'https://bb10-downloads.octoooo.com/v0.5.0-r66/bb10-volte-0.5.0-r66';
 
 test('candidate guide keeps open entry separate from completed tests', () => {
   for (const prefix of ['', 'en/']) {
@@ -221,10 +221,10 @@ test('a later Windows release without Mac assets keeps final Mac downloads and v
   groups.set('[data-package-file]', [filename]);
   groups.set('[data-checksum-command]', [command]);
   applyRelease({ querySelectorAll: get }, release);
-  const finalFile = 'bb10-volte-0.5.0-r43-macos-universal.dmg';
+  const finalFile = 'bb10-volte-0.5.0-r66-macos-universal.dmg';
   for (const [key, suffix] of [['mac', ''], ['mac-sha', '.sha256']]) {
-    assert.equal(get(`[data-download="${key}"]`)[0].href, `${MIRROR_BASE}/v0.5.0-r43/${finalFile}${suffix}`);
-    assert.equal(get(`[data-github-download="${key}"]`)[0].href, `${REPOSITORY_URL}/releases/download/v0.5.0-r43/${finalFile}${suffix}`);
+    assert.equal(get(`[data-download="${key}"]`)[0].href, `${MIRROR_BASE}/v0.5.0-r66/${finalFile}${suffix}`);
+    assert.equal(get(`[data-github-download="${key}"]`)[0].href, `${REPOSITORY_URL}/releases/download/v0.5.0-r66/${finalFile}${suffix}`);
   }
   assert.match(get('[data-download="windows"]')[0].href, /v0\.5\.0-r44/);
   assert.equal(filename.textContent, finalFile);
@@ -257,7 +257,7 @@ test('both translations retain the extra restart and offline SIM-change scope', 
     for (const variant of ['SQN100-3', 'SQC100-2', 'SQW100-4']) assert.ok(source.includes(variant));
     assert.ok(source.includes('acceptance.json'));
     assert.ok(source.includes('data-github-download="windows"'));
-    assert.ok(source.includes('bb10-downloads.octoooo.com/v0.5.0-r43/'));
+    assert.ok(source.includes('bb10-downloads.octoooo.com/v0.5.0-r66/'));
     assert.match(source, page.startsWith('en/') ? /extra normal restart|additional normal restart/ : /再正常重启一次|还需一次正常重启/);
   }
 });

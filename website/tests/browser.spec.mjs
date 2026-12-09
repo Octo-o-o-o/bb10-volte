@@ -124,7 +124,7 @@ test('GitHub API failure preserves verified release downloads and star label', a
 test('guide updates version, package names and checksum commands together', async ({ page }) => {
   const tag = 'v0.5.0-r66';
   const basename = 'bb10-volte-0.5.0-r66';
-  const macName = 'bb10-volte-0.5.0-r43-macos-universal.dmg';
+  const macName = 'bb10-volte-0.5.0-r66-macos-universal.dmg';
   const names = [
     `${basename}-windows-x64.exe`, `${basename}-windows-x64.exe.sha256`,
     `${macName}`, `${macName}.sha256`,
