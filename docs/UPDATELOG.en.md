@@ -1,3 +1,11 @@
+# r66 / mobile 0.2.9.0
+
+- Mainland China home-LTE SIMs with emergency-only service now configure IMS and start registration instead of waiting for normal data; pre-install checks still treat emergency-only as not ready.
+- Mainland configurations write `enableImsSwitch` / `enableVolteSwitch`; China Unicom `ims` bearer uses `ProtectRouting=false` and carrier XML `AllowVoLteProvisioning` is enabled (reversible).
+- Community-extensible JSON i18n for the mobile and desktop UIs, plus the `unified_service.py` `public_status()` shadowing fix.
+- macOS is frozen-updated to the r66 universal DMG (Developer ID signed, notarized, stapled and offline self-tested); irregular follow-ups, with the phone app and Windows as the default maintenance targets.
+
+[Release notes](RELEASE-r66.en.md)
 # r65 / mobile 0.2.7.0
 
 - Unified OctoLab (`octoooo.com`) Brand01 ("Ink & Copper") app icon (obsidian rounded-square tile `#1C211D`, ivory seven-piece emblem, and copper `4G`) and updated official OctoLab mark across desktop, native mobile BAR, and website.

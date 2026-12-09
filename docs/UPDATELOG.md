@@ -4,6 +4,7 @@
 - 大陆配置写入 `enableImsSwitch` / `enableVolteSwitch`。联通 ims 承载改为 `ProtectRouting=false`，并在运营商 XML 里把 `AllowVoLteProvisioning` 从 disabled 改成 enabled（可恢复）。
 - 驻留到另一家 460 运营商时给出明确状态；扫描为自动且手机空闲时尝试选回归属网一次。紧急态下的 `200 OK` 不显示为已接通。不修改引擎 `isRouteable`。
 - 新增社区可扩展 JSON 多语言框架（手机端 `mobile/native/assets/i18n/` 与桌面端 `i18n/desktop/`，内置 `en`/`zh` 与英文回退，支持 `vi.json` 等社区语言零代码扩充，见 [TRANSLATING.md](../TRANSLATING.md)），并修复 `unified_service.py` `public_status()` 变量遮蔽缺陷。
+- macOS 通用版同步封版更新到 `r66`（Developer ID 签名、公证并附票，DMG 内离线自检通过）；此后 macOS 不定期更新，项目默认维护手机版与 Windows 版。
 
 [Release notes](RELEASE-r66.md) · [English](RELEASE-r66.en.md)
 

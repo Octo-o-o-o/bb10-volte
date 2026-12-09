@@ -2,7 +2,7 @@
 
 [中文](NETWORK-RESILIENCE.md) · [Three-carrier setup](AUTO-CARRIERS.en.md)
 
-This guide describes **r49 / mobile 0.1.0.49**. Older r48 packages do not include these changes. Published older artifacts remain unchanged; macOS now ships an r66 universal DMG. A single Classic troubleshooting report is design input, not acceptance for every model, region or carrier.
+This guide describes **r49 / mobile 0.1.0.49**. Older r48 packages do not include these changes. Published older artifacts remain unchanged; macOS is frozen-updated to an r66 universal DMG with irregular follow-ups. A single Classic troubleshooting report is design input, not acceptance for every model, region or carrier.
 
 ## Default behavior
 

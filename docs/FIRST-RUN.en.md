@@ -1,6 +1,6 @@
 # First use and connection setup
 
-Current releases open Automatic carrier setup for all **16 catalog variants** across Q10, Classic (Q20), Passport, and P’9983 (see [compatibility-matrix.json](../materials/compatibility-matrix.json) and [Automatic carrier setup](AUTO-CARRIERS.en.md)) and display exact-variant verification status before downloads and flashing. Users who only need stock recovery or standalone Root can select that purpose explicitly. The macOS build is updated to `v0.5.0-r66`; Windows remains actively maintained.
+Current releases open Automatic carrier setup for all **16 catalog variants** across Q10, Classic (Q20), Passport, and P’9983 (see [compatibility-matrix.json](../materials/compatibility-matrix.json) and [Automatic carrier setup](AUTO-CARRIERS.en.md)) and display exact-variant verification status before downloads and flashing. Users who only need stock recovery or standalone Root can select that purpose explicitly. The macOS build is frozen-updated to `v0.5.0-r66` with irregular follow-ups; the phone app and Windows remain the default maintenance targets.
 
 `0.3.3-r3` starts with **Connect phone / Connection help**, with SSH paths under advanced settings. Released r6 and earlier applications may still use the older labels below; this flow is included in the new Windows EXE and Mac DMG. Reopening rechecks the last successful connection once. Pairing requests and completed image preparation can be resumed. Connection failure never establishes that a phone is unrooted.
 

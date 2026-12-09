@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English** · [Translating](TRANSLATING.md)
 
-**macOS is updated to v0.5.0-r66 (2026-12-09):** the universal DMG carries the same desktop features as Windows r66 and is Developer ID signed, notarized and stapled. The earlier frozen r43 package remains available. Windows and the phone app are unaffected.
+**macOS is frozen-updated to v0.5.0-r66 (2026-12-09), with irregular follow-ups:** the universal DMG carries the same desktop features as Windows r66 and is Developer ID signed, notarized and stapled. The earlier frozen r43 package remains available. The phone app and Windows remain the default maintenance targets.
 
 **Desktop r66 · mobile 0.2.9.0.** Q10, Q20, Passport and P’9983 keep one-click mainland China profiles and include an offline global overseas carrier reference catalog (Apache-2.0 Schema 2, 297 entries) plus custom experimental configuration. Overseas trials now preserve stock multi-RAT cellular mode by default (with an opt-in Force LTE-only setting), while mainland China `460` behavior is unchanged. The app labels untested carriers.
 
@@ -19,7 +19,7 @@ Read the [network waiting, safe retry and optional selection guide](docs/NETWORK
 - Mainland China (`460-*`) network preparation and LTE protection remain completely unchanged.
 - Registers the `r60`–`r63` / mobile `0.2.5.0` payload digest in `PREVIOUS_PAYLOADS` for in-place upgrade to `r64` / `0.2.6.0` while preserving the original 4-file pre-install backups.
 - When a mainland China `460` SIM only has emergency services on its home LTE, desktop revision 66 sets up IMS and starts registration instead of waiting for normal LTE data. This path requires a `460` SIM, LTE radio and a serving cell of the same carrier; emergency-only state is still never reported as connected.
-- macOS also ships an r66 universal DMG (same source as Windows, signed, notarized and stapled). This version adds no call, message or data acceptance.
+- macOS is frozen-updated to r66 from the same source as Windows (signed, notarized and stapled, irregular follow-ups). This version adds no call, message or data acceptance.
 
 ## How to use it
 

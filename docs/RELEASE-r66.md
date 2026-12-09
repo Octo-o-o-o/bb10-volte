@@ -11,7 +11,7 @@
 
 ## macOS 通用版（2026-12-09 补充）
 
-`r66` 恢复提供 macOS 通用 DMG（Apple 芯片与 Intel），由同一份源码在 MacBook Pro（macOS 27.3、Xcode 27.2）构建：
+`r66` 提供 macOS 通用 DMG（Apple 芯片与 Intel），由同一份源码在 MacBook Pro（macOS 27.3、Xcode 27.2）构建。macOS 此后不定期更新，项目默认维护手机版与 Windows 版：
 
 - 文件为 `bb10-volte-0.5.0-r66-macos-universal.dmg` 及同名 `.dmg.sha256`，Developer ID `Yixiao Wang (5CS6HUB4P2)` 签名、Apple 公证并附票。
 - 构建时从挂载后的 DMG 内应用执行离线沙盒自检并通过；构建机 Gatekeeper 原本关闭且未改动，因此 `spctl` 结果不作为强制拦截验收。

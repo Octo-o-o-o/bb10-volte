@@ -1,11 +1,11 @@
 # macOS app and phone connection
 
-**macOS is updated to v0.5.0-r66 (2026-12-09):** built from the same source as Windows r66; the universal DMG is Developer ID signed, notarized and stapled. The frozen r43 package remains available. Windows and the phone app are unaffected.
+**macOS is frozen-updated to v0.5.0-r66 (2026-12-09), with irregular follow-ups:** built from the same source as Windows r66; the universal DMG is Developer ID signed, notarized and stapled. The frozen r43 package remains available. The phone app and Windows remain the default maintenance targets.
 
 r14: Apple Silicon Mac / Q20 SQC100-2 passed native first Root, new-key UID 0, normal-menu restart, SMS and short bidirectional voice. Full first-use GUI operation, other first-Root models and Intel USB flashing remain unverified. Sections explicitly dated r5/r6/2026-10-29 are historical; see the [current hardware scope](SMS-ROOT-ACCEPTANCE-2026-11-01.md).
 
 <!-- unified-current:start -->
-**Current macOS release: `bb10-volte-0.5.0-r66-macos-universal.dmg`.** Downloads and source are available at [v0.5.0-r66](https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.5.0-r66). It includes Automatic carrier setup and the mobile 0.2.9.0 payload. See [installation and powered-off SIM changes](AUTO-CARRIERS.en.md). r66 passed signing, notarization and offline self-tests on the build machine, with no new Mac phone acceptance. Historical records below retain their original versions and scope.
+**Current macOS release: `bb10-volte-0.5.0-r66-macos-universal.dmg`.** Downloads and source are available at [v0.5.0-r66](https://github.com/Octo-o-o-o/bb10-volte/releases/tag/v0.5.0-r66). It includes Automatic carrier setup and the mobile 0.2.9.0 payload. See [installation and powered-off SIM changes](AUTO-CARRIERS.en.md). r66 passed signing, notarization and offline self-tests on the build machine, with no new Mac phone acceptance. macOS receives irregular follow-ups and the phone app plus Windows remain the default maintenance targets. The r66 macOS layout fix lands in commit ``85047a7`` after the tag, so building the Mac app from the r66 source ZIP requires that commit. Historical records below retain their original versions and scope.
 <!-- unified-current:end -->
 
 

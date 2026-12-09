@@ -12,7 +12,7 @@ Mobile `0.2.9.0` includes the exact same device-side fixes as desktop `r66` plus
 
 ## macOS universal build (added 2026-12-09)
 
-`r66` again ships a macOS universal DMG (Apple Silicon and Intel), built from the same source on a MacBook Pro (macOS 27.3, Xcode 27.2):
+`r66` ships a macOS universal DMG (Apple Silicon and Intel), built from the same source on a MacBook Pro (macOS 27.3, Xcode 27.2). macOS receives irregular follow-ups; the phone app and Windows remain the default maintenance targets:
 
 - `bb10-volte-0.5.0-r66-macos-universal.dmg` plus its `.dmg.sha256`, signed with Developer ID `Yixiao Wang (5CS6HUB4P2)`, notarized by Apple and stapled.
 - The build ran the packaged offline sandbox self-test from the app inside the mounted DMG and passed. Gatekeeper was already off on the build machine and was not changed, so `spctl` there is not evidence of forced-interception behaviour.
