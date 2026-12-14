@@ -1,0 +1,12 @@
+# r67 / mobile 0.2.10.0
+
+This release ships two community-reported diagnostic and recovery fixes together with mobile `0.2.10.0`:
+
+- **Orphaned `/pps/volte_probe` reclamation and override diagnostics (Issue #10)**:
+  - When a prior failed cross-boot restoration had its `journal.json` archived or absent, a post-reboot empty PPS shell (`/pps/volte_probe/ims` with zero live attributes) could remain and block fresh activation with `Existing IMS override`. `reclaim_orphaned_platform()` now runs during `reconcile()` and idle `disable` with strict fail-closed preconditions: no active unified or legacy journal, no `/var/ims/carrier/imsconfig_user.xml`, no active call/IMS/software crypto provider, root ownership, and `/pps/volte_probe` either empty or containing only a single regular `ims` file with zero attributes (`@ims`). Any live attributes, XML overrides, or extra entries remain strictly blocked.
+  - `public_status()`, `unified_install.probe()`, desktop `auto_carrier_view`, `feedback.py`, and the mobile worker now export read-only `ims_override_present` / `probe_override_present` booleans and surface `existing_ims_override` path guidance. The `r66` / mobile `0.2.9.0` canonical payload digest is added to `PREVIOUS_PAYLOADS` for in-place upgrades.
+- **Windows USB duplicate IP, route, and ARP preflight diagnostics (Issue #12)**:
+  - The Windows PowerShell probe in `local_usb_state()` now collects source-IP holders, the `Find-NetRoute` egress interface for `169.254.0.1`, and `Get-NetNeighbor` ARP state (`assess_windows_usb_link()`), distinguishing `duplicate_usb_ip` (e.g. a real BlackBerry USB NIC and a virtual/VPN adapter both holding `169.254.0.2`), `usb_route_mismatch`, and `usb_arp_unreachable` (`Unreachable`/`Incomplete` neighbor dropping TCP/SSH SYN packets even when ICMP Ping succeeds).
+  - `connection_flow`, `ConnectionDialog`, and `SetupWizard` guide users to remove the duplicate IP and reboot Windows (no device reflash needed). Sanitized `feedback.py` and `ai_skill detect` outputs export only bounded enums/booleans (`usb_link_issue`, `usb_duplicate_ip`, `usb_route_mismatch`, `usb_arp_state`), keeping adapter aliases and raw IPs local-only.
+
+- **Scope note**: No physical BB10 phone was connected or tested during packaging, so this release adds no new hardware call, SMS, or data acceptance. macOS remains pinned to `v0.5.0-r66` (no new macOS DMG is produced for `r67`).

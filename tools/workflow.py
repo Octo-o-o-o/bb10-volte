@@ -98,8 +98,11 @@ def public_status(raw):
             result[field] = plmn
     if raw.get('operator_trial') is True:
         result['operator_trial'] = True
-    if result['status_from_current_boot'] and raw.get('startup_blocker') == 'existing_apn_overlay':
-        result['startup_blocker'] = 'existing_apn_overlay'
+    if result['status_from_current_boot'] and raw.get('startup_blocker') in ('existing_apn_overlay', 'existing_ims_override'):
+        result['startup_blocker'] = raw['startup_blocker']
+    for field in ('ims_override_present', 'probe_override_present'):
+        if type(raw.get(field)) is bool:
+            result[field] = raw[field]
     err_code = raw.get('error_code')
     if (result['status_from_current_boot'] and isinstance(err_code, str) and
             re.fullmatch(r'[a-z][a-z0-9_]{0,63}', err_code)):

@@ -472,6 +472,9 @@ static const UiString UI_STRINGS[] = {
     {"invalid_encoding", "请求数据编码无效或超出长度上限，请精简参数后重试。", "Request encoding is invalid or exceeds the size limit. Reduce fields and retry."},
     {"local_operation_failed", "手机本地操作未完成，请保留现场并重新检查。", "The local phone operation did not complete. Preserve state and check again."},
     {"management_busy", "另一项管理操作正在进行，请稍候重试。", "Another management operation is in progress. Wait a moment and retry."},
+    {"existing_ims_override", "检测到尚未清理的 IMS 覆盖路径（/var/ims/carrier/imsconfig_user.xml 或 /pps/volte_probe）。请先核实并备份后再清理，并导出诊断报告。", "Uncleaned IMS override path detected (/var/ims/carrier/imsconfig_user.xml or /pps/volte_probe). Verify and back up before clearing, and export diagnostics."},
+    {"ims_override_present", "存在 IMS XML 覆盖", "IMS XML override present"},
+    {"probe_override_present", "存在 volte_probe PPS 覆盖", "volte_probe PPS override present"},
     {"lang_auto", "跟随系统", "Follow System"},
     {0, 0, 0}
 };

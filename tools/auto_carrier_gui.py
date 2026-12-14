@@ -28,8 +28,6 @@ class AutoCarrierWindow:
         self.window.title(tr('三网自动适配'))
         self.window.geometry('780x700')
         self.window.minsize(740, 640)
-        self.window.transient(parent)
-        self.window.grab_set()
         self.events, self.busy = FeedbackQueue(self.window, 'install'), False
         self.client, self.report = None, None
         self.completion_pending = False
@@ -93,6 +91,8 @@ class AutoCarrierWindow:
             height = min(required_height, max(700, self.window.winfo_screenheight() - 120))
             self.window.geometry('780x%d' % height)
             self.window.minsize(740, height)
+        self.window.transient(parent)
+        self.window.grab_set()
         self.poll_job = self.window.after(150, self.poll)
         self.window.protocol('WM_DELETE_WINDOW', self.close)
         if auto_probe:

@@ -200,8 +200,97 @@ def windows_bootrom_driver_status():
             'bootrom_driver_ready': bool(rimusb and bdm)}
 
 
+def assess_windows_usb_link(link_diag, *, usb_present=None, usb_network=None, target_index=None):
+    """Classify duplicate source IP, route mismatch and Unreachable ARP on Windows USB links."""
+    diag = link_diag if isinstance(link_diag, dict) else {}
+    raw_holders = diag.get('holders')
+    if isinstance(raw_holders, dict):
+        raw_holders = [raw_holders]
+    elif not isinstance(raw_holders, list):
+        raw_holders = []
+    raw_neighbors = diag.get('neighbors')
+    if isinstance(raw_neighbors, dict):
+        raw_neighbors = [raw_neighbors]
+    elif not isinstance(raw_neighbors, list):
+        raw_neighbors = []
+
+    by_index = {}
+    for item in raw_holders:
+        if not isinstance(item, dict):
+            continue
+        idx = item.get('index')
+        if type(idx) is not int:
+            continue
+        if item.get('up') is True or item.get('state') in ('Preferred', 'Duplicate'):
+            existing = by_index.get(idx)
+            if existing is None or (not existing.get('is_usb') and item.get('is_usb')):
+                by_index[idx] = item
+
+    duplicate_ip_non_usb = any(not item.get('is_usb') for item in by_index.values())
+    duplicate_ip = (len(by_index) > 1) or (duplicate_ip_non_usb and usb_present is True)
+
+    conflict_adapters = []
+    if duplicate_ip:
+        source_rows = [item for item in by_index.values() if not item.get('is_usb')] or list(by_index.values())
+        for item in source_rows:
+            alias = str(item.get('alias') or '').strip()
+            if alias and alias[:64] not in conflict_adapters:
+                conflict_adapters.append(alias[:64])
+                if len(conflict_adapters) >= 4:
+                    break
+
+    diag_target = diag.get('target_index')
+    usb_idx = target_index if type(target_index) is int else (diag_target if type(diag_target) is int else None)
+    route_idx = diag.get('route_index') if type(diag.get('route_index')) is int else None
+    route_mismatch = bool(type(usb_idx) is int and type(route_idx) is int and route_idx != usb_idx)
+
+    valid_neighbors = [item for item in raw_neighbors if isinstance(item, dict)]
+    if type(usb_idx) is int and any(item.get('index') == usb_idx for item in valid_neighbors):
+        scoped_neighbors = [item for item in valid_neighbors if item.get('index') == usb_idx]
+    else:
+        scoped_neighbors = valid_neighbors
+
+    allowed_states = ('reachable', 'stale', 'delay', 'probe', 'permanent', 'unreachable', 'incomplete')
+    normalized_states = []
+    for item in scoped_neighbors:
+        state_name = str(item.get('state') or '').strip().lower()
+        if state_name in allowed_states:
+            normalized_states.append(state_name)
+
+    if 'unreachable' in normalized_states:
+        arp_state = 'unreachable'
+    elif 'incomplete' in normalized_states:
+        arp_state = 'incomplete'
+    elif normalized_states:
+        arp_state = normalized_states[0]
+    elif not valid_neighbors:
+        arp_state = 'absent'
+    else:
+        arp_state = 'unknown'
+    arp_stuck = arp_state in ('unreachable', 'incomplete')
+
+    if usb_present is True or usb_network is True:
+        issue = ('duplicate_usb_ip' if duplicate_ip else
+                 'usb_route_mismatch' if route_mismatch else
+                 'usb_arp_unreachable' if arp_stuck else 'ok')
+    else:
+        issue = 'ok'
+
+    return {
+        'issue': issue,
+        'duplicate_ip': duplicate_ip,
+        'duplicate_ip_count': len(by_index),
+        'duplicate_ip_non_usb': duplicate_ip_non_usb,
+        'route_mismatch': route_mismatch,
+        'arp_state': arp_state,
+        'arp_stuck': arp_stuck,
+        'conflict_adapters': conflict_adapters,
+    }
+
+
 def local_usb_state():
     result = {'usb_present': None, 'usb_count': None, 'usb_network': None, 'driver_ready': None}
+    link_diag = None
     if sys.platform == 'win32':
         result.update(windows_bootrom_driver_status())
         script = r"""
@@ -214,14 +303,50 @@ $links=@($adapters | Where-Object { $_.PnPDeviceID -match '^USB\\VID_0FCA&' } | 
     $prefixes=@{}; foreach ($address in $addresses) { $prefixes[$address.IPAddress]=$address.PrefixLength }
     @{index=[int]$adapter.ifIndex;active=($adapter.Status -eq 'Up');ipv4=@($addresses | Select-Object -ExpandProperty IPAddress);prefixes=$prefixes}
 })
-@{usb_present=($devices.Count -gt 0);usb_count=$devices.Count;driver_ready=(@($devices | Where-Object Status -eq 'OK').Count -eq $devices.Count -and $devices.Count -gt 0);usb_network=(@($links | Where-Object active).Count -gt 0);network_interfaces=$links} | ConvertTo-Json -Depth 5 -Compress
+$usbIndices=@($links | ForEach-Object { [int]$_.index })
+$src='169.254.0.2'; $peer='169.254.0.1'; $usbIdx=$null
+$t=@()
+foreach ($l in $links) {
+    if (-not $l.active) { continue }
+    foreach ($ip in $l.ipv4) {
+        if ($l.prefixes[$ip] -eq 30 -and $ip -match '^169\.254\.(\d+)\.(\d+)$') {
+            $o3=[int]$Matches[1]; $o4=[int]$Matches[2]
+            if (($o4 % 4) -eq 2) { $t += ,@(('169.254.{0}.{1}' -f $o3, ($o4 - 1)), $ip, [int]$l.index) }
+        }
+    }
+}
+if ($t.Count -eq 1) { $peer=$t[0][0]; $src=$t[0][1]; $usbIdx=$t[0][2] }
+$allAdapters=@{}; try { Get-NetAdapter -IncludeHidden -ErrorAction SilentlyContinue | ForEach-Object { $allAdapters[[int]$_.ifIndex]=$_ } } catch {}
+$holders=@()
+try {
+    $holders=@(Get-NetIPAddress -AddressFamily IPv4 -IPAddress $src -ErrorAction SilentlyContinue | ForEach-Object {
+        $ad=$allAdapters[[int]$_.InterfaceIndex]
+        @{index=[int]$_.InterfaceIndex;alias=[string]$_.InterfaceAlias;prefix=[int]$_.PrefixLength;state=[string]$_.AddressState;up=([bool]($ad -and $ad.Status -eq 'Up'));is_usb=($usbIndices -contains [int]$_.InterfaceIndex)}
+    })
+} catch {}
+$routeIf=$null; $routeSrc=$null
+try {
+    $nr=@(Find-NetRoute -RemoteIPAddress $peer -ErrorAction SilentlyContinue)
+    if ($nr.Count -ge 2) { $routeSrc=[string]$nr[0].IPAddress; $routeIf=[int]$nr[1].InterfaceIndex }
+    elseif ($nr.Count -eq 1 -and $nr[0].InterfaceIndex) { $routeIf=[int]$nr[0].InterfaceIndex }
+} catch {}
+$neighbors=@()
+try {
+    $neighbors=@(Get-NetNeighbor -AddressFamily IPv4 -IPAddress $peer -ErrorAction SilentlyContinue | ForEach-Object {
+        @{index=[int]$_.InterfaceIndex;state=[string]$_.State}
+    })
+} catch {}
+@{usb_present=($devices.Count -gt 0);usb_count=$devices.Count;driver_ready=(@($devices | Where-Object Status -eq 'OK').Count -eq $devices.Count -and $devices.Count -gt 0);usb_network=(@($links | Where-Object active).Count -gt 0);network_interfaces=$links;link_diag=@{target_index=$usbIdx;holders=$holders;route_index=$routeIf;route_source=$routeSrc;neighbors=$neighbors}} | ConvertTo-Json -Depth 5 -Compress
 """
         try:
             raw = subprocess.run([powershell(), '-NoProfile', '-Command', script], capture_output=True,
                                  text=True, encoding='utf-8', errors='replace',
                                  timeout=18, creationflags=NO_WINDOW)
             if raw.returncode == 0:
-                result.update(json.loads(raw.stdout))
+                parsed = json.loads(raw.stdout)
+                if isinstance(parsed, dict):
+                    link_diag = parsed.pop('link_diag', None)
+                    result.update(parsed)
         except (OSError, ValueError, subprocess.TimeoutExpired):
             pass
     elif sys.platform == 'darwin':
@@ -229,6 +354,18 @@ $links=@($adapters | Where-Object { $_.PnPDeviceID -match '^USB\\VID_0FCA&' } | 
         result.update(read_state())
     result['device'] = {}
     targets = usb_discovery_targets(result)
+    if isinstance(link_diag, dict):
+        diag = assess_windows_usb_link(
+            link_diag,
+            usb_present=result.get('usb_present'),
+            usb_network=result.get('usb_network'),
+            target_index=(targets[0][2] if len(targets) == 1 else None),
+        )
+        result['windows_usb_diagnostics'] = diag
+        result['usb_link_issue'] = diag['issue']
+        result['usb_duplicate_ip'] = diag['duplicate_ip']
+        result['usb_route_mismatch'] = diag['route_mismatch']
+        result['usb_arp_state'] = diag['arp_state']
     # A second active USB network is ambiguous; never choose by response order.
     if len(targets) == 1:
         peer, source, index = targets[0]

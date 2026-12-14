@@ -1,3 +1,11 @@
+# r67 / mobile 0.2.10.0
+
+- Fixes Issue #10: `reclaim_orphaned_platform()` safely reclaims an empty or attribute-less (`@ims`) post-reboot `/pps/volte_probe` shell during `reconcile()` and idle `disable` when no active unified/legacy journal, `imsconfig_user.xml`, call, IMS process, or crypto provider exists; exports read-only `ims_override_present` / `probe_override_present` diagnostics across device, desktop, mobile, and feedback bundles; registers `r66` (`0.2.9.0`) in `PREVIOUS_PAYLOADS`.
+- Fixes Issue #12: extends the single Windows PowerShell USB probe (`assess_windows_usb_link()`) to detect duplicate `169.254.0.2` holders, route interface mismatches for `169.254.0.1`, and `Unreachable`/`Incomplete` ARP neighbor states; surfaces actionable non-destructive recovery hints across `connection_flow`, `ConnectionDialog`, `SetupWizard`, `feedback`, and `ai_skill detect` without exporting adapter aliases or raw IPs.
+- macOS remains pinned to `v0.5.0-r66`; mobile BAR advances to `0.2.10.0`.
+
+[Release notes](RELEASE-r67.en.md)
+
 # r66 / mobile 0.2.9.0
 
 - Mainland China home-LTE SIMs with emergency-only service now configure IMS and start registration instead of waiting for normal data; pre-install checks still treat emergency-only as not ready.

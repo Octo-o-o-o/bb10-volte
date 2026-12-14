@@ -14,7 +14,7 @@
     "device/profiles.py": "4d50ee134f1e884543277de3489128cf74d438511078b0982ee2f35f7f00c74a",
     "device/radio_api.py": "2e15258df789576edf1ae4f096f862cd40882af319c43f37b16fbd0fce1778e3",
     "device/run.sh": "3af90e97913804e78e9f65c3807698f875d8e83a8a8a83ae59f5d3a79f3587a1",
-    "device/service.py": "1b7d7426f4d08d0f75ab885dc89aefbb69f796c2fe56a1c0505a99b2c88738dc",
+    "device/service.py": "46a4603a0f246326341a2bbc5385d87423ec96b6d02f61ccda0e23248bdf0fd3",
     "device/telecom_attach.py": "5c03203e5e40f797a1c1fbe2adcf514e53ef13cdab406c59979165b001883265",
     "device/telecom_dca.py": "5e26759aefec7b9b616e1f0adc3b8eec4e4f7b757319c94d98d0ad598c7138f8",
     "device/telecom_native.py": "cc7cd3a21cb6a77569e4e42e190a96c48f8134b1c5b38853ef691d0a102c202d",

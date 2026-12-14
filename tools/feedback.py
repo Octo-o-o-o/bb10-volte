@@ -73,12 +73,15 @@ BOOL_FIELDS = {'usb_present', 'usb_network', 'ssh_port', 'bootrom_driver_ready',
                'installed', 'installation_pending', 'update_pending', 'update_available', 'registered',
                'enabled', 'manager_alive', 'native_alive', 'status_from_current_boot', 'selected_this_boot', 'operator_trial', 'sim_has_isim', 'radio_lte', 'lte_data_connected',
                'lte_bands_disabled', 'exp_trial_active', 'pcscf_route_verified',
+               'ims_override_present', 'probe_override_present',
+               'usb_duplicate_ip', 'usb_route_mismatch',
                'mobile_network_off', 'current_sim_matches', 'payload_update_required',
                'downloaded_carrier_config_present',
                'reboot_required', 'automatic_carrier_selection', 'sim_ready', 'lte_ready', 'restored',
                'sim_supported', 'automatic_start', 'fallback_used', 'stock_apn_bootstrap_eligible'}
 CODE_FIELDS = {'phase', 'state', 'outcome', 'id', 'code', 'note', 'error', 'error_code', 'status_error', 'selected_operator',
                'operator', 'isim_status', 'discovery_reason',
+               'usb_link_issue', 'usb_arp_state',
                'managed_adapter', 'registration', 'ims', 'ran', 'ims_observation_scope',
                'pcscf_route_status', 'pcscf_route_family',
                'scope_error', 'sim_reason'}
@@ -150,7 +153,7 @@ def project(value, depth=0):
             out[key] = item if re.fullmatch(r'(?:SQN|SQC|SQW|SQK|STL|STA)\d{3}-\d', item) else 'unknown'
         elif key in ('sim_plmn', 'serving_plmn') and isinstance(item, str) and re.fullmatch(r'[0-9]{3}-[0-9]{2,3}', item):
             out[key] = item
-        elif key == 'startup_blocker' and item == 'existing_apn_overlay':
+        elif key == 'startup_blocker' and item in ('existing_apn_overlay', 'existing_ims_override'):
             out[key] = item
         elif key in ('os', 'os_version', 'PlatformVersion') and isinstance(item, str):
             out[key] = item if re.fullmatch(r'\d{1,2}(?:\.\d{1,4}){2,3}', item) else 'unknown'

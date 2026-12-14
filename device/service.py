@@ -1203,13 +1203,52 @@ def remove_owned(path):
 
 
 def remove_platform():
-    if os.path.exists(CFG):
+    if os.path.exists(CFG) or os.path.exists(CFG_DIR) or os.path.islink(CFG_DIR):
         assert not os.path.islink(CFG_DIR) and not os.path.islink(CFG)
-        assert set(os.listdir(CFG_DIR)) == {'ims'}
-        # Nonpersistent PPS attributes disappear at reboot; our object remains.
-        assert n.attrs(n.read(CFG)) in ({}, {'IMS_platform': ':common'})
+        entries = set(os.listdir(CFG_DIR))
+        if entries == {'ims'}:
+            # Nonpersistent PPS attributes disappear at reboot; our object remains.
+            assert n.attrs(n.read(CFG)) in ({}, {'IMS_platform': ':common'})
+            os.unlink(CFG)
+        else:
+            assert entries == set()
+        os.rmdir(CFG_DIR)
+
+
+def reclaim_orphaned_platform():
+    """Remove an empty, root-owned post-reboot /pps/volte_probe shell when no journal exists."""
+    if os.path.isfile(JOURNAL) or os.path.isfile('/var/rootdata/q10_volte/state/journal.json'):
+        return False
+    if os.path.lexists(XML) or not os.path.lexists(CFG_DIR):
+        return False
+    try:
+        if not phone_idle() or n.ims_pids() or n.crypto_policy() != {'swcr_id': -1, 'crypto_support': 0}:
+            return False
+        if os.path.islink(CFG_DIR) or not os.path.isdir(CFG_DIR):
+            return False
+        root_owned = hasattr(os, 'geteuid') and os.geteuid() == 0
+        if root_owned and os.lstat(CFG_DIR).st_uid != 0:
+            return False
+        entries = set(os.listdir(CFG_DIR))
+        if entries == set():
+            os.rmdir(CFG_DIR)
+            return True
+        if entries != {'ims'}:
+            return False
+        if os.path.islink(CFG) or os.path.isdir(CFG):
+            return False
+        if root_owned and os.lstat(CFG).st_uid != 0:
+            return False
+        raw = n.read(CFG)
+        lines = [line for line in raw.decode('utf-8', 'replace').splitlines() if line.strip()]
+        if (len(raw) > 64 or n.attrs(raw) != {} or len(lines) > 1 or
+                (lines and re.sub(r'^\[[^]]*\]', '', lines[0]).strip() != '@ims')):
+            return False
         os.unlink(CFG)
         os.rmdir(CFG_DIR)
+        return True
+    except (IOError, OSError, RuntimeError, ValueError, TypeError, AttributeError):
+        return False
 
 
 def restore():

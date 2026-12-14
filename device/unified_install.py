@@ -33,6 +33,8 @@ _lock_pid = None
 # r34/mobile35: accepted before the idle/notice candidate.
 # r35/mobile36: previous idle/notification candidate.
 PREVIOUS_PAYLOADS = (
+                    # r66 / mobile 0.2.9.0 before orphaned /pps/volte_probe cleanup and override diagnostics.
+                    '7262a816c488d8a74cb9ccebafe1f798df5e3968ab029152607afc52e9fb11f2',
                     # r65 / mobile 0.2.8.0 before Unicom emergency IMS bootstrap.
                     '59553ea991bb08cd25f2ae75ab42a7ab3cf846ecb0f91d93b93a9a93705b5293',
                     # r60-r63 / mobile 0.2.5.0 before overseas multi-RAT preservation (lte_only opt-in).
@@ -510,6 +512,11 @@ def with_sim_status(result, facts):
         result['observed_data_apn'] = radio['observed_data_apn']
     result.update(read_isim_public_status())
     result.update(read_carrier_config_summary())
+    try:
+        result['ims_override_present'] = bool(os.path.lexists(s.XML))
+        result['probe_override_present'] = bool(os.path.lexists(s.CFG_DIR))
+    except (IOError, OSError):
+        pass
     exp_trial = profiles.load_exp_trial()
     result['exp_trial_active'] = exp_trial is not None
     exp_summary = profiles.exp_trial_summary(exp_trial)

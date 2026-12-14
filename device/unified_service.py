@@ -699,6 +699,7 @@ def restore(previous_boot=False):
 
 def reconcile():
     if not os.path.isfile(s.JOURNAL):
+        s.reclaim_orphaned_platform()
         return
     s.j = s.load(s.JOURNAL)
     try:
@@ -1217,8 +1218,16 @@ def public_status():
             value[out] = sw_val if sw_val in ('b:true', 'b:false') else None
     except (IOError, OSError, ValueError, TypeError, AttributeError):
         pass
-    if raw.get('status_from_current_boot') is True and raw.get('error') == 'Existing APN overlay':
-        value['startup_blocker'] = 'existing_apn_overlay'
+    try:
+        value['ims_override_present'] = bool(os.path.lexists(s.XML))
+        value['probe_override_present'] = bool(os.path.lexists(s.CFG_DIR))
+    except (IOError, OSError):
+        pass
+    if raw.get('status_from_current_boot') is True:
+        if raw.get('error') == 'Existing APN overlay':
+            value['startup_blocker'] = 'existing_apn_overlay'
+        elif raw.get('error') == 'Existing IMS override':
+            value['startup_blocker'] = 'existing_ims_override'
     if (raw.get('status_from_current_boot') is True and
             value.get('phase') in ('error', 'error_restored', 'cleanup_required')):
         err_code = classify_status_error(raw.get('error'))
@@ -1344,6 +1353,11 @@ def service_action(action):
                 first_error = error
             finally:
                 s.j = None
+        elif not active:
+            try:
+                s.reclaim_orphaned_platform()
+            except Exception:
+                pass
         if not active:
             # Explicit network assistance can precede the first IMS journal.
             # Disabling still releases its owned selection and LTE mode.

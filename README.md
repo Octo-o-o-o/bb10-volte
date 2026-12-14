@@ -4,15 +4,18 @@
 
 **macOS 版已封版更新到 v0.5.0-r66（2026-12-09），后续不定期更新：**与 Windows r66 使用同一套桌面功能，通用 DMG 已完成 Developer ID 签名、公证并附票。封板期间的 r43 包继续保留下载。项目默认维护手机版与 Windows 版。
 
-**桌面 r66 · 手机版 0.2.9.0。** Q10、Q20、Passport、P’9983 可一键尝试大陆三网，并支持海外非 `460` 运营商离线参考库（Apache-2.0 Schema 2，297 项）与自定义试验参数。海外试验默认保留原厂多模网络设置（可选勾选强制纯 LTE），大陆 `460` 行为不变。界面会标明尚未实测的运营商。
+**桌面 r67 · 手机版 0.2.10.0。** Q10、Q20、Passport、P’9983 可一键尝试大陆三网，并支持海外非 `460` 运营商离线参考库（Apache-2.0 Schema 2，297 项）与自定义试验参数。海外试验默认保留原厂多模网络设置（可选勾选强制纯 LTE），大陆 `460` 行为不变。界面会标明尚未实测的运营商。
 
 机主说三网通过：SQC100-1、P’9983 SQK100-1。SQK100-2 还没测。SQW100-2 身份没核实。仍要 Root、系统 10.3.3.3216、对得上的原生文件，以及能恢复的备份。
 
-[适配表](docs/COMPATIBILITY.md) · [本版说明](docs/RELEASE-r66.md)
+[适配表](docs/COMPATIBILITY.md) · [本版说明](docs/RELEASE-r67.md)
 
 本版包含[开机持续等网、同卡安全重试与可选手动选网辅助](docs/NETWORK-RESILIENCE.md)。新行为尚待对应版本的真机验收。
 
 ## 这版改了什么
+
+- 修复跨重启清理与诊断（Issue #10）：`reconcile()` 与空闲 `disable` 在无活跃日志且相关状态空闲时自动回收孤立空壳 `/pps/volte_probe`；`public_status()`、`probe()`、桌面状态栏、手机端与反馈包导出 `ims_override_present` / `probe_override_present` 并明确指出 `existing_ims_override` 阻断路径；纳入 `r66` / `0.2.9.0` 升级指纹。
+- 新增 Windows USB 连接重复 IP / 路由 / ARP 预检（Issue #12）：识别多个网卡重复绑定 `169.254.0.2`、路由指向异常或 `Unreachable` ARP 状态，并在连接诊断与设置向导中给出清理重复 IP 并重启电脑的提示（无需重刷手机）。
 
 - 统一 OctoLab（`octoooo.com`）官方「Brand01 · 墨赭」应用图标、Windows 桌面端界面配色与官网全站配色，同步更新手机原生 BAR 至 `0.2.7.0` 及配套通话录音至 `v0.1.0-r2`（`device/` 设备引擎与 `r64` 完全一致）。
 - 海外非 `460` 运营商试验默认保留原厂多模制式（不再无条件调用 `ensure_lte_mode()` 强制锁定纯 LTE），并自动释放先前遗留的 `LTE-only` 锁定状态，避免海外/Verizon 系基带在多模切换或 CSFB 场景下失网；同时支持在桌面端高级页、手机端海外配置页与命令行中按需勾选 `lte_only`（默认关闭）。
@@ -66,10 +69,10 @@ Windows 打开、切页和拖动窗口卡顿的[绘制修复与对照结果](doc
 
 | 文件 | R2 直接下载 | GitHub 备用 |
 | --- | --- | --- |
-| Windows x64 EXE | [下载](https://bb10-downloads.octoooo.com/v0.5.0-r66/bb10-volte-0.5.0-r66-windows-x64.exe) | [下载](https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r66/bb10-volte-0.5.0-r66-windows-x64.exe) |
+| Windows x64 EXE | [下载](https://bb10-downloads.octoooo.com/v0.5.0-r67/bb10-volte-0.5.0-r67-windows-x64.exe) | [下载](https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r67/bb10-volte-0.5.0-r67-windows-x64.exe) |
 | macOS universal DMG | [下载](https://bb10-downloads.octoooo.com/v0.5.0-r66/bb10-volte-0.5.0-r66-macos-universal.dmg) | [下载](https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r66/bb10-volte-0.5.0-r66-macos-universal.dmg) |
-| 完整源码 ZIP（含官网源码） | [下载](https://bb10-downloads.octoooo.com/v0.5.0-r66/bb10-volte-0.5.0-r66-experimental.zip) | [下载](https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r66/bb10-volte-0.5.0-r66-experimental.zip) |
-| SHA-256 校验码 | [查看](https://bb10-downloads.octoooo.com/v0.5.0-r66/SHA256SUMS.txt) | [查看](https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r66/SHA256SUMS.txt) |
+| 完整源码 ZIP（含官网源码） | [下载](https://bb10-downloads.octoooo.com/v0.5.0-r67/bb10-volte-0.5.0-r67-experimental.zip) | [下载](https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r67/bb10-volte-0.5.0-r67-experimental.zip) |
+| SHA-256 校验码 | [查看](https://bb10-downloads.octoooo.com/v0.5.0-r67/SHA256SUMS.txt) | [查看](https://github.com/Octo-o-o-o/bb10-volte/releases/download/v0.5.0-r67/SHA256SUMS.txt) |
 
 EXE / DMG 均内置 Python 和 Tk；Windows 同时内置 SSH/SCP，Mac 使用系统 SSH/SCP。Windows EXE 尚无 Authenticode 发布者签名。Mac 应用及 DMG 使用 Developer ID 签名、公证并附票；Intel 只核对包内架构，未在 Intel 实机运行。r14 已增加 Mac／Q20 首次 Root，以及 Q20／联通与 Passport／移动短信和短时双向通话实测。
 

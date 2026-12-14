@@ -6,7 +6,7 @@
         <text xml:lang="en">BB10 VoLTE</text>
         <text xml:lang="zh">BB10 联通高清通话</text>
     </name>
-    <versionNumber>0.2.9</versionNumber>
+    <versionNumber>0.2.10</versionNumber>
     <buildId>0</buildId>
     <description>Manage BB10 VoLTE, backups and restoration on your rooted phone.</description>
     <author>OctoLab (octoooo.com)</author>

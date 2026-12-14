@@ -460,7 +460,7 @@ def cmd_models(args):
                 'version': proj['version'],
                 'desktop_revision': proj['desktop_revision'],
                 'mobile_version': pin['version'],
-                'macos_release': 'v'+proj['version']+'-r'+str(proj['desktop_revision']),
+                'macos_release': 'v0.5.0-r66',
                 'license': proj['license'],
             },
             'model': entry,
@@ -473,7 +473,7 @@ def cmd_models(args):
             'version': proj['version'],
             'desktop_revision': proj['desktop_revision'],
             'mobile_version': pin['version'],
-            'macos_release': 'v'+proj['version']+'-r'+str(proj['desktop_revision']),
+            'macos_release': 'v0.5.0-r66',
             'required_os': carrier_policy.OS_VERSION,
             'license': proj['license'],
         },
@@ -496,6 +496,9 @@ def cmd_detect(args):
         'link_target_ready': bool(usb_raw.get('usb_peer') and usb_raw.get('usb_source_address')),
         'discovery': discovery,
     }
+    for diag_key in ('usb_link_issue', 'usb_duplicate_ip', 'usb_route_mismatch', 'usb_arp_state'):
+        if diag_key in usb_raw:
+            usb_summary[diag_key] = usb_raw[diag_key]
     root_verified = False
     ssh_error = None
     probe_summary = None

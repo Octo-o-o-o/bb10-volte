@@ -76,6 +76,17 @@ def status_view(state):
     elif phase in ('error', 'error_restored') and state.get('startup_blocker') == 'existing_apn_overlay':
         title = tr('现有 APN 覆盖阻断 VoLTE 启动')
         guidance = tr('请保留现有 APN 配置并导出诊断报告，以便确认配置来源。')
+    elif phase in ('error', 'error_restored') and state.get('startup_blocker') == 'existing_ims_override':
+        title = tr('遗留 IMS 覆盖阻断启动')
+        present = []
+        if state.get('ims_override_present') is True:
+            present.append('/var/ims/carrier/imsconfig_user.xml')
+        if state.get('probe_override_present') is True:
+            present.append('/pps/volte_probe')
+        paths = ', '.join(present) if present else tr('/var/ims/carrier/imsconfig_user.xml 或 /pps/volte_probe')
+        guidance = tr('检测到尚未清理的 IMS 覆盖路径（{}）。请先核实并备份后再清理，并导出诊断报告。').format(paths)
+        if state.get('error_code'):
+            guidance += '\n' + tr('诊断错误码：{}').format(state['error_code'])
     elif phase in ('cleanup_required', 'error', 'error_restored', 'unsupported_sim'):
         title = tr(PHASES[phase])
         guidance = tr('适配尚未完成。请保留当前状态，在主窗口导出报告后处理。')

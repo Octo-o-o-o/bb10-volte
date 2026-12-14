@@ -128,6 +128,15 @@ def _usb_discovery_hint(usb):
         return ''
     if (usb.get('device') or {}).get('ModelName'):
         return ''
+    issue = str(usb.get('usb_link_issue') or '').strip()
+    if issue == 'duplicate_usb_ip':
+        adapters = (usb.get('windows_usb_diagnostics') or {}).get('conflict_adapters') or []
+        extra = tr('（冲突网卡：{}）').format(', '.join(adapters)) if adapters else ''
+        return tr('机型识别提示：检测到多块网卡重复占用 169.254.0.2{}，Windows ARP 解析会失败并导致连接超时。请移除非 USB 网卡上的重复 IP 后重启电脑，无需重新刷机。').format(extra)
+    if issue == 'usb_route_mismatch':
+        return tr('机型识别提示：Windows 到 169.254.0.1 的路由未指向黑莓 USB 网卡。请排查 VPN 或多余黑莓虚拟网卡的静态路由后重启电脑重试。')
+    if issue == 'usb_arp_unreachable':
+        return tr('机型识别提示：Windows 到 169.254.0.1 的 ARP/邻居状态为 Unreachable，导致 TCP 握手失败。请排查重复绑定的 169.254.0.2 后重启电脑重试。')
     reason = str(usb.get('discovery_reason') or '').strip()
     if reason == 'no_link_local_30':
         return tr('机型识别提示：USB 网卡未取得黑莓 /30 地址（常见于 Windows 自动分配 /16、尚未完成开机设置或 USB 连接模式受限）。可重新插拔、在手机“设置 → 存储和访问”允许 USB 连接或排查 VPN/防火墙；若只需先下载固件，可先拔掉数据线并点击“重新检测”，再手动选择型号。')

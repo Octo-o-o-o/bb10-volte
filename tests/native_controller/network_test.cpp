@@ -73,14 +73,14 @@ int main(int argc, char **argv)
         const QStringList latest = QString("0.1.0.17,0.1.0.17,0.1.0.18").split(',');
         const QStringList notices = QString("up_to_date,update_available,app_update_available").split(',');
         for (int i = 0; i < current.size(); ++i) {
-            MobileController c(&parent); c.m_cachedStatus = false;
+            MobileController c(0, &parent); c.m_cachedStatus = false;
             QVariantMap details; details.insert("version", current.at(i)); c.m_model.insert("details", details);
             finishMetadata(c, metadata(latest.at(i)));
             CHECK(c.m_error.isEmpty() && c.m_notice == notices.at(i));
             CHECK(!c.m_update.isEmpty() == (i == 1));
         }
         {
-            MobileController c(&parent); c.m_cachedStatus = false;
+            MobileController c(0, &parent); c.m_cachedStatus = false;
             QVariantMap details; details.insert("version", "0.1.0.15"); c.m_model.insert("details", details);
             finishMetadata(c, metadata("0.1.0.18"));
             CHECK(c.m_notice == "both_updates_available" && !c.m_update.isEmpty());
@@ -92,7 +92,7 @@ int main(int argc, char **argv)
             // revision; old, missing and installed services remain distinct.
             const QStringList states = QString("legacy,absent,installed").split(',');
             for (int i = 0; i < states.size(); ++i) {
-                MobileController c(&parent); c.m_cachedStatus = false; c.setLanguage("en");
+                MobileController c(0, &parent); c.m_cachedStatus = false; c.setLanguage("en");
                 QVariantMap details; details.insert("version", "0.1.0.16"); details.insert("service_state", states.at(i));
                 c.m_model.insert("details", details);
                 CHECK(c.runtimeVersionText() == "0.1.0.16");
@@ -103,7 +103,7 @@ int main(int argc, char **argv)
             }
         }
         {
-            MobileController c(&parent); c.m_cachedStatus = true;
+            MobileController c(0, &parent); c.m_cachedStatus = true;
             QVariantMap details; details.insert("version", "0.1.0.15"); c.m_model.insert("details", details);
             finishMetadata(c, metadata("0.1.0.18"));
             CHECK(c.m_notice == "app_update_check_service" && c.m_update.isEmpty());
@@ -114,13 +114,13 @@ int main(int argc, char **argv)
             CHECK(c.m_notice == "app_update_available" && c.m_update.isEmpty());
         }
         for (int i = 0; i < 2; ++i) {
-            MobileController c(&parent); c.m_cachedStatus = false;
+            MobileController c(0, &parent); c.m_cachedStatus = false;
             QVariantMap details; details.insert("version", "0.1.0.15"); c.m_model.insert("details", details);
             finishMetadata(c, i == 0 ? metadata("0.1.16") : metadata("0.1.0.17", 33LL * 1024 * 1024));
             CHECK(c.m_error.isEmpty() && c.m_updateFeedback == "bad_update_metadata" && c.m_update.isEmpty());
         }
         {
-            MobileController c(&parent); c.m_transfer = "package"; c.m_busy = true;
+            MobileController c(0, &parent); c.m_transfer = "package"; c.m_busy = true;
             c.m_transferElapsed.start(); c.m_downloadBytes = 0; c.m_update.insert("size", 100);
             const QString path = "/tmp/bb10-update-network-test.part";
             c.m_download.setFileName(path); CHECK(c.m_download.open(QIODevice::WriteOnly | QIODevice::Truncate));
@@ -133,7 +133,7 @@ int main(int argc, char **argv)
             // Oversized server data is a package-integrity failure, while a
             // real local write failure reports storage permissions/space.
             for (int i = 0; i < 2; ++i) {
-                MobileController c(&parent); c.setLanguage("zh");
+                MobileController c(0, &parent); c.setLanguage("zh");
                 c.m_transfer = "package"; c.m_busy = true; c.m_downloadBytes = 0;
                 c.m_update.insert("size", i == 0 ? 3 : 10);
                 c.m_reply = new FakeReply(&c, QByteArray("12345"));
@@ -146,7 +146,7 @@ int main(int argc, char **argv)
         }
         {
             // A bad replacement package cannot leave the old one armed.
-            MobileController c(&parent); c.m_packagePath = "/old/update.zip";
+            MobileController c(0, &parent); c.m_packagePath = "/old/update.zip";
             c.m_expectedUpdateVersion = "0.1.0.18"; c.m_expectedUpdateSha256 = QString(64, 'a');
             c.m_error = "call_active"; c.m_runtimeError = true;
             c.m_notice = "calls_context_changed_notice"; c.choosePackage("/missing/not-a-package.zip");
@@ -158,7 +158,7 @@ int main(int argc, char **argv)
         {
             // Network cancellation is safe and idempotent; after the transfer
             // transitions to Root, the same control cannot cancel the job.
-            MobileController c(&parent); c.m_transfer = "metadata"; c.m_busy = true;
+            MobileController c(0, &parent); c.m_transfer = "metadata"; c.m_busy = true;
             c.m_reply = new FakeReply(&c); CHECK(c.networkTransferInProgress());
             c.cancelUpdateTransfer();
             CHECK(!c.busy() && !c.m_reply && c.m_updateFeedback == "update_transfer_cancelled");
@@ -171,7 +171,7 @@ int main(int argc, char **argv)
         {
             // The download can finish before Root starts; a local launch error
             // must not leave an obsolete "downloading" notice on screen.
-            MobileController c(&parent); c.m_cachedStatus = false;
+            MobileController c(0, &parent); c.m_cachedStatus = false;
             c.m_model.insert("actions", QVariantList() << "update");
             const QByteArray bytes("complete-update");
             unsigned char digest[SHA256_DIGEST_LENGTH];
@@ -189,7 +189,7 @@ int main(int argc, char **argv)
             QFile::remove(c.m_packagePath);
         }
         {
-            MobileController c(&parent); c.m_transfer = "metadata"; c.m_busy = true;
+            MobileController c(0, &parent); c.m_transfer = "metadata"; c.m_busy = true;
             c.m_error = "call_active"; c.m_runtimeError = true;
             c.networkTimeout(); CHECK(c.m_error == "call_active" && c.m_updateFeedback == "update_check_timeout" && !c.busy());
             c.m_transfer = "package"; c.m_busy = true;
@@ -197,7 +197,7 @@ int main(int argc, char **argv)
         }
         {
             // A network check and cancellation do not erase a phone fault.
-            MobileController c(&parent); c.m_error = "call_active"; c.m_runtimeError = true;
+            MobileController c(0, &parent); c.m_error = "call_active"; c.m_runtimeError = true;
             c.checkUpdate(); CHECK(c.busy() && c.m_error == "call_active");
             c.cancelUpdateTransfer();
             CHECK(!c.busy() && c.m_error == "call_active" && c.m_runtimeError);

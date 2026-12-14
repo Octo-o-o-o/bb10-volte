@@ -1,3 +1,11 @@
+# r67 / 手机版 0.2.10.0
+
+- 修复 Issue #10：在无活跃日志、无 `imsconfig_user.xml` 且通话/IMS/加密提供器均空闲的前提下，`reconcile()` 与空闲 `disable` 安全清理仅含空壳 `@ims`（无活属性）或空目录的孤立 `/pps/volte_probe`；同时导出只读 `ims_override_present` / `probe_override_present` 状态并在 `existing_ims_override` 阻断时明确指出路径，并将 `r66` / `0.2.9.0` 纳入 `PREVIOUS_PAYLOADS`。
+- 修复 Issue #12：Windows 连接探测扩展单次 PowerShell 查询，检查 `169.254.0.2` 重复绑定网卡、到 `169.254.0.1` 的路由出接口及 ARP `Unreachable`/`Incomplete` 状态；`connection_flow`、连接窗口、`SetupWizard`、脱敏反馈包与 `ai_skill detect` 准确提示清理重复 IP 后重启电脑（无需重刷手机），不泄露网卡别名与原始 IP。
+- macOS 仍保留在 `v0.5.0-r66`；手机版更新至 `0.2.10.0`。
+
+[Release notes](RELEASE-r67.md) · [English](RELEASE-r67.en.md)
+
 # r66 / 手机版 0.2.9.0
 
 - 中国大陆归属 LTE 在确认服务小区属于本运营商、但仍只有紧急服务时，先配置 IMS 并启动注册，不再一直停在等待正常数据。安装前检查仍把紧急位视为未就绪。

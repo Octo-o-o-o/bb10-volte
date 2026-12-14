@@ -735,6 +735,9 @@ def inspection_response(request, result, details, confirmed_context=None, folder
     details['phase'] = status.get('phase', 'unknown')
     if status.get('error_code'):
         details['error_code'] = safe_error(status['error_code'])
+    for flag in ('ims_override_present', 'probe_override_present'):
+        if status.get(flag) is True or result.get(flag) is True:
+            details[flag] = True
     for field in ('sim_plmn', 'serving_plmn'):
         plmn = status.get(field)
         if isinstance(plmn, str) and re.match(r'\A[0-9]{3}-[0-9]{2,3}\Z', plmn):
@@ -811,6 +814,23 @@ def inspection_response(request, result, details, confirmed_context=None, folder
             response = ui('recovery_required', language, details=details, actions=actions)
             response['display_i18n']['zh']['message'] = '现有 APN 覆盖阻断了 VoLTE 启动。请保留现有 APN 配置并导出诊断报告。'
             response['display_i18n']['en']['message'] = 'An existing APN overlay blocked VoLTE startup. Keep the APN settings and export diagnostics.'
+            response['display']['message'] = response['display_i18n'][response['display_language']]['message']
+            return response
+        if status.get('startup_blocker') == 'existing_ims_override':
+            details['startup_blocker'] = 'existing_ims_override'
+            present = []
+            if details.get('ims_override_present') is True:
+                present.append('/var/ims/carrier/imsconfig_user.xml')
+            if details.get('probe_override_present') is True:
+                present.append('/pps/volte_probe')
+            zh_paths = ', '.join(present) if present else '/var/ims/carrier/imsconfig_user.xml 或 /pps/volte_probe'
+            en_paths = ', '.join(present) if present else '/var/ims/carrier/imsconfig_user.xml or /pps/volte_probe'
+            response = ui('recovery_required', language, details=details, actions=actions)
+            response['display_i18n']['zh']['title'] = '遗留 IMS 覆盖阻断启动'
+            response['display_i18n']['zh']['message'] = '检测到尚未清理的 IMS 覆盖路径（' + zh_paths + '）。请先核实并备份后再清理，或升级并导出诊断报告。'
+            response['display_i18n']['en']['title'] = 'Existing IMS override blocked startup'
+            response['display_i18n']['en']['message'] = 'Uncleaned IMS override path detected (' + en_paths + '). Verify and back up before clearing, or update and export diagnostics.'
+            response['display']['title'] = response['display_i18n'][response['display_language']]['title']
             response['display']['message'] = response['display_i18n'][response['display_language']]['message']
             return response
         if status.get('pre_native_retry_available') is True:

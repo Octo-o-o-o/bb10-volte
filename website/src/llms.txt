@@ -17,7 +17,7 @@
 ## Scope & Requirements
 - Supported device families (16 catalog suffixes): BlackBerry Q10 (SQN100-*), Q20 / Classic (SQC100-*), Passport (SQW100-*), and Porsche Design P'9983 (SQK100-*).
 - Requirements: BlackBerry 10 OS 10.3.3.3216, working Root (AutoRoot V4), matching native files, and a VoLTE-enabled USIM without ISIM (China Mobile, China Unicom, China Telecom; overseas non-460 preserves stock multi-RAT with optional LTE-only toggle).
-- Current releases: Desktop Windows `v0.5.0-r66` (macOS frozen at `v0.5.0-r43`), Mobile native BAR `0.2.9.0`.
+- Current releases: Desktop Windows `v0.5.0-r67` (macOS frozen-updated at `v0.5.0-r66`), Mobile native BAR `0.2.10.0`.
 - Companion offline call recorder: https://github.com/Octo-o-o-o/bb10-call-recorder
 
 ## Related OctoLab Projects

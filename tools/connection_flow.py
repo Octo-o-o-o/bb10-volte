@@ -47,6 +47,18 @@ def guidance(usb=None, error=None, verified=False):
     if error == 'connection_refused':
         return Guidance('service', tr('手机的连接服务尚未启动'),
                         tr('已使用 AutoRoot 的手机可打开一次 BlackBerry World 等待启动；仍不恢复时正常重启后再试。无需重新刷机。'), 'retry')
+    issue = usb.get('usb_link_issue')
+    if issue and (error in ('connection_failed', 'connection_timeout_state_unknown') or
+                  (not usb.get('device') and error in (None, 'connection_setup_required'))):
+        if issue == 'duplicate_usb_ip':
+            return Guidance('usb_ip_conflict', tr('检测到重复的黑莓 USB IP（169.254.0.2）'),
+                            tr('多块黑莓/虚拟网卡同时占用了 169.254.0.2（常见于 "BlackBerry Device" 与 "BlackBerry Virtual Private Network" 重复绑定），会导致 Windows ARP 解析失败并使 SSH 超时（即使能 Ping 通）。请移除多余网卡上的重复 IP 后重启电脑，无需重新刷机。'), 'retry')
+        if issue == 'usb_route_mismatch':
+            return Guidance('usb_route_mismatch', tr('黑莓 USB 路由指向了其他网卡'),
+                            tr('Windows 当前未把 169.254.0.1 路由到活跃的黑莓 USB 网卡。请排查旧版 BlackBerry 虚拟网卡、VPN 适配器或手动静态路由，调整后重启电脑再试，无需重新刷机。'), 'retry')
+        if issue == 'usb_arp_unreachable':
+            return Guidance('usb_arp_stuck', tr('Windows 到手机 USB 的 ARP 解析处于 Unreachable'),
+                            tr('Windows 对手机 USB 地址的邻居/ARP 状态为 Unreachable 或 Incomplete，即使 Ping 成功也会丢弃 TCP/SSH 握手包。请检查多余黑莓或 VPN 网卡是否重复绑定了 169.254.0.2，清理后重启电脑再试，无需重新刷机。'), 'retry')
     if error in ('connection_failed', 'connection_timeout_state_unknown'):
         return Guidance('offline', tr('暂时无法连接手机'),
                         tr('请检查 USB 网络，并等待手机完成启动。已保存的授权仍保留；重试不会安装或刷写手机。'), 'retry')

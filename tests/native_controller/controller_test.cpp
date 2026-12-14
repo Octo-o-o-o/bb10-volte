@@ -107,7 +107,7 @@ int main(int argc, char **argv)
     try {
         if (argc == 2 && QByteArray(argv[1]) == "cold-read") {
             QObject parent; const int before = calls();
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             CHECK(c.m_cachedStatus && c.primaryAction() == "inspect");
             CHECK(c.allowed("confirm-calls"));
             spin(350); CHECK(calls() == before);
@@ -124,7 +124,7 @@ int main(int argc, char **argv)
             // the actual screen behavior still requires a BlackBerry device.
             bb::cascades::Application *lifecycle = bb::cascades::Application::instance();
             bb::cascades::Window *window = lifecycle->mainWindow();
-            MobileController c(lifecycle); c.initialize();
+            MobileController c(0, lifecycle); c.initialize();
             CHECK(window->screenIdleMode() == bb::cascades::ScreenIdleMode::KeepAwake);
             CHECK(c.m_screenIdleTimer.isSingleShot());
             CHECK(c.m_screenIdleTimer.interval() == 600000);
@@ -156,7 +156,7 @@ int main(int argc, char **argv)
             CHECK(MobileController::requestTimeoutForElapsed(899000) == 1000);
             CHECK(MobileController::requestTimeoutForElapsed(900000) == 1);
             response(registered()); write(ROOT + "/progress", "1");
-            MobileController c(&parent); c.initialize(); c.refresh();
+            MobileController c(0, &parent); c.initialize(); c.refresh();
             waitForFile(ROOT + "/progress-started"); c.m_deadline.start(25000);
             QElapsedTimer partial; partial.start();
             while (c.busy() && !c.m_output.contains("noise\nBB10_PRO") && partial.elapsed() < 5000) spin(20);
@@ -173,7 +173,7 @@ int main(int argc, char **argv)
         }
         {
             response(registered()); write(ROOT + "/noise", "1");
-            MobileController c(&parent); c.initialize(); c.refresh();
+            MobileController c(0, &parent); c.initialize(); c.refresh();
             waitForFile(ROOT + "/noise-started"); c.m_deadline.start(25000);
             write(ROOT + "/noise-release", "1");
             QElapsedTimer wait; wait.start();
@@ -186,7 +186,7 @@ int main(int argc, char **argv)
             QSettings().clear(); QFile::remove(ROOT + "/calls");
         }
         {
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             CHECK(c.model().value("state").toString() == "not_checked");
             CHECK(!c.m_allowAutoPoll && !c.m_pollTimer.isActive());
             c.enteredBackground(); c.enteredForeground(); c.screenAsleep(); c.screenAwake();
@@ -202,7 +202,7 @@ int main(int argc, char **argv)
             // An older signed runtime may still supply a mandatory-check
             // primary action and old bilingual instructions. The current UI
             // presents the check as optional without changing its context.
-            MobileController c(&parent); c.m_model = registered(); c.m_cachedStatus = false;
+            MobileController c(0, &parent); c.m_model = registered(); c.m_cachedStatus = false;
             QVariantMap oldZh; oldZh.insert("title", QString::fromUtf8("IMS 已连接，待通话验收"));
             oldZh.insert("message", QString::fromUtf8("请完成通话验收")); oldZh.insert("primary_label", QString::fromUtf8("验收通话"));
             QVariantMap oldEn; oldEn.insert("title", "IMS connected; check calls");
@@ -231,7 +231,7 @@ int main(int argc, char **argv)
         }
         CHECK(QProcess::execute(QCoreApplication::applicationFilePath(), QStringList() << "cold-read") == 0);
         {
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             CHECK(c.m_cachedStatus && c.primaryAction() == "inspect");
             CHECK(c.allowed("confirm-calls") && !c.allowed("disable") && !c.allowed("uninstall"));
             c.setLanguage("zh");
@@ -246,7 +246,7 @@ int main(int argc, char **argv)
             spin(350); CHECK(calls() == 1); CHECK(!c.m_pollTimer.isActive());
         }
         {
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             c.m_cachedStatus = true;
             const QStringList states = QString("ready_to_install,mobile_network_auto_enable,update_ready,disabled").split(',');
             for (const QString &state : states) {
@@ -257,7 +257,7 @@ int main(int argc, char **argv)
         {
             QSettings settings; settings.setValue("pending_job", JOB);
             settings.setValue("pending_operation", OPERATION); settings.setValue("pending_operation_action", "enable"); settings.sync();
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             CHECK(c.model().value("state").toString() == "recovery_required");
             CHECK(c.primaryAction() == "compatibility" && !c.operationInProgress());
             CHECK(!c.allowed("confirm-calls")); spin(350); CHECK(calls() == 1);
@@ -274,7 +274,7 @@ int main(int argc, char **argv)
         {
             QSettings settings; settings.remove("pending_job"); settings.setValue("pending_operation", OPERATION);
             settings.setValue("pending_operation_action", "enable"); settings.sync();
-            MobileController c(&parent); c.initialize(); CHECK(!c.allowed("confirm-calls"));
+            MobileController c(0, &parent); c.initialize(); CHECK(!c.allowed("confirm-calls"));
             CHECK(c.allowed("compatibility") && !c.canExportBackup());
             QVariantMap exported; exported.insert("schema", 2); exported.insert("ok", true); exported.insert("state", "exported");
             exported.insert("primary_action", "status"); exported.insert("actions", QVariantList() << "status" << "compatibility");
@@ -289,7 +289,7 @@ int main(int argc, char **argv)
             // A failed probe must not replace a usable cached observation with
             // a false unsupported state or erase the call-check entry.
             settingsClearPending();
-            MobileController c(&parent); c.initialize(); CHECK(c.m_cachedStatus);
+            MobileController c(0, &parent); c.initialize(); CHECK(c.m_cachedStatus);
             QVariantMap error; error.insert("code", "preflight_or_recovery_check_failed");
             QVariantMap r; r.insert("schema", 2); r.insert("ok", false); r.insert("state", "error"); r.insert("error", error);
             response(r); c.refresh(); finish(c);
@@ -299,7 +299,7 @@ int main(int argc, char **argv)
         {
             // A real pending read is presented as checking in both languages,
             // while its previous observation remains marked as cached.
-            settingsClearPending(); MobileController c(&parent); c.initialize();
+            settingsClearPending(); MobileController c(0, &parent); c.initialize();
             write(ROOT + "/hang", "1"); c.refresh(); spin(100); CHECK(c.busy());
             c.setLanguage("zh"); CHECK(c.statusTitle() == c.label("checking"));
             CHECK(c.statusMessage() == c.label("checking_help"));
@@ -319,7 +319,7 @@ int main(int argc, char **argv)
             for (int i = 0; i < states.size(); ++i) {
                 settingsClearPending(); QSettings settings;
                 settings.setValue("pending_operation", OPERATION); settings.setValue("pending_operation_action", "enable"); settings.sync();
-                MobileController c(&parent); c.initialize();
+                MobileController c(0, &parent); c.initialize();
                 QVariantMap job; job.insert("id", OPERATION); job.insert("action", "enable"); job.insert("state", states.at(i));
                 QVariantMap r; r.insert("schema", 2); r.insert("ok", true); r.insert("state", "job_outcome_unknown");
                 r.insert("job_id", OPERATION); r.insert("job", job); r.insert("primary_action", "poll");
@@ -327,7 +327,7 @@ int main(int argc, char **argv)
                 response(r); c.refresh(); finish(c);
                 CHECK(c.m_operationId == OPERATION && c.m_jobId == OPERATION);
                 CHECK(QSettings().value("pending_job").toString() == OPERATION && !c.allowed("enable"));
-                MobileController reopened(&parent); reopened.initialize();
+                MobileController reopened(0, &parent); reopened.initialize();
                 CHECK(reopened.m_operationId == OPERATION && reopened.m_jobId == OPERATION);
                 CHECK(reopened.primaryAction() == "poll" && !reopened.allowed("enable"));
                 response(r); reopened.primary(); finish(reopened);
@@ -341,7 +341,7 @@ int main(int argc, char **argv)
             settingsClearPending(); QSettings settings;
             settings.setValue("pending_job", OPERATION); settings.setValue("pending_operation", OPERATION);
             settings.setValue("pending_operation_action", "update"); settings.sync();
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             QVariantMap job; job.insert("id", OPERATION); job.insert("action", "update");
             job.insert("state", "failed"); job.insert("error_code", "update_version_mismatch");
             QVariantMap r; r.insert("schema", 2); r.insert("ok", false); r.insert("state", "error");
@@ -363,7 +363,7 @@ int main(int argc, char **argv)
                 settings.setValue("pending_operation_action", "update");
                 if (i == 0) settings.setValue("pending_job", OPERATION);
                 settings.sync();
-                MobileController c(&parent); c.initialize();
+                MobileController c(0, &parent); c.initialize();
                 c.m_process.setWorkingDirectory(ROOT + "/does-not-exist");
                 const int before = calls(); c.primary(); finish(c);
                 CHECK(calls() == before && c.m_operationId == OPERATION);
@@ -377,7 +377,7 @@ int main(int argc, char **argv)
             settingsClearPending(); QSettings settings;
             settings.setValue("pending_operation", OPERATION); settings.setValue("pending_job", OPERATION);
             settings.setValue("pending_operation_action", "update"); settings.sync();
-            MobileController c(&parent); c.initialize(); c.m_updateFeedback = "operation_unknown";
+            MobileController c(0, &parent); c.initialize(); c.m_updateFeedback = "operation_unknown";
             QVariantMap job; job.insert("id", OPERATION); job.insert("action", "update"); job.insert("state", "waiting_reboot");
             QVariantMap r; r.insert("schema", 2); r.insert("ok", true); r.insert("state", "reboot_required");
             r.insert("job_id", OPERATION); r.insert("job", job); r.insert("primary_action", "poll");
@@ -391,7 +391,7 @@ int main(int argc, char **argv)
             // cannot settle any management write or permit a duplicate.
             const QStringList actions = QString("install,enable,disable,update,rollback,uninstall,export").split(',');
             for (int i = 0; i < actions.size(); ++i) {
-                settingsClearPending(); MobileController c(&parent); c.m_cachedStatus = false;
+                settingsClearPending(); MobileController c(0, &parent); c.m_cachedStatus = false;
                 c.m_model.insert("state", "disabled"); c.m_model.insert("actions", QVariantList() << actions.at(i));
                 QVariantMap extra; if (actions.at(i) == "export") extra.insert("export_kind", "backup");
                 QVariantMap noJob; noJob.insert("schema", 2); noJob.insert("ok", true); noJob.insert("state", "waiting");
@@ -409,7 +409,7 @@ int main(int argc, char **argv)
             settingsClearPending(); QSettings settings;
             settings.setValue("pending_operation", OPERATION); settings.setValue("pending_job", OPERATION);
             settings.setValue("pending_operation_action", "update"); settings.sync();
-            MobileController c(&parent); c.initialize(); c.m_model.insert("state", "job_outcome_unknown");
+            MobileController c(0, &parent); c.initialize(); c.m_model.insert("state", "job_outcome_unknown");
             c.m_updateFeedback = "operation_unknown";
             QVariantMap job; job.insert("id", JOB); job.insert("action", "update"); job.insert("state", "completed");
             QVariantMap other; other.insert("schema", 2); other.insert("ok", true); other.insert("state", "waiting");
@@ -426,7 +426,7 @@ int main(int argc, char **argv)
                 settingsClearPending(); QSettings settings;
                 settings.setValue("pending_operation", OPERATION); settings.setValue("pending_job", OPERATION);
                 settings.setValue("pending_operation_action", "update"); settings.sync();
-                MobileController c(&parent); c.initialize(); c.m_updateFeedback = "operation_unknown";
+                MobileController c(0, &parent); c.initialize(); c.m_updateFeedback = "operation_unknown";
                 QVariantMap job; job.insert("id", OPERATION); job.insert("action", "update");
                 job.insert("state", i == 3 ? "failed" : "completed");
                 QVariantMap r; r.insert("schema", 2); r.insert("state", "waiting");
@@ -446,7 +446,7 @@ int main(int argc, char **argv)
             // Query that exact ID; a generic healthy state cannot settle it.
             settingsClearPending(); QSettings settings;
             settings.setValue("pending_operation", OPERATION); settings.sync();
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             CHECK(c.m_operationAction.isEmpty() && c.m_operationId == OPERATION);
             response(registered()); c.refresh(); finish(c);
             const QVariantMap sent = requestFromCommand("inspect");
@@ -466,7 +466,7 @@ int main(int argc, char **argv)
             settingsClearPending(); QSettings settings;
             settings.setValue("pending_operation", OPERATION); settings.setValue("pending_job", OPERATION);
             settings.setValue("pending_operation_action", "update"); settings.sync();
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             QVariantMap job; job.insert("id", OPERATION); job.insert("action", "update"); job.insert("state", "completed");
             QVariantMap error; error.insert("code", "request_timeout");
             QVariantMap r; r.insert("schema", 2); r.insert("ok", false); r.insert("state", "error");
@@ -483,7 +483,7 @@ int main(int argc, char **argv)
             // ID; rejecting resume always preserves its existing identity.
             const QStringList reasons = QString("runtime_selection_changed,bridge_bundle_changed,unsafe_bridge_entry").split(',');
             for (int i = 0; i < reasons.size(); ++i) {
-                settingsClearPending(); MobileController c(&parent); c.m_cachedStatus = false;
+                settingsClearPending(); MobileController c(0, &parent); c.m_cachedStatus = false;
                 c.m_model.insert("state", "disabled"); c.m_model.insert("actions", QVariantList() << "enable");
                 QVariantMap error; error.insert("code", reasons.at(i));
                 QVariantMap r; r.insert("schema", 2); r.insert("ok", false); r.insert("state", "error"); r.insert("error", error);
@@ -493,7 +493,7 @@ int main(int argc, char **argv)
             settingsClearPending(); QSettings settings;
             settings.setValue("pending_operation", OPERATION); settings.setValue("pending_job", OPERATION);
             settings.setValue("pending_operation_action", "update"); settings.sync();
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             c.m_cachedStatus = false;
             c.m_model.insert("primary_action", "resume"); c.m_model.insert("actions", QVariantList() << "resume");
             QVariantMap error; error.insert("code", "runtime_selection_changed");
@@ -508,7 +508,7 @@ int main(int argc, char **argv)
             settingsClearPending(); QSettings settings;
             settings.setValue("pending_job", OPERATION); settings.setValue("pending_operation", OPERATION);
             settings.setValue("pending_operation_action", "enable"); settings.sync();
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             QVariantMap job; job.insert("id", OPERATION); job.insert("action", "enable"); job.insert("state", "interrupted");
             QVariantMap pending; pending.insert("schema", 2); pending.insert("ok", true); pending.insert("state", "job_outcome_unknown");
             pending.insert("job_id", OPERATION); pending.insert("job", job); pending.insert("primary_action", "export");
@@ -560,7 +560,7 @@ int main(int argc, char **argv)
             settingsClearPending(); QSettings settings;
             settings.setValue("pending_job", OPERATION); settings.setValue("pending_operation", OPERATION);
             settings.setValue("pending_operation_action", "install"); settings.sync();
-            MobileController c(&parent); c.initialize(); c.m_model.insert("state", "job_outcome_unknown");
+            MobileController c(0, &parent); c.initialize(); c.m_model.insert("state", "job_outcome_unknown");
             QVariantMap job; job.insert("id", OPERATION); job.insert("action", "install");
             job.insert("state", "failed"); job.insert("phase", "activating");
             QVariantMap r; r.insert("schema", 2); r.insert("ok", true); r.insert("state", "reconcile_install_job");
@@ -580,7 +580,7 @@ int main(int argc, char **argv)
             settingsClearPending(); QSettings settings;
             settings.setValue("pending_job", OPERATION); settings.setValue("pending_operation", OPERATION);
             settings.setValue("pending_operation_action", "rollback"); settings.sync();
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             QVariantMap job; job.insert("id", OPERATION); job.insert("action", "rollback"); job.insert("state", "failed");
             job.insert("error_code", "rollback_component_too_old");
             QVariantMap r; r.insert("schema", 2); r.insert("ok", false); r.insert("state", "error");
@@ -600,7 +600,7 @@ int main(int argc, char **argv)
             settingsClearPending(); QSettings settings;
             settings.setValue("pending_job", JOB); settings.setValue("pending_operation", OPERATION);
             settings.setValue("pending_operation_action", "enable"); settings.sync();
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             QVariantMap error; error.insert("code", "backup_location_unavailable");
             QVariantMap r; r.insert("schema", 2); r.insert("ok", false); r.insert("state", "error"); r.insert("error", error);
             response(r); c.requestAction("export"); finish(c);
@@ -615,7 +615,7 @@ int main(int argc, char **argv)
             const QVariant cacheBefore = settings.value("last_observation_v1"); CHECK(cacheBefore.isValid());
             settings.setValue("pending_job", OPERATION); settings.setValue("pending_operation", OPERATION);
             settings.setValue("pending_operation_action", "backup-export"); settings.sync();
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             QVariantMap job; job.insert("id", OPERATION); job.insert("action", "export"); job.insert("state", "interrupted");
             QVariantMap r; r.insert("schema", 2); r.insert("ok", true); r.insert("state", "export_interrupted");
             r.insert("job_id", OPERATION); r.insert("job", job); r.insert("primary_action", "status");
@@ -624,7 +624,7 @@ int main(int argc, char **argv)
             CHECK(c.m_operationId.isEmpty() && c.m_jobId.isEmpty());
             CHECK(c.model().value("state").toString() == "export_interrupted");
             CHECK(c.jobText().isEmpty());
-            MobileController reopened(&parent); reopened.initialize();
+            MobileController reopened(0, &parent); reopened.initialize();
             CHECK(reopened.m_operationId.isEmpty() && reopened.m_jobId.isEmpty());
             CHECK(reopened.m_cachedStatus && QSettings().value("last_observation_v1") == cacheBefore);
             CHECK(reopened.model().value("state").toString() == cacheBefore.toMap().value("state").toString());
@@ -633,7 +633,7 @@ int main(int argc, char **argv)
         {
             // The actual Root request binds downloaded bytes and metadata;
             // an old-runtime rejection can clear only this fresh operation.
-            settingsClearPending(); MobileController c(&parent);
+            settingsClearPending(); MobileController c(0, &parent);
             c.m_model.insert("state", "disabled"); c.m_model.insert("actions", QVariantList() << "update");
             c.m_cachedStatus = false; c.m_packagePath = "/accounts/1000/shared/downloads/update.zip";
             c.m_expectedUpdateVersion = "0.1.0.17"; c.m_expectedUpdateSha256 = QString(64, 'a');
@@ -650,7 +650,7 @@ int main(int argc, char **argv)
             // A lost poll does not keep a stale running-job spinner alive;
             // the original identity remains protected for an explicit check.
             settingsClearPending(); QSettings settings; settings.setValue("pending_job", JOB); settings.sync();
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             QVariantMap job; job.insert("id", JOB); job.insert("action", "enable"); job.insert("state", "running");
             c.m_model.insert("job", job); c.m_model.insert("state", "working");
             c.m_cachedStatus = false; c.m_allowAutoPoll = true;
@@ -665,7 +665,7 @@ int main(int argc, char **argv)
         {
             // Only original-backup export has blocking task progress. A
             // synchronous diagnostics export never impersonates that job.
-            MobileController c(&parent); c.m_busy = true; c.m_action = "export";
+            MobileController c(0, &parent); c.m_busy = true; c.m_action = "export";
             c.m_operationAction = "backup-export"; CHECK(c.operationInProgress());
             c.m_preservePendingForRequest = true; CHECK(!c.operationInProgress());
             c.m_busy = false; c.m_preservePendingForRequest = false;
@@ -677,7 +677,7 @@ int main(int argc, char **argv)
         }
         {
             // A found update explains why it cannot yet be installed.
-            MobileController c(&parent); c.initialize(); c.m_update.insert("version", "0.1.0.99");
+            MobileController c(0, &parent); c.initialize(); c.m_update.insert("version", "0.1.0.99");
             CHECK(c.updateBlockMessage() == c.label("update_blocked_cached"));
             c.m_operationId = OPERATION; CHECK(c.updateBlockMessage() == c.label("update_blocked_pending"));
             c.m_operationId.clear(); c.m_cachedStatus = false; c.m_model.insert("actions", QVariantList() << "status");
@@ -687,7 +687,7 @@ int main(int argc, char **argv)
         {
             // A cached reboot prompt is not presented as a freshly verified
             // instruction after returning from the background or lock screen.
-            MobileController c(&parent); c.m_model.insert("state", "reboot_required");
+            MobileController c(0, &parent); c.m_model.insert("state", "reboot_required");
             c.m_model.insert("primary_action", "poll"); c.m_jobId = JOB; c.m_cachedStatus = true;
             c.setLanguage("zh"); CHECK(c.statusTitle() == c.label("job_pending"));
             CHECK(c.statusMessage() == c.label("operation_unknown") && c.primaryAction() == "poll");
@@ -697,7 +697,7 @@ int main(int argc, char **argv)
             // A failed but recoverable job discovered from Root must override
             // an older cached registered state, even with no local pending ID.
             for (int i = 0; i < 2; ++i) {
-                settingsClearPending(); MobileController c(&parent); c.m_model = registered();
+                settingsClearPending(); MobileController c(0, &parent); c.m_model = registered();
                 c.saveCachedModel(registered()); c.m_cachedStatus = true;
                 const QString errorCode = i == 0 ? "backup_location_unavailable" : "update_version_mismatch";
                 QVariantMap job; job.insert("id", OPERATION); job.insert("action", i == 0 ? "install" : "update");
@@ -716,7 +716,7 @@ int main(int argc, char **argv)
         {
             // Cancelling a bundled-update confirmation keeps an already chosen
             // offline package; confirming uses the bundled package instead.
-            settingsClearPending(); MobileController c(&parent); c.m_cachedStatus = false;
+            settingsClearPending(); MobileController c(0, &parent); c.m_cachedStatus = false;
             QVariantMap details; details.insert("bundled_update_available", true);
             c.m_model.insert("details", details); c.m_model.insert("actions", QVariantList() << "update");
             c.m_packagePath = "/previous/update.zip"; c.m_expectedUpdateVersion = "0.1.0.18";
@@ -733,7 +733,7 @@ int main(int argc, char **argv)
             // different client's job B happens to be running or completed.
             QSettings settings; settings.setValue("pending_operation", OPERATION);
             settings.setValue("pending_operation_action", "enable"); settings.sync();
-            MobileController c(&parent); c.initialize(); CHECK(c.m_operationAction == "enable");
+            MobileController c(0, &parent); c.initialize(); CHECK(c.m_operationAction == "enable");
             QVariantMap missing; missing.insert("schema", 2); missing.insert("ok", true);
             missing.insert("state", "recovery_required"); missing.insert("primary_action", "status");
             response(missing); c.refresh(); finish(c);
@@ -757,7 +757,7 @@ int main(int argc, char **argv)
             // v13 persisted the older "export" spelling for a backup job.
             settingsClearPending(); QSettings settings;
             settings.setValue("pending_operation", OPERATION); settings.setValue("pending_operation_action", "export"); settings.sync();
-            MobileController c(&parent); c.initialize(); CHECK(c.m_operationAction == "export");
+            MobileController c(0, &parent); c.initialize(); CHECK(c.m_operationAction == "export");
             QVariantMap job; job.insert("id", OPERATION); job.insert("action", "export"); job.insert("state", "completed");
             QVariantMap r; r.insert("schema", 2); r.insert("ok", true); r.insert("state", "exported");
             r.insert("job_id", OPERATION); r.insert("job", job); r.insert("live_status", true);
@@ -769,7 +769,7 @@ int main(int argc, char **argv)
             // An existing job found after app reinstall is resumed with that
             // job's own identity, not a new operation ID.
             settingsClearPending(); QSettings settings; settings.setValue("pending_job", JOB); settings.sync();
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             QVariantMap job; job.insert("id", JOB); job.insert("action", "enable"); job.insert("state", "waiting_reboot");
             QVariantMap r; r.insert("schema", 2); r.insert("ok", true); r.insert("state", "reboot_required");
             r.insert("job_id", JOB); r.insert("job", job); r.insert("primary_action", "resume");
@@ -797,14 +797,14 @@ int main(int argc, char **argv)
         {
             // Reading an apparently healthy status does not erase or replace
             // an unrelated operation whose original result is still unknown.
-            MobileController c(&parent); c.initialize(); response(registered());
+            MobileController c(0, &parent); c.initialize(); response(registered());
             c.refresh(); finish(c); CHECK(c.m_operationId == OPERATION);
             CHECK(c.primaryAction() == "inspect" && !c.allowed("confirm-calls"));
             CHECK(QSettings().value("pending_operation").toString() == OPERATION);
         }
         {
             // A diagnostic timeout must preserve the older pending identity.
-            MobileController c(&parent); c.initialize(); write(ROOT + "/hang", "1");
+            MobileController c(0, &parent); c.initialize(); write(ROOT + "/hang", "1");
             c.requestAction("compatibility"); spin(200); CHECK(c.busy());
             c.processTimeout(); finish(c); QFile::remove(ROOT + "/hang");
             CHECK(c.m_operationId == OPERATION && QSettings().value("pending_operation").toString() == OPERATION);
@@ -814,7 +814,7 @@ int main(int argc, char **argv)
             // A report is not mislabeled as confirmation reconciliation.
             QSettings settings; settings.setValue("pending_operation_action", "confirm-calls");
             settings.setValue("pending_call_context", CONTEXT); settings.sync();
-            MobileController c(&parent); c.initialize(); CHECK(c.m_reconcilingCalls);
+            MobileController c(0, &parent); c.initialize(); CHECK(c.m_reconcilingCalls);
             write(ROOT + "/hang", "1"); c.requestAction("compatibility"); spin(100);
             CHECK(c.busy() && !c.callConfirmationInProgress());
             c.processTimeout(); finish(c); QFile::remove(ROOT + "/hang");
@@ -823,7 +823,7 @@ int main(int argc, char **argv)
         {
             // An explicit current observation settles only the old call
             // confirmation and lets the user deliberately check all boxes again.
-            MobileController c(&parent); c.initialize(); CHECK(c.m_reconcilingCalls);
+            MobileController c(0, &parent); c.initialize(); CHECK(c.m_reconcilingCalls);
             response(registered()); c.refresh(); finish(c);
             CHECK(c.m_operationId.isEmpty() && !QSettings().contains("pending_operation"));
             CHECK(c.allowed("confirm-calls") && c.model().value("call_context").toString() == CONTEXT);
@@ -835,7 +835,7 @@ int main(int argc, char **argv)
             QSettings settings; settings.setValue("pending_operation", OPERATION);
             settings.setValue("pending_operation_action", "confirm-calls");
             settings.setValue("pending_call_context", CONTEXT); settings.sync();
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             QVariantMap r = registered(); const QString newContext(32, 'd'); r.insert("call_context", newContext);
             response(r); c.refresh(); finish(c);
             CHECK(c.m_operationId.isEmpty() && c.allowed("confirm-calls"));
@@ -848,7 +848,7 @@ int main(int argc, char **argv)
         }
         settingsClearPending();
         {
-            MobileController c(&parent); c.initialize(); CHECK(c.m_cachedStatus);
+            MobileController c(0, &parent); c.initialize(); CHECK(c.m_cachedStatus);
             write(ROOT + "/hang", "1"); c.refresh();
             CHECK(c.m_deadline.interval() == 150000); spin(200); CHECK(c.busy());
             c.processTimeout(); finish(c); QFile::remove(ROOT + "/hang");
@@ -857,7 +857,7 @@ int main(int argc, char **argv)
             CHECK(!c.m_pollTimer.isActive());
         }
         {
-            MobileController c(&parent); c.initialize(); CHECK(c.allowed("confirm-calls"));
+            MobileController c(0, &parent); c.initialize(); CHECK(c.allowed("confirm-calls"));
             QVariantMap r = registered(); r.insert("state", "verified"); r.insert("primary_action", "status");
             r.insert("actions", QVariantList() << "status" << "compatibility"); response(r);
             c.confirmCalls(true, true, true, true, CONTEXT); finish(c);
@@ -876,7 +876,7 @@ int main(int argc, char **argv)
             // or the returned structure contains contradictory task fields.
             for (int i = 0; i < 8; ++i) {
                 settingsClearPending(); QSettings().remove("last_observation_v1");
-                MobileController c(&parent); c.m_cachedStatus = false; c.m_model = registered();
+                MobileController c(0, &parent); c.m_cachedStatus = false; c.m_model = registered();
                 c.m_latest.insert("version", "0.1.0.18");
                 QVariantMap bad = registered(); bad.insert("state", "verified");
                 if (i == 0) bad.insert("call_context", QString(32, 'd'));
@@ -918,7 +918,7 @@ int main(int argc, char **argv)
             // Failure of the single observation keeps the original pending
             // identity visible and never repeats the save or the observation.
             QSettings().remove("last_observation_v1");
-            MobileController c(&parent); c.m_cachedStatus = false; c.m_model = registered();
+            MobileController c(0, &parent); c.m_cachedStatus = false; c.m_model = registered();
             QVariantMap bad = registered(); bad.insert("call_context", ""); bad.insert("state", "verified");
             response(bad); const int before = calls();
             c.confirmCalls(true, true, true, true, CONTEXT); c.enteredBackground(); finish(c);
@@ -931,7 +931,7 @@ int main(int argc, char **argv)
         }
         {
             // Explicit pre-save rejection is not an unknown commit.
-            MobileController c(&parent); c.m_cachedStatus = false; c.m_model = registered();
+            MobileController c(0, &parent); c.m_cachedStatus = false; c.m_model = registered();
             QVariantMap error; error.insert("code", "call_context_changed");
             QVariantMap r; r.insert("schema", 2); r.insert("ok", false); r.insert("state", "error"); r.insert("error", error);
             response(r); c.confirmCalls(true, true, true, true, CONTEXT); finish(c);
@@ -943,7 +943,7 @@ int main(int argc, char **argv)
             // These entry errors occur before any dispatch and do not leave an
             // unresolvable confirmation identity or trigger a second request.
             for (int i = 0; i < 2; ++i) {
-                settingsClearPending(); MobileController c(&parent); c.m_cachedStatus = false; c.m_model = registered();
+                settingsClearPending(); MobileController c(0, &parent); c.m_cachedStatus = false; c.m_model = registered();
                 QVariantMap error; error.insert("code", i == 0 ? "bridge_bundle_changed" : "unsafe_bridge_entry");
                 QVariantMap r; r.insert("schema", 2); r.insert("ok", false); r.insert("state", "error"); r.insert("error", error);
                 response(r); const int before = calls(); c.confirmCalls(true, true, true, true, CONTEXT); finish(c); spin(250);
@@ -952,13 +952,13 @@ int main(int argc, char **argv)
             }
         }
         {
-            MobileController c(&parent); c.initialize(); CHECK(!c.m_cachedStatus);
+            MobileController c(0, &parent); c.initialize(); CHECK(!c.m_cachedStatus);
             CHECK(c.model().value("state").toString() == "not_checked");
             CHECK(!c.allowed("confirm-calls") && c.primaryAction() == "inspect");
         }
         {
             // Definite pre-launch errors may clear only the newly created ID.
-            MobileController c(&parent); c.m_cachedStatus = false;
+            MobileController c(0, &parent); c.m_cachedStatus = false;
             c.m_model.insert("state", "disabled"); c.m_model.insert("actions", QVariantList() << "disable");
             const int before = calls(); QVariantMap extra; extra.insert("large", QString(20000, 'x'));
             c.invoke("disable", extra);
@@ -976,7 +976,7 @@ int main(int argc, char **argv)
             // The nonexistent working directory prevents the fake Root from
             // ever executing, so only this newly-created operation is cleared.
             settingsClearPending();
-            MobileController c(&parent); c.m_cachedStatus = false;
+            MobileController c(0, &parent); c.m_cachedStatus = false;
             c.m_model.insert("state", "disabled"); c.m_model.insert("actions", QVariantList() << "disable");
             c.m_process.setWorkingDirectory(ROOT + "/does-not-exist");
             const int before = calls(); c.invoke("disable"); finish(c);
@@ -988,7 +988,7 @@ int main(int argc, char **argv)
             // never discard an older write whose result is unknown.
             QSettings settings; settings.setValue("pending_operation", OPERATION);
             settings.setValue("pending_operation_action", "disable"); settings.sync();
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             c.m_process.setWorkingDirectory(ROOT + "/does-not-exist");
             const int before = calls(); c.requestAction("compatibility"); finish(c);
             CHECK(calls() == before && c.m_operationId == OPERATION);
@@ -998,7 +998,7 @@ int main(int argc, char **argv)
         {
             // Waiting after a manually requested check remains a single read.
             QSettings settings; settings.remove("last_observation_v1"); settings.sync();
-            MobileController c(&parent); c.initialize();
+            MobileController c(0, &parent); c.initialize();
             QVariantMap r = registered(); r.insert("state", "waiting_sim"); r.insert("primary_action", "status");
             r.insert("actions", QVariantList() << "status" << "compatibility"); r.remove("call_context"); response(r);
             const int before = calls(); c.refresh(); finish(c); CHECK(calls() == before + 1);
@@ -1019,7 +1019,7 @@ int main(int argc, char **argv)
                 r.insert("job_id", OPERATION); r.insert("job", job); r.insert("primary_action", "poll");
                 r.insert("actions", QVariantList() << "poll" << "compatibility"); response(r);
                 const int before = calls();
-                MobileController c(&parent); c.initialize(); c.enteredBackground();
+                MobileController c(0, &parent); c.initialize(); c.enteredBackground();
                 spin(350); CHECK(calls() == before);
                 c.enteredForeground(); spin(400); finish(c); spin(2000);
                 CHECK(calls() == before + 1 && !c.m_pollTimer.isActive());
@@ -1041,7 +1041,7 @@ int main(int argc, char **argv)
             settings.setValue("pending_job", OPERATION); settings.setValue("pending_operation", OPERATION);
             settings.setValue("pending_operation_action", "enable"); settings.sync();
             write(ROOT + "/report-wait", "1"); QFile::remove(ROOT + "/report-ready");
-            const int before = calls(); MobileController c(&parent); c.initialize();
+            const int before = calls(); MobileController c(0, &parent); c.initialize();
             c.requestAction("compatibility");
             QElapsedTimer wait; wait.start(); while (calls() == before && wait.elapsed() < 5000) spin(20);
             CHECK(calls() == before + 1);
@@ -1068,7 +1068,7 @@ int main(int argc, char **argv)
             QVariantMap r; r.insert("schema", 2); r.insert("ok", true); r.insert("state", "reboot_required");
             r.insert("job_id", OPERATION); r.insert("job", job); r.insert("primary_action", "poll");
             r.insert("actions", QVariantList() << "poll" << "compatibility"); response(r);
-            const int before = calls(); MobileController c(&parent); c.initialize(); c.primary(); finish(c); spin(500);
+            const int before = calls(); MobileController c(0, &parent); c.initialize(); c.primary(); finish(c); spin(500);
             CHECK(calls() == before + 1 && !c.m_pollTimer.isActive());
             settingsClearPending();
         }
@@ -1076,7 +1076,7 @@ int main(int argc, char **argv)
             // A changed raw identity before the timer fires is not polled.
             settingsClearPending(); QSettings settings;
             settings.setValue("pending_job", OPERATION); settings.setValue("pending_operation", OPERATION); settings.sync();
-            const int before = calls(); MobileController c(&parent); c.initialize();
+            const int before = calls(); MobileController c(0, &parent); c.initialize();
             settings.setValue("pending_job", JOB); settings.sync(); spin(400);
             CHECK(calls() == before && c.m_invalidPendingIdentity);
             CHECK(QSettings().value("pending_job").toString() == JOB);
@@ -1093,7 +1093,7 @@ int main(int argc, char **argv)
             QVariantMap r; r.insert("schema", 2); r.insert("ok", true); r.insert("state", "waiting");
             r.insert("job_id", OPERATION); r.insert("job", job); r.insert("primary_action", "status");
             r.insert("actions", QVariantList() << "status" << "export" << "compatibility"); response(r);
-            const int before = calls(); MobileController c(&parent); c.initialize(); spin(400); finish(c); spin(2000);
+            const int before = calls(); MobileController c(0, &parent); c.initialize(); spin(400); finish(c); spin(2000);
             CHECK(calls() == before + 1 && !c.m_pollTimer.isActive());
             CHECK(c.model().value("state").toString() == "task_complete_status_unchecked");
             CHECK(c.primaryAction() == "inspect" && !c.canExportBackup() && !c.allowed("enable"));
@@ -1114,7 +1114,7 @@ int main(int argc, char **argv)
             QVariantMap error; error.insert("code", "root_required");
             QVariantMap r; r.insert("schema", 2); r.insert("ok", false); r.insert("state", "error"); r.insert("error", error);
             response(r); const int before = calls();
-            MobileController c(&parent); c.initialize(); spin(400); finish(c); spin(2000);
+            MobileController c(0, &parent); c.initialize(); spin(400); finish(c); spin(2000);
             CHECK(calls() == before + 1 && c.m_waitingForRoot && c.m_jobId == OPERATION);
             CHECK(QSettings().value("pending_operation").toString() == OPERATION && !c.m_pollTimer.isActive());
             settingsClearPending();
@@ -1124,7 +1124,7 @@ int main(int argc, char **argv)
             // success, even after an identity-free diagnostic response.
             settingsClearPending(); QSettings settings;
             settings.setValue("pending_job", OPERATION); settings.setValue("pending_operation", "bad-id"); settings.sync();
-            MobileController c(&parent); c.initialize(); const int before = calls(); spin(350);
+            MobileController c(0, &parent); c.initialize(); const int before = calls(); spin(350);
             CHECK(calls() == before && c.m_invalidPendingIdentity && c.primaryAction() == "compatibility");
             CHECK(c.statusTitle() == c.label("pending_identity_title") && c.cachedStatusText().isEmpty());
             CHECK(!c.allowed("install") && !c.allowed("enable") && !c.allowed("confirm-calls") && !c.allowed("poll"));
@@ -1145,7 +1145,7 @@ int main(int argc, char **argv)
             QFile::remove(ROOT + "/working/app/native/assets/materials/overseas-carriers.json");
             CHECK(QFile::copy("/work/materials/overseas-carriers.json",
                               ROOT + "/working/app/native/assets/materials/overseas-carriers.json"));
-            MobileController c(&parent); c.m_cachedStatus = false;
+            MobileController c(0, &parent); c.m_cachedStatus = false;
             c.m_model.insert("state", "disabled");
             c.m_model.insert("actions", QVariantList() << "status" << "enable" << "overseas-inspect" << "overseas-save" << "overseas-clear");
             CHECK(c.canManageOverseas());
@@ -1241,14 +1241,16 @@ int main(int argc, char **argv)
             // New translated labels exist in both zh and en.
             c.setLanguage("zh");
             CHECK(!c.label("pcscf_route_family_none").isEmpty() && !c.label("stock_apn_mismatch").isEmpty() && !c.label("default_apn_required").isEmpty() && !c.label("overseas_lte_only").isEmpty());
+            CHECK(!c.label("existing_ims_override").isEmpty() && !c.label("ims_override_present").isEmpty() && !c.label("probe_override_present").isEmpty());
             c.setLanguage("en");
             CHECK(!c.label("pcscf_route_family_none").isEmpty() && !c.label("stock_apn_mismatch").isEmpty() && !c.label("default_apn_required").isEmpty() && !c.label("overseas_lte_only").isEmpty());
+            CHECK(!c.label("existing_ims_override").isEmpty() && !c.label("ims_override_present").isEmpty() && !c.label("probe_override_present").isEmpty());
         }
         {
             // A changed boot/SIM is enforced by the real worker tests; here the
             // cached UI cannot inject a write when local settings are unwritable.
             QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, "/proc/bb10-unwritable");
-            MobileController c(&parent); c.m_cachedStatus = false;
+            MobileController c(0, &parent); c.m_cachedStatus = false;
             c.m_model.insert("state", "disabled"); c.m_model.insert("actions", QVariantList() << "disable");
             const int before = calls(); c.invoke("disable"); spin(100);
             CHECK(calls() == before && c.m_error == "state_storage_failed");

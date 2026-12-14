@@ -95,8 +95,13 @@ class ConnectionDialog(tk.Toplevel):
         view = guidance(self.usb, self.error, bool(self.choice))
         variant = (self.usb.get('device') or {}).get('ModelName') if self.usb.get('usb_count') == 1 else None
         self.support_notice.configure(text=device_support.describe(device_support.assess(variant)))
+        detail = view.detail
+        diag = self.usb.get('windows_usb_diagnostics') or {}
+        adapters = diag.get('conflict_adapters') or []
+        if view.state in ('usb_ip_conflict', 'usb_route_mismatch', 'usb_arp_stuck') and adapters:
+            detail += '\n\n' + tr('检测到冲突网卡：{}').format(', '.join(adapters))
         self.title_label.configure(text=view.title)
-        self.detail.configure(text=view.detail)
+        self.detail.configure(text=detail)
         self.clear_options()
         if view.state == 'ready':
             self.status.configure(text=tr('已保存验证成功的连接。下次打开应用会重新检查实际状态。'))
